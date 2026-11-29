@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Spk3d · Modelador 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#14161c;color:#e8e8ee;font:13px system-ui,sans-serif;overflow:hidden}
+#app{display:flex;height:100%}#vista{flex:1;position:relative;min-width:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#panel{width:320px;overflow-y:auto;padding:10px;background:#1d2029;border-left:1px solid #0006}
+button,select,input{font:inherit;color:inherit;background:#2a2e3a;border:1px solid #3a3f4e;border-radius:8px;padding:5px 8px}button{cursor:pointer}button.on{background:#2fd673;color:#052;border-color:#2fd673;font-weight:700}button.go{background:#e0a020;color:#210;border-color:#e0a020;font-weight:700}
+h3{margin:12px 0 4px;font-size:12px;border-top:1px solid #333;padding-top:8px;opacity:.8;text-transform:uppercase;letter-spacing:.05em}.fila{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.n3{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:4px;align-items:center;margin:4px 0}.n3 input{width:100%;padding:4px}
+#lista{max-height:170px;overflow-y:auto;border:1px solid #333;border-radius:8px}#lista div{padding:4px 8px;cursor:pointer;display:flex;justify-content:space-between}#lista div.sel{background:#2f4a7a}
+#hud{position:absolute;left:10px;top:10px;background:#000a;padding:8px 10px;border-radius:8px;pointer-events:none;display:none;line-height:1.5}
+#barra{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap}
+details[data-sec]{border-top:1px solid #333;margin-top:6px}details[data-sec]>summary{cursor:pointer;padding:9px 2px;font-weight:700;font-size:13px;list-style:none;display:flex;align-items:center;gap:6px}details[data-sec]>summary::-webkit-details-marker{display:none}details[data-sec]>summary::before{content:"▸";opacity:.6;transition:transform .15s}details[data-sec][open]>summary::before{transform:rotate(90deg)}details[data-sec]>.cj{padding:0 0 10px}.cj h3{border:0;margin:10px 0 4px;padding:0}.cj .n3 span{font-size:12px;opacity:.85}
+#guarda{position:sticky;bottom:-10px;margin:10px -10px -10px;padding:10px;background:#1d2029;border-top:1px solid #444;z-index:2}
+@media(max-width:700px){#app{flex-direction:column}#panel{width:100%;flex:0 0 48%;border-left:0;border-top:1px solid #0006}}
+</style></head><body><div id="app"><div id="vista"><canvas id="cv"></canvas><div id="hud"></div>
+<div id="barra"><button id="bver">⌖ Encuadrar</button><select id="bpose" title="Postura del maniquí" style="display:none"></select><button id="bmani" title="Cuerpo base realista (maniquí con esqueleto): le pones ropa y equipo con piezas encima">🧍 Maniquí realista</button><button id="bhum" title="Humano de MakeHuman: género, edad, origen y cara con deslizadores">🧑 Humano (MakeHuman)</button><button id="benf" title="Acerca la cámara a la pieza elegida (tecla F)">🎯 Enfocar pieza</button><button id="bmal" class="on">▦ Rejilla</button><button id="bprueba" class="go">▶ Probar</button></div></div><div id="panel"></div></div>
+<script type="module">
+import * as THREE from "./vendor/three.module.js";
+import { GLTFLoader } from "./vendor/GLTFLoader.js";
+import { clone as clonaEsq } from "./vendor/SkeletonUtils.js";
+import { aplicaRopa, ROPA0, ROPAS, TIPOS } from "./src/ropa.js";
+import { poneCara, ORIGENES, ESTILOS, PERSONA0, cargaPelosReal } from "./src/persona.js";
+import { cargaHumano, MACRO0 } from "./src/humano.js";
+import { hazModeloPiezas, EJEMPLOS, FORMAS, ESQ0, clonaDef } from "./src/modelo_pieza.js";
+const $ = (id) => document.getElementById(id), LS = "spk3d_modelos";
+const r = new THREE.WebGLRenderer({ canvas: $("cv"), antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2));
+const esc = new THREE.Scene(); esc.background = new THREE.Color("#262c3c");
+const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
+let rej = new THREE.GridHelper(400, 40, 0x6a7aa0, 0x3a4560); esc.add(rej);
+let def = clonaDef(EJEMPLOS.avion), sel = 0, mod = null, gz = null, snap = 1, hist = [], modo = "edita", pts = false;
+const flecha = new THREE.Group(); esc.add(flecha);
+
+// ── cámara orbital
+let yaw = 0.7, pit = 0.45, dist = 150, tgt = new THREE.Vector3(0, 15, 0);
+function camara() { cam.position.set(tgt.x + dist * Math.sin(yaw) * Math.cos(pit), tgt.y + dist * Math.sin(pit), tgt.z + dist * Math.cos(yaw) * Math.cos(pit)); cam.lookAt(tgt); }
+
+// ── construir el modelo en pantalla
+function guarda() { hist.push(JSON.stringify(def)); if (hist.length > 80) hist.shift(); }
+function deshace() { if (hist.length) { def = JSON.parse(hist.pop()); sel = Math.min(sel, def.piezas.length - 1); todo(); } }
+// ── cuerpo base realista: maniquí de Quaternius (CC0), de pie, a la altura del resto de modelos
+let vFrente = false, maniHum = null, humCache = null, MC = null, maniqui = null, maniCarga = 0, maniGltf = null, maniMx = null, maniAct = {}, maniCur = "";
+const POSES = ["Idle_Loop", "A_TPose", "Walk_Loop", "Jog_Fwd_Loop", "Sword_Idle", "Pistol_Idle_Loop", "Pistol_Aim_Neutral", "Crouch_Idle_Loop", "Sitting_Idle_Loop"];
+function matcap() { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), r = g.createRadialGradient(24, 20, 4, 32, 32, 34); r.addColorStop(0, "#ffffff"); r.addColorStop(0.6, "#c8ccd4"); r.addColorStop(1, "#5a6070"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+async function ponManiqui(on) {
+  const id = ++maniCarga; if (maniqui) { maniqui.parent && maniqui.parent.remove(maniqui); maniqui = null; } maniHum = null; if (!on) return;
+  if (def.base === "humano") {
+    try { humCache ||= await cargaHumano("./modelos/makehuman/"); } catch (e) { console.warn("humano no cargado", e); return; } if (id !== maniCarga) return;
+    const H = humCache, hm = def.humano ||= { macro: { ...MACRO0 }, mod: {}, ojo: "#4a7ab0" }; H.macro = hm.macro; H.mod = hm.mod; H.alto = def.altoBase || 62; H.setMatcap(MC ||= matcap()); H.ponOjo(hm.ojo || "#4a7ab0"); H.pelo = { e: hm.pelo?.e ?? "corto", c: hm.pelo?.c ?? "#3b2a1d" }; H.setArma(hm.arma || ""); humColores();
+    H.grupo.userData.hum = true; (modo === "edita" ? esc : sg || esc).add(H.grupo); maniqui = H.grupo; maniHum = H; H.aplica(); try { panel(); } catch (e) {} return;
+  }
+  try { maniGltf ||= await new GLTFLoader().loadAsync("./modelos/quaternius_ual/ual.glb"); } catch (e) { console.warn("maniquí no cargado", e); return; }
+  if (id !== maniCarga) return; const g = maniGltf, m = clonaEsq(g.scene), mc = matcap();
+  m.traverse((o) => { if (o.isMesh || o.isSkinnedMesh) o.frustumCulled = false; }); MC = mc;
+  maniMx = new THREE.AnimationMixer(m); maniAct = {}; for (const c of g.animations) maniAct[c.name] = maniMx.clipAction(c); maniCur = maniAct[def.poseBase] ? def.poseBase : "Idle_Loop"; if (maniAct[maniCur]) { maniAct[maniCur].play(); maniMx.update(0.001); }
+  const b = new THREE.Box3().setFromObject(m), h = b.max.y - b.min.y || 1.8, k = (def.altoBase || 62) / h; m.scale.setScalar(k); m.position.y = -b.min.y * k; m.rotation.y = Math.PI; m.updateMatrixWorld(true);
+  (modo === "edita" ? esc : sg || esc).add(m); maniqui = m; refrescaPersona(m);
+}
+$("bpose").innerHTML = POSES.map((p) => `<option>${p}</option>`).join(""); $("bpose").onchange = () => { def.poseBase = $("bpose").value; ponManiqui(true); };
+$("bmani").onclick = () => { if (def.base === "maniqui") delete def.base; else def.base = "maniqui"; ponManiqui(!!def.base); panel(); botonesBase(); };
+$("bhum").onclick = () => { if (def.base === "humano") delete def.base; else def.base = "humano"; ponManiqui(!!def.base); panel(); botonesBase(); };
+function botonesBase() { $("bmani").classList.toggle("on", def.base === "maniqui"); $("bhum").classList.toggle("on", def.base === "humano"); $("bpose").style.display = def.base === "maniqui" ? "" : "none"; }
+function reconstruye() {
+  if (!!def.base !== !!maniqui || (maniqui && !!maniqui.userData.hum !== (def.base === "humano"))) ponManiqui(!!def.base); botonesBase(); if (def.base === "maniqui") $("bpose").value = def.poseBase || "Idle_Loop";
+  if (mod) { esc.remove(mod); mod.traverse((o) => { if (o.geometry && !o.geometry.userData.c) { } }); }
+  mod = hazModeloPiezas(def, 1, { bordes: true }); esc.add(mod); mod.updateMatrixWorld(true);
+  mod.traverse((o) => { if (o.isMesh && o.userData.i === sel) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), new THREE.LineBasicMaterial({ color: 0xffe14a, depthTest: false })); l.renderOrder = 5; o.add(l); } });
+  gizmo();
+}
+// ── flechas de mover (ejes X rojo, Y verde, Z azul) en la pieza elegida
+function enfoca() { const me = meshSel(); if (!me) { if (maniqui) { const H = def.altoBase || 62; tgt.set(0, H * 0.93, 0); dist = 22; yaw = Math.PI; pit = 0.05; if (pts) gizmo(); } return; } const b = new THREE.Box3().setFromObject(me), c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); tgt.copy(c); dist = Math.max(4, z.length() * 2.6); gizmo(); }
+let ptSel = -1; const meshSel = () => { let r = null; mod && mod.traverse((o) => { if (o.isMesh && o.userData.i === sel && !o.userData.esp) r = o; }); return r; };
+const EJES = [["x", 0xff4a4a, new THREE.Vector3(1, 0, 0)], ["y", 0x3adf6a, new THREE.Vector3(0, 1, 0)], ["z", 0x4a8aff, new THREE.Vector3(0, 0, 1)]];
+function gizmo() {
+  flecha.clear(); flecha.position.set(0, 0, 0); const p = def.piezas[sel]; if (!p || modo !== "edita") return;
+  if (pts) {   // puntos de modelado: las 8 esquinas de la pieza elegida
+    const me = meshSel(); if (!me) return; const v = p.v || ESQ0();
+    const W = v.map((c) => me.localToWorld(new THREE.Vector3(...c))), seg = []; for (let a = 0; a < 8; a++) for (const b of [1, 2, 4]) if (!(a & b)) seg.push(W[a], W[a | b]);
+    const cj = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), new THREE.LineBasicMaterial({ color: 0xffd070, depthTest: false, transparent: true, opacity: 0.8 })); cj.renderOrder = 9; cj.raycast = () => {}; flecha.add(cj);   // jaula que une las 8 esquinas
+    v.forEach((c, n) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: n === ptSel ? 0xffffff : 0xffd070, depthTest: false })); m.position.copy(me.localToWorld(new THREE.Vector3(...c))); m.renderOrder = 10; m.userData.pt = n; flecha.add(m); });
+    return;
+  }
+  const tam = 20;   // el tamaño en pantalla se ajusta con la distancia (ver bucle)
+  flecha.position.set(...p.p);
+  for (const [k, col, v] of EJES) {
+    const m = new THREE.MeshBasicMaterial({ color: col, depthTest: false }); const g = new THREE.Group();
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, tam, 8), m); c.position.y = tam / 2;
+    const k2 = new THREE.Mesh(new THREE.ConeGeometry(2.4, 6, 12), m); k2.position.y = tam + 3;
+    g.add(c, k2); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v); g.traverse((o) => { o.renderOrder = 10; o.userData.eje = k; }); flecha.add(g);
+  }
+}
+// ── ratón: orbitar, elegir, arrastrar flechas
+const rc = new THREE.Raycaster(); let ptr = null, arr = null;
+const ndc = (e) => { const b = $("cv").getBoundingClientRect(); return new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height * 2 - 1)); };
+$("cv").addEventListener("pointerdown", (e) => {
+  if (modo !== "edita") return; $("cv").setPointerCapture(e.pointerId); rc.setFromCamera(ndc(e), cam);
+  const h = rc.intersectObjects(flecha.children, true)[0];
+  if (h && h.object.userData.pt !== undefined) { ptSel = h.object.userData.pt; const p = def.piezas[sel], n = new THREE.Vector3(); cam.getWorldDirection(n); arr = { pt: ptSel, pl: new THREE.Plane().setFromNormalAndCoplanarPoint(n, h.object.position), hecho: false }; gizmo(); return; }
+  if (h) { const eje = h.object.userData.eje, v = EJES.find((q) => q[0] === eje)[2], o = flecha.position.clone(); arr = { eje, v, o, p0: def.piezas[sel].p.slice(), t0: tAlEje(rc.ray, o, v), hecho: false }; return; }
+  ptr = { x: e.clientX, y: e.clientY, mov: false, pan: e.button === 2 || e.shiftKey };
+});
+function tAlEje(ray, o, v) {   // parámetro t del punto del eje (o + t·v) más cercano al rayo
+  const w = o.clone().sub(ray.origin), b = v.dot(ray.direction), d = v.dot(w), e = ray.direction.dot(w), den = 1 - b * b; return den < 1e-4 ? 0 : (b * e - d) / den;
+}
+$("cv").addEventListener("pointermove", (e) => {
+  if (arr && arr.pt !== undefined) { rc.setFromCamera(ndc(e), cam); const w = new THREE.Vector3(); if (!rc.ray.intersectPlane(arr.pl, w)) return; const p = def.piezas[sel], me = meshSel(); if (!me) return; if (!arr.hecho) { guarda(); arr.hecho = true; } if (!p.v) p.v = ESQ0(); const l = me.worldToLocal(w); p.v[arr.pt] = [+l.x.toFixed(3), +l.y.toFixed(3), +l.z.toFixed(3)]; reconstruye(); return; }
+  if (arr) { rc.setFromCamera(ndc(e), cam); const t = tAlEje(rc.ray, arr.o, arr.v) - arr.t0, i = "xyz".indexOf(arr.eje), p = def.piezas[sel]; if (!arr.hecho) { guarda(); arr.hecho = true; } p.p[i] = +(Math.round((arr.p0[i] + t) / snap) * snap).toFixed(3); reconstruye(); campos(); return; }
+  if (!ptr) return; const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y; if (Math.abs(dx) + Math.abs(dy) > 3) ptr.mov = true; if (!ptr.mov) return; ptr.x = e.clientX; ptr.y = e.clientY;
+  if (ptr.pan) { const k = dist * 0.0016, d = new THREE.Vector3(); cam.getWorldDirection(d); const rt = new THREE.Vector3().crossVectors(d, cam.up).normalize(); tgt.addScaledVector(rt, -dx * k); tgt.y += dy * k; }
+  else { yaw -= dx * 0.008; pit = Math.max(-1.45, Math.min(1.45, pit + dy * 0.008)); }
+});
+$("cv").addEventListener("pointerup", (e) => {
+  if (arr) { arr = null; return; }
+  if (ptr && !ptr.mov && mod) { rc.setFromCamera(ndc(e), cam); const h = rc.intersectObject(mod, true).find((q) => q.object.isMesh); if (h) { sel = h.object.userData.i; todo(); } }
+  ptr = null;
+});
+$("cv").addEventListener("contextmenu", (e) => e.preventDefault());
+$("cv").addEventListener("wheel", (e) => { e.preventDefault(); dist = Math.max(2, Math.min(1500, dist * (e.deltaY < 0 ? 0.9 : 1.11))); }, { passive: false });
+
+// ── panel
+const nom = (p) => p.n || p.f;
+function lista() { return def.piezas.map((p, i) => `<div data-i="${i}" class="${i === sel ? "sel" : ""}"><span>${nom(p)}</span><span style="opacity:.6">${p.f}${p.e ? " ⇋" : ""}</span></div>`).join(""); }
+function campos() {
+  const p = def.piezas[sel]; const c = $("campos"); if (!c || !p) return;
+  const f3 = (l, k, step) => `<div class="n3"><span>${l}</span>${[0, 1, 2].map((i) => `<input type="number" data-k="${k}" data-i="${i}" step="${step}" value="${+p[k][i].toFixed(2)}">`).join("")}</div>`;
+  c.innerHTML = `<div class="fila"><input id="pn" value="${p.n || ""}" placeholder="nombre" style="flex:1"><select id="pf">${FORMAS.map((f) => `<option ${p.f === f ? "selected" : ""}>${f}</option>`).join("")}</select></div>` + f3("Pos", "p", 1) + f3("Giro°", "r", 5) + f3("Tamaño", "s", 1) +
+    `<div class="fila" style="margin-top:6px"><label>Color <input id="pc" type="color" value="${p.c || "#cccccc"}" style="padding:0;width:44px;height:28px"></label><label><input id="pe" type="checkbox" ${p.e ? "checked" : ""}> Simetría (espejo en X)</label></div>`;
+}
+const ab = new Map();
+const sec = (id, t, cuerpo, por = false) => `<details data-sec="${id}" ${(ab.has(id) ? ab.get(id) : por) ? "open" : ""}><summary>${t}</summary><div class="cj">${cuerpo}</div></details>`;
+function panel() {
+  const hb = !!def.base, caras = ["ojos", "nariz", "boca", "orejas", "cejas", "cara completa"].map((k) => `<button data-cara="${k}">${{ ojos: "👁", nariz: "👃", boca: "👄", orejas: "👂", cejas: "🤨", "cara completa": "🙂" }[k]} ${k}</button>`).join("");
+  const pie = sec("pie", hb ? "Piezas extra (avanzado)" : "Piezas", `<div class="fila">${FORMAS.map((f) => `<button data-add="${f}">＋ ${f}</button>`).join("")}</div>
+  <h3>Cara y detalles (sobre la pieza elegida)</h3><div class="fila">${caras}</div>
+  <h3>Lista</h3><div id="lista">${lista()}</div>
+  <div class="fila" style="margin-top:6px"><button id="dup">Duplicar</button><button id="del">Borrar</button><button id="und">↶ Deshacer</button><button id="bpts" class="${pts ? "on" : ""}" title="Arrastra las 8 esquinas de la pieza para cambiar su forma">◇ Puntos</button><button id="rpt" title="Quita la deformación">Reiniciar forma</button><select id="sn" title="paso de la rejilla">${[0.5, 1, 2, 5, 10].map((s) => `<option ${s === snap ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+  <h3>Pieza elegida</h3><div id="campos"></div>`, !hb);
+  $("panel").innerHTML = `<div class="fila"><input id="nm" value="${def.nombre || ""}" placeholder="nombre del modelo" style="flex:1"><select id="tp">${["avion", "coche", "personaje", "objeto"].map((t) => `<option ${def.tipo === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+  ${sec("emp", "Empezar de un ejemplo", `<div class="fila">${Object.keys(EJEMPLOS).map((k) => `<button data-ej="${k}">${k}</button>`).join("")}</div>`, !hb)}
+  ${hb ? ropaPanel() : ""}${pie}
+  ${sec("mis", "Mis modelos guardados", `<div id="mis" class="fila"></div>`)}
+  ${sec("ayu", "Ayuda", `<p style="opacity:.6;line-height:1.4">Clic en una pieza para elegirla · arrastra las flechas de colores para moverla · «◇ Puntos» enseña las 8 esquinas: arrástralas para cambiar la forma (afilar, inclinar, torcer) · arrastra el fondo para girar (Mayús o botón derecho: mover vista) · rueda: zoom. El frente del modelo mira hacia −Z (el morro).</p>`)}
+  <div id="guarda"><div class="fila"><button class="go" id="gua">Guardar en el navegador</button><button id="baj">Bajar JSON</button><button id="sub">Cargar JSON</button></div><input type="file" id="fi" accept=".json" hidden></div>`;
+  campos(); mis();
+}
+cargaPelosReal().then(() => { if (def.base === "maniqui") panel(); });
+$("panel").addEventListener("click", (e) => { const sm = e.target.closest && e.target.closest("details[data-sec]>summary"); if (sm) ab.set(sm.parentElement.dataset.sec, !sm.parentElement.open); });
+function cara(k) {   // añade piezas de cara colocadas sobre la pieza elegida (el frente mira a −Z)
+  const p = def.piezas[sel]; if (!p) return; const [px, py, pz] = p.p, [sx, sy, sz] = p.s, zs = p.f === "caja" ? 0.5 : 0.45, add = (o) => def.piezas.push({ r: [0, 0, 0], e: false, ...o }), tono = p.c || "#f2c9a0";
+  const ojos = () => { add({ n: "ojo", f: "esfera", p: [sx * 0.2, py + sy * 0.1, pz - sz * zs], s: [sx * 0.2, sx * 0.24, sx * 0.1], c: "#ffffff", e: true }); add({ n: "pupila", f: "esfera", p: [sx * 0.2, py + sy * 0.1, pz - sz * (zs + 0.04)], s: [sx * 0.1, sx * 0.13, sx * 0.06], c: "#111111", e: true }); };
+  const oscuro = (h, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+  const nariz = () => add({ n: "nariz", f: "esfera", p: [0, py - sy * 0.04, pz - sz * 0.5 - sx * 0.03], s: [sx * 0.14, sx * 0.17, sx * 0.22], c: /^#[0-9a-f]{6}$/i.test(tono) ? oscuro(tono, 0.88) : tono });   // sobresale de la cara
+  const boca = () => add({ n: "boca", f: "toro", p: [0, py - sy * 0.12, pz - sz * (zs + 0.01)], r: [0, 0, 180], s: [sx * 0.3, sx * 0.22, sx * 0.1], c: "#7a2a2a" });
+  const orejas = () => add({ n: "oreja", f: "esfera", p: [sx * 0.5, py, pz], s: [sx * 0.1, sx * 0.22, sx * 0.16], c: tono, e: true });
+  const cejas = () => add({ n: "ceja", f: "caja", p: [sx * 0.2, py + sy * 0.26, pz - sz * zs], r: [0, 0, 8], s: [sx * 0.22, sx * 0.04, sx * 0.05], c: "#2a1a10", e: true });
+  ({ ojos, nariz, boca, orejas, cejas, "cara completa": () => { ojos(); nariz(); boca(); orejas(); cejas(); } })[k](); sel = def.piezas.length - 1;
+}
+function persona() { return def.persona ||= { ...PERSONA0 }; }
+function refrescaPersona(m = maniqui) {
+  if (!m) return; const P = persona(); aplicaRopa(m, { ...ROPA0, ...(def.ropa || {}), piel: P.piel }, MC); poneCara(m, P, MC);
+  const k = m.userData.k0 ??= m.scale.x, f = P.genero === "mujer" ? [0.88, 0.97, 0.9] : [1.04, 1.03, 1.02], pw = 0.82 + 0.36 * (P.peso ?? 0.5); m.scale.set(k * f[0] * pw, k * f[1], k * f[2] * pw);
+}
+function personaPanel() {
+  const P = persona(), cs = (k, l) => `<div class="n3"><span>${l}</span><input type="color" data-rp="p.${k}" value="${P[k]}" style="grid-column:span 3;padding:0;height:26px"></div>`, sl = (k, l) => `<div class="n3"><span>${l}</span><input type="range" min="0.5" max="1.6" step="0.05" data-rp="p.${k}" value="${P[k]}" style="grid-column:span 3"></div>`;
+  return `<div class="fila">${["hombre", "mujer"].map((g) => `<button data-gen="${g}" ${P.genero === g ? 'style="outline:2px solid #6cf"' : ""}>${g}</button>`).join("")}</div>
+  <div class="fila">${Object.keys(ORIGENES).map((o) => `<button data-ori="${o}" ${P.origen === o ? 'style="outline:2px solid #6cf"' : ""}>${o}</button>`).join("")}</div>
+  <div class="n3"><span>Pelo</span><select data-rp="p.estilo" style="grid-column:span 3">${ESTILOS.map((e) => `<option ${P.estilo === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>
+  <div class="n3"><span>Físico</span><input type="range" min="0" max="1" step="0.02" data-rp="p.peso" value="${P.peso ?? 0.5}" style="grid-column:span 3" title="Delgado ↔ Corpulento"></div><div class="fila" style="justify-content:space-between;opacity:.7;font-size:11px"><span>Delgado</span><span>Corpulento</span></div>${cs("pelo", "Color pelo")}${cs("ojo", "Color ojos")}${cs("piel", "Piel")}${sl("nariz", "Nariz")}${sl("labios", "Labios")}${sl("ojos", "Ojos")}${sl("ceja", "Cejas")}`;
+}
+const ORIG = ["caucasian", "african", "asian"];
+function humColores() { if (!humCache) return; const R = { ...ROPA0, ...(def.ropa || {}) }, hm = def.humano || {}; humCache.colores = { piel: hm.piel || null, camiseta: R.camiseta.c, pantalon: R.pantalon.c, zapatos: R.zapatos.c }; humCache.estiloRopa({ mangas: R.mangas, camiseta: { t: R.camiseta.t }, pantalon: { l: R.pantalon.l || "largo", t: R.pantalon.t }, zapatos: { e: R.zapatos.e || "zapatillas", t: R.zapatos.t } }); }
+const HG = { head: "Cabeza", forehead: "Frente", eyebrows: "Cejas", neck: "Cuello", eyes: "Ojos", nose: "Nariz", mouth: "Boca", ears: "Orejas", chin: "Mentón", cheek: "Pómulos", breast: "Pecho" };
+const HT = { breast: "pecho", size: "tamaño", firmness: "firmeza", trans: "posición", dist: "separación", point: "punta", volume: "volumen", scale: "tamaño", vert: "alto", horiz: "ancho", depth: "fondo", trans: "posición", width: "ancho", height: "alto", angle: "ángulo", round: "redonda", oval: "ovalada", square: "cuadrada", rectangular: "rectangular", triangular: "triangular", invertedtriangular: "triángulo inv.", diamond: "diamante", fat: "gordura", age: "edad", nose: "", mouth: "", eye: "", ear: "", chin: "", cheek: "", head: "", brow: "", eyebrows: "", forehead: "", neck: "", lowerlip: "labio inf.", upperlip: "labio sup.", lip: "labio", bag: "bolsa", fold: "pliegue", push: "separación", corner: "comisura", bones: "hueso", volume: "volumen", prominent: "prominente", cleft: "hendidura", jaw: "mandíbula", drop: "caída", point: "punta", base: "base", bridge: "puente", hump: "caballete", curve: "curva", flaring: "aletas", nostrils: "fosas", compression: "compresión", greek: "griega", septumangle: "tabique", lobe: "lóbulo", wing: "ala", flap: "pabellón", shape: "forma", rot: "giro", dimples: "hoyuelos", laugh: "risa", lines: "arrugas", cupidsbow: "arco cupido", philtrum: "surco", angles: "comisuras", middle: "centro", ext: "extremo", double: "papada", temple: "sienes", nubian: "prominente", back: "trasero", epicanthus: "epicanto", prognathism: "prognatismo", inner: "interior", tone: "tono" };
+function humPanel() {
+  const hm = def.humano ||= { macro: { ...MACRO0 }, mod: {}, ojo: "#4a7ab0" }, M = hm.macro, sl = (id, l, v, mn, mx) => `<div class="n3"><span>${l}</span><input type="range" min="${mn}" max="${mx}" step="0.02" data-hm="${id}" value="${v}" style="grid-column:span 3"></div>`;
+  const cuerpo = `<div class="n3"><span>Sexo</span><div class="fila" style="grid-column:span 3">${[["1", "Hombre"], ["0", "Mujer"]].map(([v, l]) => `<button data-hgen="${v}" ${(M.genero >= 0.5 ? "1" : "0") === v ? 'style="outline:2px solid #6cf"' : ""}>${l}</button>`).join("")}</div></div>${sl("m.edad", "Joven ↔ Mayor", M.edad, 0.5, 1)}${sl("m.peso", "Delgado ↔ Corpulento", M.peso ?? 0.5, 0, 1)}${sl("m.musculo", "Flácido ↔ Musculoso", M.musculo ?? 0.5, 0, 1)}<h3>Origen (se reparten entre sí)</h3>${sl("m.caucasian", "Europeo", M.caucasian, 0, 1)}${sl("m.african", "Africano", M.african, 0, 1)}${sl("m.asian", "Asiático", M.asian, 0, 1)}`;
+  const grupos = {}; for (const s of humCache ? humCache.J.sliders : []) { const g = s.n.split("/")[0]; (grupos[g] ||= []).push(s); }
+  let det = ""; for (const g of Object.keys(HG)) { if (!grupos[g]) continue; det += `<details><summary>${HG[g]}</summary>`; for (const s of grupos[g]) { const nm = s.n.split("/")[1].split(":")[0], lab = nm.replace(/^[lr]-/, "").split("-").map((w) => HT[w] ?? w).filter(Boolean).join(" ") || nm, [a, b] = s.bi ? s.n.split(":")[1].split("|") : ["", ""]; det += sl("s." + s.n, lab + (s.bi ? ` (${a}↔${b})` : ""), hm.mod[s.n] || 0, s.bi ? -1 : 0, 1); } det += "</details>"; }
+  const cara = `<div class="n3"><span>Ojos</span><input type="color" data-hm="ojo" value="${hm.ojo || "#4a7ab0"}" style="grid-column:span 3;padding:0;height:26px"></div><div class="fila"><button data-hm="reset">Restablecer cara</button></div>` + sec("cdet", "Retoques finos de la cara", det);
+  const pelo = `<div class="n3"><span>Estilo</span><select data-hm="p.e" style="grid-column:span 2">${(humCache ? humCache.ESTILOS : []).map((e) => `<option ${((hm.pelo?.e) ?? "corto") === e ? "selected" : ""}>${e}</option>`).join("")}</select><input type="color" data-hm="p.c" value="${hm.pelo?.c || "#3b2a1d"}" style="padding:0;height:26px"></div>`;
+  const obj = `<div class="n3"><span>Arma</span><select data-hm="a.e" style="grid-column:span 3">${(humCache ? humCache.ARMAS : []).map((e) => `<option ${((hm.arma) || "ninguna") === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>`;
+  return sec("cue", "1 · Cuerpo", cuerpo, true) + sec("car", "2 · Cara", cara) + sec("pel", "3 · Pelo", pelo);
+}
+function humCambia(k, v) {
+  const hm = def.humano, H = humCache; if (!H) return;
+  if (k === "ojo") { hm.ojo = v; H.ponOjo(v); return; }
+  if (k === "reset") { hm.mod = {}; H.mod = hm.mod; H.aplica(); panel(); return; }
+  const [t, n] = [k.slice(0, 1), k.slice(2)]; if (t === "a") { hm.arma = v === "ninguna" ? "" : v; H.setArma(hm.arma); return; } if (t === "p") { (hm.pelo ||= { e: "corto", c: "#3b2a1d" })[n] = v; H.setPelo(hm.pelo.e, hm.pelo.c); return; } v = +v; if (t === "m") hm.macro[n] = v; else hm.mod[n] = v;
+  if (t === "m" && ORIG.includes(n)) {                      // Europeo / Africano / Asiático siempre suman 1: al bajar uno suben los otros (a 0 todos daba un negro sin rasgos)
+    const o = ORIG.filter((q) => q !== n), r = 1 - v, so = o.reduce((a, q) => a + (hm.macro[q] || 0), 0);
+    for (const q of o) hm.macro[q] = so > 1e-4 ? (hm.macro[q] || 0) / so * r : q === (n === "caucasian" ? "african" : "caucasian") ? r : 0;
+    for (const q of ORIG) { const el = document.querySelector(`[data-hm="m.${q}"]`); if (el && q !== n) el.value = hm.macro[q]; }
+  }
+  H.macro = hm.macro; H.mod = hm.mod; H.aplica();
+}
+function ropaPanel() {
+  if (def.base === "humano") {
+    const R = { ...ROPA0, ...(def.ropa || {}) }, op = (lista, v) => lista.map((m) => `<option ${v === m ? "selected" : ""}>${m}</option>`).join(""), col = (k) => `<input type="color" data-rp="${k}.c" value="${R[k].c}" style="padding:0;height:26px">`, tela = (k) => `<div class="n3"><span>Tela</span><select data-rp="${k}.t" style="grid-column:span 3">${op(TIPOS, R[k].t)}</select></div>`;
+    return humPanel() + sec("rop", "4 · Ropa", `
+    <div class="n3"><span>Camiseta</span><select data-rp="mangas">${op(["corta", "larga", "sin"], R.mangas)}</select>${col("camiseta")}</div>${tela("camiseta")}
+    <div class="n3"><span>Pantalón</span><select data-rp="pantalon.l">${op(["largo", "corto"], R.pantalon.l || "largo")}</select>${col("pantalon")}</div>${tela("pantalon")}
+    <div class="n3"><span>Zapatos</span><select data-rp="zapatos.e">${op(["zapatillas", "botas", "descalzo"], R.zapatos.e || "zapatillas")}</select>${col("zapatos")}</div>${tela("zapatos")}`) + sec("obj", "5 · Objeto en la mano", `<div class="n3"><span>Arma</span><select data-hm="a.e" style="grid-column:span 3">${(humCache ? humCache.ARMAS : []).map((e) => `<option ${((def.humano || {}).arma || "ninguna") === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>`); }
+  const R = { ...ROPA0, ...(def.ropa || {}) }, tp = (k) => `<select data-rp="${k}.t">${TIPOS.map((t) => `<option ${R[k].t === t ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+  return sec("per", "Persona", personaPanel(), true) + sec("rop", "Ropa", `<h3>Estilos hechos</h3><div class="fila">${Object.keys(ROPAS).map((k) => `<button data-ropa="${k}">${k}</button>`).join("")}</div>
+  <div class="n3"><span>Camiseta</span><input type="color" data-rp="camiseta.c" value="${R.camiseta.c}" style="padding:0;height:26px">${tp("camiseta")}<span></span></div>
+  <div class="n3"><span>Pantalón</span><input type="color" data-rp="pantalon.c" value="${R.pantalon.c}" style="padding:0;height:26px">${tp("pantalon")}<span></span></div>
+  <div class="n3"><span>Zapatos</span><input type="color" data-rp="zapatos.c" value="${R.zapatos.c}" style="padding:0;height:26px">${tp("zapatos")}<span></span></div>
+  <div class="n3"><span>Mangas</span><select data-rp="mangas" style="grid-column:span 3">${["corta", "larga"].map((m) => `<option ${R.mangas === m ? "selected" : ""}>${m}</option>`).join("")}</select></div>`, true);
+}
+function ropaCambia(k, v) { if (def.base === "humano") { const R = def.ropa = JSON.parse(JSON.stringify({ ...ROPA0, ...(def.ropa || {}) })); const [a, b] = k.split("."); if (b) R[a][b] = v; else R[a] = v; humColores(); return; } if (k.startsWith("p.")) { const P = persona(), n = k.slice(2); P[n] = /^(nariz|labios|ojos|ceja|peso)$/.test(n) ? +v : v; refrescaPersona(); return; } const R = def.ropa = JSON.parse(JSON.stringify({ ...ROPA0, ...(def.ropa || {}) })); const [a, b] = k.split("."); if (b) R[a][b] = v; else R[a] = v; refrescaPersona(); }
+function mis() { let g = {}; try { g = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {} $("mis").innerHTML = Object.keys(g).map((k) => `<button data-m="${k}">📂 ${k}</button>`).join(""); }
+function todo() { panel(); reconstruye(); }
+$("panel").addEventListener("input", (e) => {
+  const t = e.target, p = def.piezas[sel];
+  if (t.dataset.hm) { humCambia(t.dataset.hm, t.value); return; }
+  if (t.dataset.rp) { ropaCambia(t.dataset.rp, t.value); return; }
+  if (t.dataset.k) { guarda(); const v = parseFloat(t.value); if (!isNaN(v)) { p[t.dataset.k][+t.dataset.i] = v; reconstruye(); } }
+  else if (t.id === "pc") { p.c = t.value; reconstruye(); } else if (t.id === "pn") { p.n = t.value; $("lista").innerHTML = lista(); } else if (t.id === "nm") def.nombre = t.value;
+});
+$("panel").addEventListener("change", (e) => { const t = e.target, p = def.piezas[sel]; if (t.dataset.rp) { ropaCambia(t.dataset.rp, t.value); return; } if (t.id === "pe") { guarda(); p.e = t.checked; todo(); } else if (t.id === "pf") { guarda(); p.f = t.value; reconstruye(); } else if (t.id === "tp") def.tipo = t.value; else if (t.id === "sn") snap = +t.value;
+  else if (t.id === "fi") { const f = t.files[0]; if (f) f.text().then((s) => { try { guarda(); def = JSON.parse(s); sel = 0; todo(); } catch (er) { alert("JSON no válido"); } }); } });
+$("panel").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-i],[data-ej],[data-add],[data-m],button"); if (!t) return;
+  if (t.dataset.i !== undefined && t.parentElement.id === "lista") { sel = +t.dataset.i; todo(); if (pts) enfoca(); return; }
+  if (t.dataset.ropa) { def.ropa = JSON.parse(JSON.stringify(ROPAS[t.dataset.ropa])); refrescaPersona(); panel(); return; }
+  if (t.dataset.hgen !== undefined) {                         // Hombre / Mujer: se elige uno u otro (nada de mezclar los dos con un deslizador)
+    const hm = def.humano, H = humCache; if (!hm || !H) return; const hombre = t.dataset.hgen === "1", pe = hm.pelo?.e ?? "corto";
+    hm.macro.genero = hombre ? 1 : 0; if (["corto", "corto hombre 2", "bob con flequillo"].includes(pe)) { hm.pelo = { e: hombre ? "corto hombre 2" : "bob con flequillo", c: hm.pelo?.c || "#3b2a1d" }; H.setPelo(hm.pelo.e, hm.pelo.c); }
+    if (hombre) delete hm.mod["breast/size:menos|mas"]; else hm.mod["breast/size:menos|mas"] ??= 0.6;
+    H.macro = hm.macro; H.mod = hm.mod; H.aplica(); panel(); return;
+  }
+  if (t.dataset.gen) { const P = persona(); P.genero = t.dataset.gen; if (P.genero === "mujer" && P.estilo === "corto") P.estilo = "largo"; else if (P.genero === "hombre" && P.estilo === "largo") P.estilo = "corto"; refrescaPersona(); panel(); return; }
+  if (t.dataset.ori) { const P = persona(); Object.assign(P, ORIGENES[t.dataset.ori], { origen: t.dataset.ori }); refrescaPersona(); panel(); return; }
+  if (t.dataset.ej) { guarda(); def = clonaDef(EJEMPLOS[t.dataset.ej]); sel = 0; todo(); }
+  else if (t.dataset.add) { guarda(); def.piezas.push({ n: t.dataset.add, f: t.dataset.add, p: [0, 10, 0], r: [0, 0, 0], s: [10, 10, 10], c: "#c0c8d8", e: false }); sel = def.piezas.length - 1; todo(); }
+  else if (t.dataset.m) { const g = JSON.parse(localStorage.getItem(LS) || "{}"); if (g[t.dataset.m]) { guarda(); def = clonaDef(g[t.dataset.m]); sel = 0; todo(); } }
+  else if (t.id === "dup") { guarda(); def.piezas.push(clonaDef(def.piezas[sel])); def.piezas.at(-1).p[0] += 6; sel = def.piezas.length - 1; todo(); }
+  else if (t.id === "del") { if (def.piezas.length > 1) { guarda(); def.piezas.splice(sel, 1); sel = Math.max(0, sel - 1); todo(); } }
+  else if (t.id === "und") deshace();
+  else if (t.id === "bpts") { pts = !pts; ptSel = -1; todo(); if (pts) enfoca(); }
+  else if (t.id === "rpt") { guarda(); delete def.piezas[sel].v; todo(); }
+  else if (t.dataset.cara) { guarda(); cara(t.dataset.cara); todo(); }
+  else if (t.id === "gua") { const g = JSON.parse(localStorage.getItem(LS) || "{}"); g[def.nombre || "modelo"] = def; localStorage.setItem(LS, JSON.stringify(g)); t.textContent = "✓ Guardado"; setTimeout(() => (t.textContent = "Guardar en el navegador"), 1400); mis(); }
+  else if (t.id === "baj") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(def, null, 1)], { type: "application/json" })); a.download = (def.nombre || "modelo") + ".json"; a.click(); }
+  else if (t.id === "sub") $("fi").click();
+});
+addEventListener("keydown", (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === "z" && (e.ctrlKey || e.metaKey)) { deshace(); e.preventDefault(); } if (e.key === "Escape" && modo !== "edita") salePrueba(); if (e.key.toLowerCase() === "f" && modo === "edita") enfoca(); });
+$("bver").onclick = () => { tgt.set(0, 15, 0); dist = 150; if (pts) gizmo(); };
+$("benf").onclick = enfoca;
+$("bmal").onclick = () => { rej.visible = !rej.visible; $("bmal").classList.toggle("on", rej.visible); };
+
+// ── modo prueba: volar (avion), conducir (coche), pasear (personaje / objeto)
+const K = new Set(); addEventListener("keydown", (e) => { if (modo === "edita") return; K.add(e.key.toLowerCase()); if (e.key.startsWith("Arrow") || e.key === " ") e.preventDefault(); }); addEventListener("keyup", (e) => K.delete(e.key.toLowerCase())); addEventListener("blur", () => K.clear());
+let sim = null, sg = null, suelo = null, camSnap = false;
+$("bprueba").onclick = () => (modo === "edita" ? entraPrueba() : salePrueba());
+function entraPrueba() {
+  modo = "prueba"; $("bprueba").textContent = "■ Salir (Esc)"; flecha.clear(); rej.visible = false; $("panel").style.opacity = 0.4; $("panel").style.pointerEvents = "none";
+  if (mod) esc.remove(mod); sg = hazModeloPiezas(def, 1); esc.add(sg); if (maniqui) sg.add(maniqui);
+  suelo = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.MeshBasicMaterial({ color: "#3d6b3a" })); suelo.rotation.x = -Math.PI / 2; suelo.position.y = -0.5; esc.add(suelo);
+  const g2 = new THREE.GridHelper(20000, 400, 0x4f8a4a, 0x4f8a4a); g2.position.y = -0.4; suelo.userData.g = g2; esc.add(g2);
+  const pista = new THREE.Mesh(new THREE.PlaneGeometry(40, 600), new THREE.MeshBasicMaterial({ color: "#555a66" })); pista.rotation.x = -Math.PI / 2; pista.position.set(0, -0.3, -250); suelo.userData.p = pista; esc.add(pista);
+  let H = def.base ? (def.altoBase || 62) : 20; if (!def.base) { const bb = new THREE.Box3().setFromObject(sg); if (isFinite(bb.max.y - bb.min.y)) H = Math.max(10, bb.max.y - bb.min.y, Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) * 0.6); }
+  sim = { pos: new THREE.Vector3(0, 0, 40), q: new THREE.Quaternion(), vel: 0, thr: 0, head: 0, H }; vFrente = !!maniHum; camSnap = true; $("hud").style.display = "block"; esc.background = new THREE.Color("#7ec0ee");
+}
+function salePrueba() {
+  modo = "edita"; $("bprueba").textContent = "▶ Probar"; $("panel").style.opacity = 1; $("panel").style.pointerEvents = ""; if (maniqui) esc.add(maniqui); esc.remove(sg); esc.remove(suelo); esc.remove(suelo.userData.g); esc.remove(suelo.userData.p); sim = null; $("hud").style.display = "none"; esc.background = new THREE.Color("#262c3c"); rej.visible = $("bmal").classList.contains("on"); K.clear(); tgt.set(0, 15, 0); todo();
+}
+const ZY = new THREE.Vector3(0, 1, 0), tmp = new THREE.Vector3(), qt = new THREE.Quaternion(), camP = new THREE.Vector3(), camL = new THREE.Vector3();
+function paso(dt) {
+  const s = sim, tp = def.tipo, k = (x) => (K.has(x) ? 1 : 0), fwd = tmp.set(0, 0, -1).applyQuaternion(s.q);
+  if (tp === "avion") {
+    s.thr = Math.max(0, Math.min(1, s.thr + (k("w") - k("s")) * dt * 0.6)); const vmax = 170; s.vel += (s.thr * vmax - s.vel) * Math.min(1, dt * 0.5);
+    const volando = s.pos.y > 0.5 || s.vel > 70, cab = (k("arrowdown") - k("arrowup")), ale = (k("arrowleft") - k("arrowright")), tim = (k("a") - k("d"));
+    if (volando) {
+      qt.setFromAxisAngle(new THREE.Vector3(1, 0, 0), cab * 1.1 * dt); s.q.multiply(qt);
+      qt.setFromAxisAngle(new THREE.Vector3(0, 0, 1), ale * 1.8 * dt); s.q.multiply(qt);
+      qt.setFromAxisAngle(ZY, tim * 0.7 * dt); s.q.multiply(qt);
+      const der = tmp.set(1, 0, 0).applyQuaternion(s.q); qt.setFromAxisAngle(ZY, der.y * 1.3 * dt); s.q.premultiply(qt);   // el alabeo curva el rumbo
+      if (s.vel < 60) { const caer = (60 - s.vel) / 60; s.pos.y -= caer * 40 * dt; const fw = new THREE.Vector3(0, 0, -1).applyQuaternion(s.q); if (fw.y > -0.5) { qt.setFromAxisAngle(new THREE.Vector3(1, 0, 0), -caer * 0.6 * dt); s.q.multiply(qt); } }   // pérdida de sustentación: el morro cae
+    } else { const e = new THREE.Euler().setFromQuaternion(s.q, "YXZ"); s.head = e.y + (k("a") - k("d")) * 0.8 * dt * Math.min(1, s.vel / 30); s.q.setFromEuler(new THREE.Euler(0, s.head, 0, "YXZ")); }
+    const f2 = new THREE.Vector3(0, 0, -1).applyQuaternion(s.q); s.pos.addScaledVector(f2, s.vel * dt);
+    if (s.pos.y <= 0) { s.pos.y = 0; const e = new THREE.Euler().setFromQuaternion(s.q, "YXZ"); if (e.x < -0.02 || Math.abs(e.z) > 0.02) { e.x *= 0.85; e.z *= 0.85; s.q.setFromEuler(e); } if (s.vel < 70) { const e2 = new THREE.Euler().setFromQuaternion(s.q, "YXZ"); e2.x = Math.max(0, e2.x); s.q.setFromEuler(e2); } }
+    sg.position.copy(s.pos); sg.quaternion.copy(s.q);
+    $("hud").innerHTML = `<b>${def.nombre || "avioneta"}</b> · velocidad ${s.vel | 0} · altura ${s.pos.y | 0}<br>W/S: motor · ↑/↓: morro · ←/→: alabeo · A/D: timón · Esc: salir`;
+  } else if (tp === "coche") {
+    const ac = k("w") - k("s"); s.vel += ac * 120 * dt; s.vel *= 1 - Math.min(1, dt * (ac ? 0.4 : 1.2)); s.vel = Math.max(-60, Math.min(220, s.vel)); s.head += (k("a") - k("d")) * 1.6 * dt * Math.max(-1, Math.min(1, s.vel / 60));
+    s.q.setFromAxisAngle(ZY, s.head); s.pos.addScaledVector(new THREE.Vector3(0, 0, -1).applyQuaternion(s.q), s.vel * dt); sg.position.copy(s.pos); sg.quaternion.copy(s.q);
+    $("hud").innerHTML = `<b>${def.nombre || "coche"}</b> · ${Math.abs(s.vel) | 0}<br>W/S: acelerar y frenar · A/D: girar · Esc: salir`;
+  } else {
+    const ac = k("w") - k("s"); s.vel = ac * 60; if (maniHum) maniHum.pose(dt, s.vel); if (maniMx) { const q = s.vel ? "Walk_Loop" : "Idle_Loop"; if (q !== maniCur && maniAct[q]) { maniAct[q].reset().play(); if (maniAct[maniCur]) maniAct[q].crossFadeFrom(maniAct[maniCur], 0.2, false); maniCur = q; } maniMx.update(dt); } s.head += (k("a") - k("d")) * 2.4 * dt; s.q.setFromAxisAngle(ZY, s.head); s.pos.addScaledVector(new THREE.Vector3(0, 0, -1).applyQuaternion(s.q), s.vel * dt); sg.position.copy(s.pos); sg.position.y = Math.abs(Math.sin(performance.now() / 120)) * (s.vel ? 1.2 : 0); sg.quaternion.copy(s.q);
+    $("hud").innerHTML = `<b>${def.nombre || def.tipo}</b><br>W/S: andar · A/D: girar · C: cámara de frente · Esc: salir`;
+  }
+  const atras = tp === "avion" ? 85 : Math.max(70, s.H * 2.6), alto = tp === "avion" ? 24 : Math.max(18, s.H * 0.75); camP.set(0, alto, vFrente ? -atras : atras).applyQuaternion(tp === "avion" ? s.q : s.q).add(s.pos); if (camP.y < 3) camP.y = 3;
+  if (camSnap) { cam.position.copy(camP); camSnap = false; } else cam.position.lerp(camP, Math.min(1, dt * 5)); camL.copy(s.pos); camL.y += tp === "avion" ? 10 : s.H * 0.45; cam.lookAt(camL);
+}
+function tam() { const v = $("vista"), w = v.clientWidth, h = v.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } addEventListener("resize", tam);
+addEventListener("keydown", (e) => { if (e.key === "c" || e.key === "C") { vFrente = !vFrente; camSnap = true; } });
+let ult = performance.now();
+r.setAnimationLoop(() => { const n = performance.now(), dt = Math.min((n - ult) / 1000, 0.05); ult = n; if (modo === "edita") { camara(); if (flecha.children.length) { if (pts) { flecha.scale.setScalar(1); flecha.children.forEach((o) => { if (o.userData.pt !== undefined) o.scale.setScalar(cam.position.distanceTo(o.position) * 0.0075); }); } else flecha.scale.setScalar(dist / 140); } } else if (sim) paso(dt); r.render(esc, cam); });
+todo(); tam();
+</script></body></html>

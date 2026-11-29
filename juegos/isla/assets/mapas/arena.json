@@ -1,0 +1,320 @@
+{
+ "formato": 2,
+ "nombre": "arena",
+ "titulo": "Arena",
+ "mundo": {
+  "fisica": "q3",
+  "combate": true,
+  "camara": "primera"
+ },
+ "salas": [
+  {
+   "id": "a",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     1600,
+     0
+    ],
+    [
+     1600,
+     1000
+    ],
+    [
+     0,
+     1000
+    ]
+   ],
+   "suelo": 0,
+   "techo": 640,
+   "luz": 235,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "p",
+   "poligono": [
+    [
+     1600,
+     0
+    ],
+    [
+     2000,
+     0
+    ],
+    [
+     2000,
+     1000
+    ],
+    [
+     1600,
+     1000
+    ]
+   ],
+   "suelo": 192,
+   "techo": 640,
+   "luz": 255,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "e0",
+   "poligono": [
+    [
+     0,
+     1000
+    ],
+    [
+     400,
+     1000
+    ],
+    [
+     400,
+     1100
+    ],
+    [
+     0,
+     1100
+    ]
+   ],
+   "suelo": 24,
+   "techo": 640,
+   "luz": 235,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "e1",
+   "poligono": [
+    [
+     0,
+     1100
+    ],
+    [
+     400,
+     1100
+    ],
+    [
+     400,
+     1200
+    ],
+    [
+     0,
+     1200
+    ]
+   ],
+   "suelo": 48,
+   "techo": 640,
+   "luz": 235,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "e2",
+   "poligono": [
+    [
+     400,
+     1100
+    ],
+    [
+     800,
+     1100
+    ],
+    [
+     800,
+     1200
+    ],
+    [
+     400,
+     1200
+    ]
+   ],
+   "suelo": 72,
+   "techo": 640,
+   "luz": 235,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "e3",
+   "poligono": [
+    [
+     800,
+     1100
+    ],
+    [
+     1200,
+     1100
+    ],
+    [
+     1200,
+     1200
+    ],
+    [
+     800,
+     1200
+    ]
+   ],
+   "suelo": 96,
+   "techo": 640,
+   "luz": 235,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  }
+ ],
+ "inicio": {
+  "x": 200,
+  "y": 500,
+  "yaw": -1.5708
+ },
+ "impulsos": [
+  {
+   "x": 1480,
+   "y": 500,
+   "radio": 40,
+   "v": [
+    330,
+    0,
+    560
+   ]
+  }
+ ],
+ "camaras": [
+  {
+   "x": 1800,
+   "y": 500,
+   "radio": 260,
+   "modo": "cenital"
+  }
+ ],
+ "objetos": [
+  {
+   "tipo": "arma",
+   "arma": "escopeta",
+   "x": 600,
+   "y": 200
+  },
+  {
+   "tipo": "arma",
+   "arma": "plasma",
+   "x": 600,
+   "y": 800
+  },
+  {
+   "tipo": "arma",
+   "arma": "railgun",
+   "x": 1850,
+   "y": 850
+  },
+  {
+   "tipo": "arma",
+   "arma": "cohete",
+   "x": 1000,
+   "y": 500,
+   "cantidad": 10
+  },
+  {
+   "tipo": "megasalud",
+   "x": 1800,
+   "y": 150
+  },
+  {
+   "tipo": "armadura",
+   "x": 1200,
+   "y": 150
+  },
+  {
+   "tipo": "vida",
+   "x": 200,
+   "y": 150
+  },
+  {
+   "tipo": "vida",
+   "x": 200,
+   "y": 850
+  },
+  {
+   "tipo": "municion",
+   "arma": "ametralladora",
+   "x": 900,
+   "y": 150
+  },
+  {
+   "tipo": "bot",
+   "x": 1300,
+   "y": 200
+  },
+  {
+   "tipo": "bot",
+   "x": 1300,
+   "y": 800
+  },
+  {
+   "tipo": "bot",
+   "x": 900,
+   "y": 500
+  },
+  {
+   "tipo": "bot",
+   "x": 1850,
+   "y": 500
+  }
+ ],
+ "puntos": [
+  {
+   "x": 200,
+   "y": 500
+  },
+  {
+   "x": 1300,
+   "y": 150
+  },
+  {
+   "x": 1300,
+   "y": 850
+  },
+  {
+   "x": 800,
+   "y": 500
+  },
+  {
+   "x": 1850,
+   "y": 500
+  }
+ ],
+ "pasos": [
+  {
+   "x": 1900,
+   "y": 500,
+   "radio": 70,
+   "destino": "fase_iso",
+   "efecto": "niebla",
+   "llegada": {
+    "x": 120,
+    "y": 500,
+    "yaw": -1.5708
+   }
+  }
+ ]
+}

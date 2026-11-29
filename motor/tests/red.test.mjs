@@ -1,0 +1,21 @@
+// bun tests/red.test.mjs — servidor de salas: unirse, anfitrión, reenvío, empezar, salida del anfitrión
+import { arranca } from "../../servidor.ts";
+let ok = true; const chk = (n, c, v) => { console.log((c ? "OK  " : "FALLA ") + n + (v !== undefined ? "  → " + v : "")); if (!c) ok = false; };
+const srv = arranca(0), url = `ws://127.0.0.1:${srv.port}/ws`, esp = (ms = 150) => new Promise((r) => setTimeout(r, ms));
+const cli = async (sala, nombre) => { const ws = new WebSocket(url), msgs = []; ws.onmessage = (e) => msgs.push(JSON.parse(e.data)); await new Promise((r) => (ws.onopen = r)); if (sala) ws.send(JSON.stringify({ t: "hola", sala, nombre })); return { ws, msgs, send: (o) => ws.send(JSON.stringify(o)) }; };
+const A = await cli("abc", "Ana"), B = await cli("ABC", "Beto"), C = await cli("otra", "Cris"); await esp();
+const bA = A.msgs.find((m) => m.t === "bienvenida"), bB = B.msgs.find((m) => m.t === "bienvenida");
+chk("el primero es el anfitrión", bA && bA.host === bA.id);
+chk("el segundo entra en la misma sala (sin importar mayúsculas) y ve a los dos", bB && bB.jugadores.length === 2 && bB.host === bA.id);
+chk("el anfitrión recibe 'entra'", A.msgs.some((m) => m.t === "entra" && m.nombre === "Beto"));
+A.send({ t: "est", x: 5, y: 6 }); await esp();
+chk("el estado se reenvía a los demás con 'de'", B.msgs.some((m) => m.t === "est" && m.x === 5 && m.de === bA.id));
+chk("no se reenvía a otra sala ni al propio emisor", !C.msgs.some((m) => m.t === "est") && !A.msgs.some((m) => m.t === "est"));
+B.send({ t: "empieza" }); await esp(); chk("solo el anfitrión puede empezar", !A.msgs.some((m) => m.t === "empieza"));
+A.send({ t: "empieza" }); await esp(); chk("empieza para todos con el orden", A.msgs.some((m) => m.t === "empieza" && m.orden.length === 2) && B.msgs.some((m) => m.t === "empieza"));
+const D = await cli("abc", "Dani"); await esp(); chk("no se puede entrar a una carrera empezada", D.msgs.some((m) => m.t === "error"));
+A.ws.close(); await esp(); chk("al irse el anfitrión, el siguiente lo es", B.msgs.some((m) => m.t === "host" && m.id === bB.id) && B.msgs.some((m) => m.t === "sale" && m.id === bA.id));
+B.send({ t: "lobby" }); await esp(); chk("el nuevo anfitrión puede volver a la sala de espera", B.msgs.some((m) => m.t === "lobby"));
+const f = await fetch(`http://127.0.0.1:${srv.port}/juegos/carreras/index.html`); chk("sirve los ficheros del juego", f.status === 200);
+const g = await fetch(`http://127.0.0.1:${srv.port}/servidor.ts`); chk("no sirve el código del servidor", g.status === 403, g.status);
+srv.stop(true); console.log(ok ? "\nTODO OK" : "\nHAY FALLOS"); process.exit(ok ? 0 : 1);

@@ -1,0 +1,12 @@
+{
+ "titulo": "La isla",
+ "descripcion": "Terreno, casa con puerta, muelle del plató y paso a la arena y a la fase isométrica. Vuelo con E.",
+ "inicio": "isla",
+ "mapas": [
+  "isla",
+  "arena",
+  "fase_iso"
+ ],
+ "tex": [],
+ "modelos": []
+}

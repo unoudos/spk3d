@@ -1,0 +1,70 @@
+{
+ "formato": 2,
+ "nombre": "faro",
+ "titulo": "El faro",
+ "mundo": {"fisica": "q3", "camara": "primera"},
+ "ambiente": {"sinte": "viento", "vol": 0.25},
+ "sonidos": [
+  {"id": "generador", "sinte": "motor", "x": 450, "y": 960, "z": 40, "radio": 420, "vol": 0.5}
+ ],
+ "salas": [
+  {
+   "id": "playa",
+   "poligono": [[0, 0], [1000, 0], [1000, 800], [0, 800]],
+   "suelo": 0,
+   "techo": 500,
+   "luz": 240,
+   "tex": {"suelo": "arena", "pared": "piedra", "techo": "piedra"},
+   "abierta": true
+  },
+  {
+   "id": "puerta1",
+   "poligono": [[400, 800], [500, 800], [500, 820], [400, 820]],
+   "suelo": 0,
+   "techo": 200,
+   "luz": 220,
+   "tex": {"pared": "metal", "suelo": "losas", "techo": "metal"},
+   "puerta": {"manual": true}
+  },
+  {
+   "id": "hall",
+   "poligono": [[300, 820], [600, 820], [600, 1100], [300, 1100]],
+   "suelo": 0,
+   "techo": 300,
+   "luz": 150,
+   "tex": {"suelo": "losas", "pared": "ladrillo", "techo": "piedra"}
+  },
+  {
+   "id": "puerta2",
+   "poligono": [[400, 1100], [500, 1100], [500, 1120], [400, 1120]],
+   "suelo": 0,
+   "techo": 200,
+   "luz": 220,
+   "tex": {"pared": "metal", "suelo": "losas", "techo": "metal"},
+   "puerta": {"manual": true}
+  },
+  {
+   "id": "torre",
+   "poligono": [[300, 1120], [600, 1120], [600, 1400], [300, 1400]],
+   "suelo": 0,
+   "techo": 360,
+   "luz": 90,
+   "tex": {"suelo": "hormigon", "pared": "hormigon", "techo": "piedra"}
+  }
+ ],
+ "inicio": {"x": 150, "y": 120, "yaw": 0},
+ "scripts": ["faro.js"],
+ "npcs": [
+  {"id": "marinero", "nombre": "Marinero", "x": 250, "y": 420, "color": "#3a6fd0", "tipo": "humano"}
+ ],
+ "cosas": [
+  {"id": "llave", "x": 880, "y": 140, "forma": "llave", "color": "#ffd23a"},
+  {"id": "aceite", "x": 340, "y": 900, "forma": "botella", "color": "#e0a020"},
+  {"id": "lampara", "x": 450, "y": 1350, "forma": "farol", "color": "#ffffff", "fijo": true}
+ ],
+ "zonas": [
+  {"id": "p1", "x": 450, "y": 735, "radio": 90},
+  {"id": "p2", "x": 450, "y": 1050, "radio": 90},
+  {"id": "lampara", "x": 450, "y": 1320, "radio": 90}
+ ]
+}

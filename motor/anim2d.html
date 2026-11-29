@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Animación 2D · Spk3d</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#eee;font:14px system-ui,sans-serif;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:calc(100% - 52px);display:block;touch-action:none}
+#barra{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;gap:8px;align-items:center;padding:0 10px;background:#181b22;border-top:1px solid #0008}
+button,select{font:inherit;color:inherit;background:#262b37;border:1px solid #394055;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{background:#2f3646}
+#t{flex:1;min-width:60px}
+small{opacity:.7;white-space:nowrap}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="barra">
+  <button id="bp" title="Reproducir / pausar">⏸</button>
+  <input id="t" type="range" min="0" max="1000" value="0">
+  <small id="tt">0.0 s</small>
+  <select id="vel" title="Velocidad"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  <button id="mu" title="Sonido">🔊</button>
+  <button id="pf" title="Pantalla completa">⛶</button>
+</div>
+<script type="module">
+import { Anim2D } from "./src/anim2d.js";
+const $ = (i) => document.getElementById(i);
+const url = new URLSearchParams(location.search).get("escena") || "escenas2d/moto.json";
+const a = await Anim2D.carga($("cv"), url);
+a.autoAjusta();
+document.title = (a.E.nombre || "Animación 2D") + " · Spk3d";
+const sl = $("t");
+let arrastra = false;
+a.alAvanzar = (t) => { if (!arrastra) sl.value = (t / a.duracion) * 1000; $("tt").textContent = t.toFixed(1) + " s"; };
+$("bp").onclick = () => { if (a.reproduciendo) { a.pause(); $("bp").textContent = "▶"; } else { a.play(); $("bp").textContent = "⏸"; } };
+sl.oninput = () => { arrastra = true; a.seek((sl.value / 1000) * a.duracion); $("tt").textContent = a.t.toFixed(1) + " s"; };
+sl.onchange = () => { arrastra = false; };
+$("vel").onchange = (e) => { a.velocidad = +e.target.value; };
+$("pf").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); };
+// Los navegadores no dejan sonar hasta que el usuario toca la pantalla: el primer toque desbloquea el audio.
+const desbloquea = () => { a.desbloqueaAudio(); removeEventListener("pointerdown", desbloquea); removeEventListener("keydown", desbloquea); };
+addEventListener("pointerdown", desbloquea); addEventListener("keydown", desbloquea);
+$("mu").onclick = () => { const m = !(a.audio && a.audio.silenciado); if (a.audio) a.audio.ajusta({ silenciado: m }); $("mu").textContent = m ? "🔇" : "🔊"; };
+if (!(a.E.sonidos || []).length) $("mu").style.display = "none";
+window.anim = a;   // para depurar desde la consola
+a.play();
+</script></body></html>

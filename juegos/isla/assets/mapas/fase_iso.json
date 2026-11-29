@@ -1,0 +1,239 @@
+{
+ "formato": 2,
+ "nombre": "fase_iso",
+ "titulo": "Fase isométrica",
+ "mundo": {
+  "fisica": "q3",
+  "combate": true,
+  "camara": "isometrica"
+ },
+ "camara": {
+  "yaw": 45
+ },
+ "fondo": "#10131a",
+ "salas": [
+  {
+   "id": "izq",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     500,
+     0
+    ],
+    [
+     500,
+     1000
+    ],
+    [
+     0,
+     1000
+    ]
+   ],
+   "suelo": 0,
+   "techo": 110,
+   "abierta": true,
+   "luz": 240,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "der",
+   "poligono": [
+    [
+     900,
+     0
+    ],
+    [
+     1400,
+     0
+    ],
+    [
+     1400,
+     1000
+    ],
+    [
+     900,
+     1000
+    ]
+   ],
+   "suelo": 0,
+   "techo": 110,
+   "abierta": true,
+   "luz": 240,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "n",
+   "poligono": [
+    [
+     500,
+     700
+    ],
+    [
+     900,
+     700
+    ],
+    [
+     900,
+     1000
+    ],
+    [
+     500,
+     1000
+    ]
+   ],
+   "suelo": 0,
+   "techo": 110,
+   "abierta": true,
+   "luz": 240,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "s",
+   "poligono": [
+    [
+     500,
+     0
+    ],
+    [
+     900,
+     0
+    ],
+    [
+     900,
+     300
+    ],
+    [
+     500,
+     300
+    ]
+   ],
+   "suelo": 0,
+   "techo": 110,
+   "abierta": true,
+   "luz": 240,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "caja",
+   "poligono": [
+    [
+     500,
+     300
+    ],
+    [
+     900,
+     300
+    ],
+    [
+     900,
+     700
+    ],
+    [
+     500,
+     700
+    ]
+   ],
+   "suelo": 48,
+   "techo": 110,
+   "abierta": true,
+   "luz": 255,
+   "tex": {
+    "suelo": "piedra",
+    "pared": "ladrillo"
+   }
+  }
+ ],
+ "inicio": {
+  "x": 120,
+  "y": 500,
+  "yaw": -1.5708
+ },
+ "objetos": [
+  {
+   "tipo": "arma",
+   "arma": "ametralladora",
+   "x": 700,
+   "y": 500,
+   "cantidad": 100
+  },
+  {
+   "tipo": "vida",
+   "x": 250,
+   "y": 150
+  },
+  {
+   "tipo": "armadura",
+   "x": 250,
+   "y": 850
+  },
+  {
+   "tipo": "arma",
+   "arma": "cohete",
+   "x": 1150,
+   "y": 150,
+   "cantidad": 10
+  },
+  {
+   "tipo": "bot",
+   "x": 1100,
+   "y": 800
+  },
+  {
+   "tipo": "bot",
+   "x": 1150,
+   "y": 400
+  },
+  {
+   "tipo": "bot",
+   "x": 700,
+   "y": 850
+  }
+ ],
+ "puntos": [
+  {
+   "x": 120,
+   "y": 500
+  },
+  {
+   "x": 1100,
+   "y": 500
+  },
+  {
+   "x": 700,
+   "y": 850
+  },
+  {
+   "x": 700,
+   "y": 150
+  }
+ ],
+ "pasos": [
+  {
+   "x": 60,
+   "y": 500,
+   "radio": 40,
+   "destino": "arena",
+   "efecto": "niebla",
+   "llegada": {
+    "x": 1850,
+    "y": 500,
+    "yaw": 1.5708
+   }
+  }
+ ]
+}

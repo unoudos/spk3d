@@ -1,0 +1,12 @@
+{
+ "formato": 2, "nombre": "hola", "titulo": "Hola mundo",
+ "mundo": { "fisica": "q3", "camara": "primera" },
+ "salas": [
+  { "id": "sala", "poligono": [[0, 0], [800, 0], [800, 800], [0, 800]], "suelo": 0, "techo": 240, "luz": 230,
+    "tex": { "suelo": "losas", "pared": "ladrillo", "techo": "piedra" } }
+ ],
+ "inicio": { "x": 400, "y": 150, "yaw": 0 },
+ "scripts": ["hola.js"],
+ "npcs": [{ "id": "robot", "nombre": "Robot", "x": 400, "y": 600, "color": "#4fd0ff", "yaw": 3.1416 }],
+ "cosas": [{ "id": "moneda", "x": 200, "y": 400, "color": "#ffd23a" }]
+}

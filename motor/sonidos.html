@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Spk3d · Sonido del mapa</title>
+<!-- Sección «Sonido» del editor de Spk3d: ambiente/música del mapa y fuentes de sonido colocadas en el plano. By @uno_u_dos · https://github.com/unoudos -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#14161c;color:#e8e8ee;font:14px system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit;background:#2a2e3a;border:1px solid #3a3f4e;border-radius:8px;padding:5px 9px}button.on{background:#2fd673;color:#052;border-color:#2fd673;font-weight:700}button.go{background:#e0a020;color:#210;border-color:#e0a020;font-weight:700}
+#app{display:flex;flex-direction:column;height:100%}#bar{display:flex;gap:6px;padding:6px;background:#1d2029;border-bottom:1px solid #0006;align-items:center;flex-wrap:wrap}
+#cuerpo{flex:1;display:flex;min-height:0}#lado{width:430px;overflow-y:auto;padding:10px;background:#1d2029;border-right:1px solid #0006;flex:0 0 auto}
+#lado h3{margin:12px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.8;display:flex;align-items:center;gap:8px}#lado h3:first-child{margin-top:0}#lado h3 small{opacity:.6;text-transform:none;letter-spacing:0;font-weight:400}
+.fila{background:#232733;border:1px solid #2c3345;border-radius:8px;padding:6px;margin:5px 0;display:flex;gap:5px;align-items:center;flex-wrap:wrap}.fila.sel{border-color:#2fd673}
+.fila input[type=number]{width:62px}.fila input[type=text]{width:90px}.fila select{max-width:130px}.fila label{font-size:11px;opacity:.7}.fila .v{flex:1;min-width:70px}
+#plano{flex:1;min-width:0;position:relative;background:#0f1116}#cv{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#est{padding:4px 10px;font-size:12px;background:#1d2029;border-top:1px solid #0006;min-height:24px}.ok{color:#7be39d}.mal{color:#ff8a8a}
+#ayuda{position:absolute;left:8px;bottom:8px;font-size:12px;opacity:.7;background:#14161cc0;padding:4px 8px;border-radius:6px;pointer-events:none}
+@media(max-width:800px){#cuerpo{flex-direction:column-reverse}#lado{width:100%;height:50%;border-right:0}}
+</style></head><body><div id="app">
+<div id="bar"><b>🔊 Sonido del mapa</b><select id="sProy" title="Proyecto (juego)"></select><select id="sMapa" title="Mapa"></select><button id="bCarga">Abrir</button><span style="flex:1"></span><button id="bParar">■ Parar</button><button id="bGuarda" class="go" disabled>💾 Guardar en el mapa</button></div>
+<div id="cuerpo"><div id="lado">
+ <h3>Ambiente <small>suena en todo el mapa</small><button id="addAmb" style="margin-left:auto">＋</button></h3><div id="lAmb"></div>
+ <h3>Fuentes en el mapa <small>se oyen cerca</small><button id="addFu" style="margin-left:auto">＋</button></h3><div id="lFu"></div>
+ <p style="font-size:12px;opacity:.65;line-height:1.5">En un script puedes usarlas con <code>sonido3d("id", x, y, z)</code> y cambiar el fondo con <code>sonidoAmbiente("viento", 0.3)</code>. Para un archivo propio escribe su ruta (por ejemplo <code>sonidos/musica.mp3</code>, dentro de <code>assets/</code> del juego).</p>
+</div><div id="plano"><canvas id="cv"></canvas><div id="ayuda">Arrastra una fuente para moverla · arrastra el fondo para desplazar · rueda: zoom · clic en vacío con una fuente elegida: la coloca</div></div></div>
+<datalist id="dlSon"></datalist><input type="file" id="fAudio" accept=".mp3,.wav,.ogg,audio/*" hidden>
+<div id="est">Elige proyecto y mapa y pulsa Abrir.</div></div>
+<script type="module">
+import { SINTES, Mezclador } from "./src/anim2d_audio.js";
+// JSON legible y corto: las listas de números y los objetos pequeños en una línea (un polígono ocupa 1 línea, no 10)
+function bonito(o, n = 0) { const p = " ".repeat(n), plano = (v) => v === null || typeof v !== "object", corto = (v) => JSON.stringify(v).length <= 100;
+  if (Array.isArray(o)) { if (o.every(plano) || (o.every(Array.isArray) && corto(o) && o.every((x) => x.every(plano)))) return JSON.stringify(o); return "[\n" + o.map((x) => p + " " + bonito(x, n + 1)).join(",\n") + "\n" + p + "]"; }
+  if (o && typeof o === "object") { const v = Object.values(o); if (corto(o) && v.every((x) => plano(x) || (Array.isArray(x) && x.every(plano)))) return JSON.stringify(o); return "{\n" + Object.entries(o).map(([k, x]) => p + " " + JSON.stringify(k) + ": " + bonito(x, n + 1)).join(",\n") + "\n" + p + "}"; }
+  return JSON.stringify(o); }
+const $ = (i) => document.getElementById(i), cv = $("cv"), g = cv.getContext("2d"), mez = new Mezclador();
+const est = (t, mal) => { const e = $("est"); e.textContent = t; e.className = mal ? "mal" : "ok"; };
+const api = (r, o = {}) => fetch("/api" + r, { ...o, headers: { "x-spk3d": "1", ...(o.headers || {}) } });
+let M = null, PJ = "", MAPA = "", amb = [], fu = [], sel = -1, sucio = false;
+const marca = (s = true) => { sucio = s; $("bGuarda").disabled = !M; $("bGuarda").textContent = sucio ? "💾 Guardar en el mapa ●" : "💾 Guardar en el mapa"; };
+const lista = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+const opcSinte = (cur) => `<option value="">archivo…</option>` + Object.entries(SINTES).map(([k, v]) => `<option value="${k}"${cur === k ? " selected" : ""}>${k} — ${v.desc}</option>`).join("");
+const num = (v, d = 0) => (Number.isFinite(+v) ? +v : d);
+// ── filas ──
+function fila(s, i, esFu) {
+  const d = document.createElement("div"); d.className = "fila" + (esFu && i === sel ? " sel" : "");
+  const tipo = s.sinte ? s.sinte : "";
+  d.innerHTML = (esFu ? `<input type="text" data-k="id" value="${s.id || ""}" placeholder="id" title="Nombre para usarlo desde scripts">` : "") +
+    `<select data-k="sinte">${opcSinte(tipo)}</select>` + (!s.sinte ? `<input type="text" class="v" data-k="src" list="dlSon" value="${s.src || ""}" placeholder="sonidos/archivo.mp3"><button data-a="subir" title="Elige un mp3/wav/ogg de tu PC y lo copia al proyecto">📂 Subir…</button>` : "") +
+    `<label>vol</label><input type="number" data-k="vol" min="0" max="2" step="0.05" value="${s.vol ?? 1}">` +
+    (esFu ? `<label>radio</label><input type="number" data-k="radio" min="50" step="50" value="${s.radio ?? 600}"><label>x</label><input type="number" data-k="x" value="${Math.round(s.x || 0)}"><label>y</label><input type="number" data-k="y" value="${Math.round(s.y || 0)}"><label>z</label><input type="number" data-k="z" value="${Math.round(s.z ?? 40)}">` : "") +
+    `<button data-a="play" title="Escuchar">▶</button><button data-a="del" title="Quitar">🗑</button>`;
+  d.onclick = (e) => { if (esFu && !e.target.closest("button,input,select")) { sel = i; pinta(); dibuja(); } };
+  d.oninput = (e) => { const k = e.target.dataset.k; if (!k) return; const v = e.target.type === "number" ? num(e.target.value) : e.target.value.trim();
+    if (k === "sinte") { if (v) { s.sinte = v; delete s.src; } else { delete s.sinte; s.src = s.src || ""; } marca(); pinta(); return; } if (k === "id" && !v) delete s.id; else s[k] = v; marca(); dibuja(); };
+  d.onclick = ((f) => (e) => { const b = e.target.closest("button"); if (b) { if (b.dataset.a === "del") { (esFu ? fu : amb).splice(i, 1); if (esFu) sel = -1; marca(); pinta(); dibuja(); } else if (b.dataset.a === "subir") subir(s); else escucha(s); return; } f(e); })(d.onclick);
+  return d;
+}
+function pinta() { const a = $("lAmb"), f = $("lFu"); a.innerHTML = f.innerHTML = ""; amb.forEach((s, i) => a.appendChild(fila(s, i, false))); fu.forEach((s, i) => f.appendChild(fila(s, i, true)));
+  if (!amb.length) a.innerHTML = "<small style='opacity:.5'>Sin ambiente.</small>"; if (!fu.length) f.innerHTML = "<small style='opacity:.5'>Sin fuentes: pulsa ＋ y haz clic en el plano.</small>"; }
+async function escucha(s) { if (!(s.sinte || s.src)) return; await mez.reanuda(); await mez.prepara([s], base()); if (!mez.prueba({ ...s, vol: s.vol ?? 1, dur: s.sinte && SINTES[s.sinte]?.bucle ? 3 : undefined })) est("No se pudo cargar el sonido " + (s.src || s.sinte) + " (¿ruta?)", true); }
+const base = () => (PJ ? `/juegos/${encodeURIComponent(PJ)}/assets/` : "");
+$("bParar").onclick = () => mez.para(); // las pruebas son cortas; por si hubiera bucles
+$("addAmb").onclick = () => { amb.push({ sinte: "viento", vol: 0.3 }); marca(); pinta(); };
+$("addFu").onclick = () => { const c = centro(); fu.push({ id: "fuente" + (fu.length + 1), sinte: "motor", x: Math.round(c.x), y: Math.round(c.y), z: 40, radio: 600, vol: 1 }); sel = fu.length - 1; marca(); pinta(); dibuja(); };
+// ── plano ──
+let vx = 0, vy = 0, esc = 0.25; const DPR = devicePixelRatio || 1;
+const centro = () => ({ x: vx, y: vy });
+function ajusta() { cv.width = cv.clientWidth * DPR; cv.height = cv.clientHeight * DPR; dibuja(); }
+const aP = (x, y) => [cv.width / 2 + (x - vx) * esc * DPR, cv.height / 2 - (y - vy) * esc * DPR], aM = (px, py) => [(px * DPR - cv.width / 2) / (esc * DPR) + vx, -(py * DPR - cv.height / 2) / (esc * DPR) + vy];
+function dibuja() {
+  g.fillStyle = "#0f1116"; g.fillRect(0, 0, cv.width, cv.height); if (!M) return;
+  g.strokeStyle = "#1c202a"; g.lineWidth = 1; const paso = esc > 0.15 ? 128 : 512, [x0, y0] = aM(0, cv.height / DPR), [x1, y1] = aM(cv.width / DPR, 0);
+  for (let x = Math.floor(x0 / paso) * paso; x < x1; x += paso) { const [a] = aP(x, 0); g.beginPath(); g.moveTo(a, 0); g.lineTo(a, cv.height); g.stroke(); }
+  for (let y = Math.floor(y0 / paso) * paso; y < y1; y += paso) { const [, b] = aP(0, y); g.beginPath(); g.moveTo(0, b); g.lineTo(cv.width, b); g.stroke(); }
+  for (const s of M.salas || []) { const P = s.poligono || []; if (P.length < 3) continue; g.beginPath(); P.forEach(([x, y], i) => { const [a, b] = aP(x, y); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.closePath(); g.fillStyle = "#222a3a"; g.fill(); g.strokeStyle = "#4a5775"; g.lineWidth = 1.5 * DPR; g.stroke(); }
+  if (M.inicio) { const [a, b] = aP(M.inicio.x, M.inicio.y); g.fillStyle = "#2fd673"; g.beginPath(); g.arc(a, b, 6 * DPR, 0, 7); g.fill(); g.font = `${11 * DPR}px system-ui`; g.fillText("inicio", a + 9 * DPR, b + 4 * DPR); }
+  fu.forEach((s, i) => { const [a, b] = aP(s.x || 0, s.y || 0), r = (s.radio ?? 600) * esc * DPR, on = i === sel; g.beginPath(); g.arc(a, b, r, 0, 7); g.fillStyle = on ? "#e0a02026" : "#e0a0200f"; g.fill(); g.strokeStyle = on ? "#e0a020" : "#e0a02070"; g.lineWidth = DPR; g.stroke();
+    g.beginPath(); g.arc(a, b, 8 * DPR, 0, 7); g.fillStyle = on ? "#e0a020" : "#c98a1c"; g.fill(); g.fillStyle = "#fff"; g.font = `${12 * DPR}px system-ui`; g.fillText("🔊 " + (s.id || ""), a + 12 * DPR, b + 4 * DPR); });
+}
+function ajustaVista() { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; const pt = (x, y) => { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); };
+  for (const s of M.salas || []) for (const [x, y] of s.poligono || []) pt(x, y); if (M.inicio) pt(M.inicio.x, M.inicio.y); for (const s of fu) pt(s.x || 0, s.y || 0); if (a > c) { a = b = -500; c = d = 500; }
+  vx = (a + c) / 2; vy = (b + d) / 2; esc = Math.max(0.03, Math.min(1, 0.85 * Math.min(cv.clientWidth / Math.max(200, c - a), cv.clientHeight / Math.max(200, d - b)))); }
+let arr = null;
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, [mx, my] = aM(px, py);
+  let hit = -1; fu.forEach((s, i) => { const [a, b] = aP(s.x || 0, s.y || 0); if (Math.hypot(a - px * DPR, b - py * DPR) < 14 * DPR) hit = i; });
+  if (hit >= 0) { sel = hit; arr = { t: "fu", i: hit }; pinta(); dibuja(); } else arr = { t: "vista", px, py, vx, vy, mov: false }; });
+cv.addEventListener("pointermove", (e) => { if (!arr) return; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  if (arr.t === "fu") { const [mx, my] = aM(px, py), s = fu[arr.i]; s.x = Math.round(mx / 8) * 8; s.y = Math.round(my / 8) * 8; marca(); dibuja(); } else { if (Math.hypot(px - arr.px, py - arr.py) > 4) arr.mov = true; vx = arr.vx - (px - arr.px) / esc; vy = arr.vy + (py - arr.py) / esc; dibuja(); } });
+cv.addEventListener("pointerup", (e) => { if (arr && arr.t === "fu") pinta(); if (arr && arr.t === "vista" && !arr.mov && sel >= 0 && fu[sel]) { const r = cv.getBoundingClientRect(), [mx, my] = aM(e.clientX - r.left, e.clientY - r.top); fu[sel].x = Math.round(mx / 8) * 8; fu[sel].y = Math.round(my / 8) * 8; marca(); pinta(); dibuja(); } arr = null; });
+cv.addEventListener("wheel", (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, [mx, my] = aM(px, py); esc = Math.max(0.02, Math.min(3, esc * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); const [nx, ny] = aM(px, py); vx += mx - nx; vy += my - ny; dibuja(); }, { passive: false });
+addEventListener("resize", ajusta);
+// subir audio: se copia a juegos/<proyecto>/assets/sonidos/ a través del servidor del editor
+let subiendo = null;
+function subir(s) { if (!PJ) { est("Abre primero un mapa de un proyecto.", true); return; } subiendo = s; $("fAudio").click(); }
+$("fAudio").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; const s = subiendo; subiendo = null; if (!f || !s) return;
+  const nom = f.name.toLowerCase().replace(/[^a-z0-9_.-]+/g, "_").replace(/^[^a-z0-9]+/, "");
+  if (!/\.(mp3|wav|ogg)$/.test(nom)) { est("Solo mp3, wav u ogg.", true); return; } if (f.size > 10 * 1024 * 1024) { est("Ese audio pesa más de 10 MB.", true); return; }
+  try { est("Subiendo " + nom + "…"); const b = new Uint8Array(await f.arrayBuffer()); let bin = ""; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+    const r = await api(`/proyecto/${encodeURIComponent(PJ)}/sonido/${encodeURIComponent(nom)}`, { method: "PUT", body: btoa(bin) }), d = await r.json(); if (!r.ok) throw new Error(d.error || r.status);
+    s.src = d.ruta; delete s.sinte; marca(); pinta(); listaAudios(); est(`✓ Subido a ${PJ}: assets/${d.ruta}. Pulsa ▶ para oírlo y 💾 para guardar el mapa.`); } catch (er) { est("No se pudo subir: " + er.message, true); } };
+async function listaAudios() { if (!PJ) return; try { const r = await api(`/proyecto/${encodeURIComponent(PJ)}/sonidos`); $("dlSon").innerHTML = r.ok ? (await r.json()).map((n) => `<option value="sonidos/${n}">`).join("") : ""; } catch (e) { /* */ } }
+// ── proyecto ──
+async function proyectos() { try { const r = await api("/proyectos"); if (!r.ok || !(r.headers.get("content-type") || "").includes("json")) throw 0; const l = await r.json(); $("sProy").innerHTML = l.map((p) => `<option value="${p.id}">${p.titulo || p.id}</option>`).join("");
+    try { const u = localStorage.getItem("spk3d_editor2d_proy"); if (u && l.some((p) => p.id === u)) $("sProy").value = u; } catch (e) { /* */ } await mapas(); } catch (e) { est("Hace falta el servidor del editor (bun editor.ts) para elegir proyecto y mapa.", true); } }
+async function mapas() { const id = $("sProy").value; if (!id) return; try { localStorage.setItem("spk3d_editor2d_proy", id); } catch (e) { /* */ } const r = await api(`/proyecto/${encodeURIComponent(id)}`), d = await r.json(); $("sMapa").innerHTML = (d.archivos || []).filter((f) => /\.json$/.test(f)).map((f) => `<option>${f}</option>`).join(""); }
+$("sProy").onchange = mapas;
+$("bCarga").onclick = async () => { if (sucio && !confirm("Hay cambios sin guardar. ¿Abrir otro igualmente?")) return; PJ = $("sProy").value; MAPA = $("sMapa").value; if (!PJ || !MAPA) return;
+  try { const r = await api(`/proyecto/${encodeURIComponent(PJ)}/archivo/${encodeURIComponent(MAPA)}`); if (!r.ok) throw new Error((await r.json()).error); M = JSON.parse(await r.text()); amb = lista(M.ambiente).map((s) => ({ ...s })); fu = lista(M.sonidos).map((s) => ({ ...s })); sel = -1; marca(false); pinta(); listaAudios(); ajusta(); ajustaVista(); dibuja(); est(`Abierto ${PJ}/${MAPA}: ${amb.length} ambiente, ${fu.length} fuentes.`); } catch (e) { est("No se pudo abrir: " + e.message, true); } };
+$("bGuarda").onclick = async () => { if (!M) return; try { const r0 = await api(`/proyecto/${encodeURIComponent(PJ)}/archivo/${encodeURIComponent(MAPA)}`), N = JSON.parse(await r0.text());   // se relee: así no se pisan cambios hechos en el editor de mapas
+    const lim = (s) => { const o = { ...s }; for (const k of Object.keys(o)) if (o[k] === "" || o[k] === undefined) delete o[k]; return o; };
+    if (amb.length) N.ambiente = amb.length === 1 ? lim(amb[0]) : amb.map(lim); else delete N.ambiente; if (fu.length) N.sonidos = fu.map(lim); else delete N.sonidos;
+    const r = await api(`/proyecto/${encodeURIComponent(PJ)}/archivo/${encodeURIComponent(MAPA)}`, { method: "PUT", body: bonito(N) }), d = await r.json(); if (!r.ok) throw new Error(d.error || r.status);
+    await api(`/proyecto/${encodeURIComponent(PJ)}/sincroniza`, { method: "POST" }); M = N; marca(false); est(`✓ Guardado en ${PJ}/${MAPA} · ${new Date().toTimeString().slice(0, 5)} (recarga el mapa abierto en el editor para verlo)`); } catch (e) { est("No se pudo guardar: " + e.message, true); } };
+proyectos(); ajusta();
+</script></body></html>

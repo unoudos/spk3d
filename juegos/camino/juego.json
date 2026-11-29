@@ -1,0 +1,10 @@
+{
+ "titulo": "El camino",
+ "descripcion": "Un paseo tranquilo con mensajes positivos escondidos: carteles, viento, nubes, huellas…",
+ "inicio": "camino",
+ "mapas": [
+  "camino"
+ ],
+ "tex": [],
+ "modelos": []
+}

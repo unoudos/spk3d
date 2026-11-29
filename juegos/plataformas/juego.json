@@ -1,0 +1,10 @@
+{
+ "titulo": "Plataformas 3D",
+ "descripcion": "Estilo Mario: salto doble, triple salto, pisotón, huecos y monedas.",
+ "inicio": "plataformas",
+ "mapas": [
+  "plataformas"
+ ],
+ "tex": [],
+ "modelos": []
+}

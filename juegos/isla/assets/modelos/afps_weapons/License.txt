@@ -1,0 +1,3 @@
+Oldschool AFPS weapons by Drummyfish, CC0 1.0 (public domain).
+Source: https://opengameart.org/content/oldschool-afps-weapons
+Textures reduced to 512x512 JPG.

@@ -1,0 +1,17 @@
+{
+ "titulo": "Carreras",
+ "descripcion": "Copa de 4 circuitos, 3 vueltas contra 5 rivales, con puntos, elección de coche y red. Palanca izquierda o WASD; Espacio = freno de mano; E = recolocar.",
+ "inicio": "circuito",
+ "mapas": [
+  "circuito",
+  "circuito2",
+  "circuito3",
+  "circuito4"
+ ],
+ "tex": [
+  "asfalto",
+  "piano"
+ ],
+ "modelos": [],
+ "red": true
+}

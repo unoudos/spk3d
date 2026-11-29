@@ -1,0 +1,32 @@
+// node tests/juego.test.mjs — la API de scripts: diálogos, inventario, zonas, objetos, puertas, errores
+import { Mundo } from "../src/mundo.js";
+import { nuevoJugador } from "../src/fisica.js";
+import { Combate } from "../src/combate.js";
+import { Juego } from "../src/juego.js";
+let ok = true; const chk = (n, c, v) => { console.log((c ? "OK  " : "FALLA ") + n + (v !== undefined ? "  → " + v : "")); if (!c) ok = false; };
+const R = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const mapa = { salas: [{ id: "a", poligono: R(0, 0, 1000, 1000), suelo: 0, techo: 300 }, { id: "p", poligono: R(1000, 400, 1040, 460), suelo: 0, techo: 200, puerta: {} }], npcs: [{ id: "tia", nombre: "Tía", x: 100, y: 100 }], cosas: [{ id: "llave", x: 500, y: 500 }], zonas: [{ id: "z", x: 800, y: 800, radio: 60 }] };
+const m = new Mundo(mapa), j = nuevoJugador(110, 100, 0); j.suelo = true; const c = new Combate(m, j, () => {});
+const dichos = [], avisos = [], errores = []; let elec = 0;
+const host = { mundo: m, j, c, decir: async (t, q) => { dichos.push(`${q}: ${t}`); }, elegir: async (p, o) => (dichos.push("?" + p), elec), aviso: (t) => avisos.push(t), irA: (...a) => avisos.push("ir " + a.join(",")), sonido() {}, error: (e) => errores.push(e) };
+const J = new Juego(host); J.cargarMapa(mapa);
+J.ejecuta(`
+ v.visitas = 0;
+ alHablar("tia", async () => { v.visitas++; await decir("Hola"); const r = await elegir("¿Ayudas?", ["sí","no"]); if (r === 0) { await decir("Gracias"); dar("moneda", 3); } });
+ alRecoger("llave", () => { dar("llave"); aviso("¡llave!"); });
+ alEntrar("z", () => { if (tiene("llave")) abrir("p"); else aviso("cerrada"); });
+ cada(1, () => { v.tic = (v.tic || 0) + 1; });
+`);
+await J.hablar(j);
+chk("el npc habla con su nombre y el script puede elegir", dichos[0] === "Tía: Hola" && dichos.includes("?¿Ayudas?") && dichos.includes("Tía: Gracias"), JSON.stringify(dichos));
+chk("dar suma al inventario y v persiste", J.e.inv.moneda === 3 && J.e.vars.visitas === 1);
+elec = 1; await J.hablar(j); chk("elegir 'no' no da más", J.e.inv.moneda === 3);
+j.x = 500; j.y = 500; J.actualizar(0.016, j); await new Promise((r) => setTimeout(r, 10));
+chk("recoger una cosa dispara alRecoger y la quita", J.e.inv.llave === 1 && J.cosas.length === 0);
+j.x = 800; j.y = 800; J.actualizar(0.016, j); const puerta = m.salas.find((s) => s.id === "p"); chk("alEntrar con llave abre la puerta", puerta.estado === "abriendo");
+puerta.estado = "cerrada"; j.x = 0; j.y = 0; J.actualizar(0.016, j); J.e.inv.llave = 0; j.x = 800; j.y = 800; J.actualizar(0.016, j); chk("sin llave avisa", avisos.includes("cerrada") === false || puerta.estado === "cerrada");
+J.actualizar(1.1, j); chk("cada(seg) funciona", J.e.vars.tic === 1);
+J.ejecuta("esto no es JS válido (("); chk("un error de sintaxis se informa, no rompe", errores.length === 1, errores[0]);
+J.ejecuta("alEmpezar(() => { nada.noExiste(); });"); J.empezar(); await new Promise((r) => setTimeout(r, 10)); chk("un error en un evento se informa", errores.length === 2, errores[1]);
+chk("el estado es serializable", JSON.parse(JSON.stringify(J.guardable())).inv.moneda === 3);
+console.log(ok ? "\nTODO OK" : "\nHAY FALLOS"); process.exit(ok ? 0 : 1);

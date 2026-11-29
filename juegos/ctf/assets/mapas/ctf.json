@@ -1,0 +1,1431 @@
+{
+ "formato": 2,
+ "nombre": "ctf",
+ "titulo": "Fortalezas · Captura la bandera",
+ "mundo": {
+  "fisica": "q3",
+  "combate": true,
+  "camara": "primera",
+  "modo": "ctf",
+  "equipo": "azul",
+  "personajes": "humano"
+ },
+ "exterior": {
+  "cielo": [
+   "#0c0820",
+   "#4a2a6e"
+  ],
+  "niebla": {
+   "color": "#1c1238",
+   "cerca": 700,
+   "lejos": 3600
+  }
+ },
+ "salas": [
+  {
+   "id": "base_r",
+   "poligono": [
+    [
+     0,
+     300
+    ],
+    [
+     500,
+     300
+    ],
+    [
+     500,
+     1100
+    ],
+    [
+     0,
+     1100
+    ]
+   ],
+   "suelo": 96,
+   "techo": 436,
+   "luz": 190,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#ff6a5a"
+  },
+  {
+   "id": "base_a",
+   "poligono": [
+    [
+     2700,
+     300
+    ],
+    [
+     3200,
+     300
+    ],
+    [
+     3200,
+     1100
+    ],
+    [
+     2700,
+     1100
+    ]
+   ],
+   "suelo": 96,
+   "techo": 436,
+   "luz": 190,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#6a8cff"
+  },
+  {
+   "id": "esc0_r",
+   "poligono": [
+    [
+     500,
+     500
+    ],
+    [
+     560,
+     500
+    ],
+    [
+     560,
+     900
+    ],
+    [
+     500,
+     900
+    ]
+   ],
+   "suelo": 72,
+   "techo": 372,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#ff6a5a"
+  },
+  {
+   "id": "esc0_a",
+   "poligono": [
+    [
+     2640,
+     500
+    ],
+    [
+     2700,
+     500
+    ],
+    [
+     2700,
+     900
+    ],
+    [
+     2640,
+     900
+    ]
+   ],
+   "suelo": 72,
+   "techo": 372,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#6a8cff"
+  },
+  {
+   "id": "esc1_r",
+   "poligono": [
+    [
+     560,
+     500
+    ],
+    [
+     620,
+     500
+    ],
+    [
+     620,
+     900
+    ],
+    [
+     560,
+     900
+    ]
+   ],
+   "suelo": 48,
+   "techo": 348,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#ff6a5a"
+  },
+  {
+   "id": "esc1_a",
+   "poligono": [
+    [
+     2580,
+     500
+    ],
+    [
+     2640,
+     500
+    ],
+    [
+     2640,
+     900
+    ],
+    [
+     2580,
+     900
+    ]
+   ],
+   "suelo": 48,
+   "techo": 348,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#6a8cff"
+  },
+  {
+   "id": "esc2_r",
+   "poligono": [
+    [
+     620,
+     500
+    ],
+    [
+     680,
+     500
+    ],
+    [
+     680,
+     900
+    ],
+    [
+     620,
+     900
+    ]
+   ],
+   "suelo": 24,
+   "techo": 324,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#ff6a5a"
+  },
+  {
+   "id": "esc2_a",
+   "poligono": [
+    [
+     2520,
+     500
+    ],
+    [
+     2580,
+     500
+    ],
+    [
+     2580,
+     900
+    ],
+    [
+     2520,
+     900
+    ]
+   ],
+   "suelo": 24,
+   "techo": 324,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "tinte": "#6a8cff"
+  },
+  {
+   "id": "norte_o",
+   "poligono": [
+    [
+     680,
+     0
+    ],
+    [
+     1500,
+     0
+    ],
+    [
+     1500,
+     450
+    ],
+    [
+     680,
+     450
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "norte_c",
+   "poligono": [
+    [
+     1500,
+     0
+    ],
+    [
+     1700,
+     0
+    ],
+    [
+     1700,
+     300
+    ],
+    [
+     1500,
+     300
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "norte_e",
+   "poligono": [
+    [
+     1700,
+     0
+    ],
+    [
+     2520,
+     0
+    ],
+    [
+     2520,
+     450
+    ],
+    [
+     1700,
+     450
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "sur_o",
+   "poligono": [
+    [
+     680,
+     950
+    ],
+    [
+     1500,
+     950
+    ],
+    [
+     1500,
+     1400
+    ],
+    [
+     680,
+     1400
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "sur_c",
+   "poligono": [
+    [
+     1500,
+     1100
+    ],
+    [
+     1700,
+     1100
+    ],
+    [
+     1700,
+     1400
+    ],
+    [
+     1500,
+     1400
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "sur_e",
+   "poligono": [
+    [
+     1700,
+     950
+    ],
+    [
+     2520,
+     950
+    ],
+    [
+     2520,
+     1400
+    ],
+    [
+     1700,
+     1400
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "lift_n",
+   "poligono": [
+    [
+     1500,
+     300
+    ],
+    [
+     1700,
+     300
+    ],
+    [
+     1700,
+     450
+    ],
+    [
+     1500,
+     450
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "ascensor": {
+    "alto": 96,
+    "vel": 100,
+    "pausa": 3
+   }
+  },
+  {
+   "id": "lift_s",
+   "poligono": [
+    [
+     1500,
+     950
+    ],
+    [
+     1700,
+     950
+    ],
+    [
+     1700,
+     1100
+    ],
+    [
+     1500,
+     1100
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   },
+   "ascensor": {
+    "alto": 96,
+    "vel": 100,
+    "pausa": 3
+   }
+  },
+  {
+   "id": "oeste",
+   "poligono": [
+    [
+     680,
+     450
+    ],
+    [
+     1150,
+     450
+    ],
+    [
+     1150,
+     950
+    ],
+    [
+     680,
+     950
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "este",
+   "poligono": [
+    [
+     2050,
+     450
+    ],
+    [
+     2520,
+     450
+    ],
+    [
+     2520,
+     950
+    ],
+    [
+     2050,
+     950
+    ]
+   ],
+   "suelo": 0,
+   "techo": 420,
+   "abierta": true,
+   "luz": 150,
+   "tinte": "#9aa6c8",
+   "tex": {
+    "suelo": "hormigon",
+    "pared": "bloques",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "pesc_r0",
+   "poligono": [
+    [
+     1150,
+     600
+    ],
+    [
+     1210,
+     600
+    ],
+    [
+     1210,
+     800
+    ],
+    [
+     1150,
+     800
+    ]
+   ],
+   "suelo": 24,
+   "techo": 520,
+   "abierta": true,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "pesc_a0",
+   "poligono": [
+    [
+     1990,
+     600
+    ],
+    [
+     2050,
+     600
+    ],
+    [
+     2050,
+     800
+    ],
+    [
+     1990,
+     800
+    ]
+   ],
+   "suelo": 24,
+   "techo": 520,
+   "abierta": true,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "pesc_r1",
+   "poligono": [
+    [
+     1210,
+     600
+    ],
+    [
+     1270,
+     600
+    ],
+    [
+     1270,
+     800
+    ],
+    [
+     1210,
+     800
+    ]
+   ],
+   "suelo": 48,
+   "techo": 520,
+   "abierta": true,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "pesc_a1",
+   "poligono": [
+    [
+     1930,
+     600
+    ],
+    [
+     1990,
+     600
+    ],
+    [
+     1990,
+     800
+    ],
+    [
+     1930,
+     800
+    ]
+   ],
+   "suelo": 48,
+   "techo": 520,
+   "abierta": true,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "pesc_r2",
+   "poligono": [
+    [
+     1270,
+     600
+    ],
+    [
+     1330,
+     600
+    ],
+    [
+     1330,
+     800
+    ],
+    [
+     1270,
+     800
+    ]
+   ],
+   "suelo": 72,
+   "techo": 520,
+   "abierta": true,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "pesc_a2",
+   "poligono": [
+    [
+     1870,
+     600
+    ],
+    [
+     1930,
+     600
+    ],
+    [
+     1930,
+     800
+    ],
+    [
+     1870,
+     800
+    ]
+   ],
+   "suelo": 72,
+   "techo": 520,
+   "abierta": true,
+   "luz": 165,
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "plataforma",
+   "poligono": [
+    [
+     1330,
+     450
+    ],
+    [
+     1870,
+     450
+    ],
+    [
+     1870,
+     950
+    ],
+    [
+     1330,
+     950
+    ]
+   ],
+   "suelo": 96,
+   "techo": 420,
+   "abierta": true,
+   "luz": 175,
+   "tinte": "#8fb0d0",
+   "tex": {
+    "suelo": "placa",
+    "pared": "metal",
+    "techo": "metal"
+   }
+  }
+ ],
+ "inicio": {
+  "x": 2950,
+  "y": 700,
+  "yaw": 1.5708
+ },
+ "banderas": [
+  {
+   "eq": "rojo",
+   "x": 150,
+   "y": 700
+  },
+  {
+   "eq": "azul",
+   "x": 3050,
+   "y": 700
+  }
+ ],
+ "ruta": [
+  {
+   "x": 350,
+   "y": 700
+  },
+  {
+   "x": 470,
+   "y": 700
+  },
+  {
+   "x": 620,
+   "y": 700
+  },
+  {
+   "x": 830,
+   "y": 700
+  },
+  {
+   "x": 900,
+   "y": 225
+  },
+  {
+   "x": 1600,
+   "y": 225
+  },
+  {
+   "x": 900,
+   "y": 1175
+  },
+  {
+   "x": 1600,
+   "y": 1175
+  },
+  {
+   "x": 1240,
+   "y": 700
+  },
+  {
+   "x": 1300,
+   "y": 700
+  },
+  {
+   "x": 1500,
+   "y": 700
+  },
+  {
+   "x": 1700,
+   "y": 700
+  },
+  {
+   "x": 2850,
+   "y": 700
+  },
+  {
+   "x": 2730,
+   "y": 700
+  },
+  {
+   "x": 2580,
+   "y": 700
+  },
+  {
+   "x": 2370,
+   "y": 700
+  },
+  {
+   "x": 2300,
+   "y": 225
+  },
+  {
+   "x": 2300,
+   "y": 1175
+  },
+  {
+   "x": 1960,
+   "y": 700
+  },
+  {
+   "x": 1900,
+   "y": 700
+  },
+  {
+   "x": 1700,
+   "y": 700
+  },
+  {
+   "x": 2300,
+   "y": 225
+  },
+  {
+   "x": 2300,
+   "y": 1175
+  }
+ ],
+ "teletransportes": [
+  {
+   "x": 100,
+   "y": 380,
+   "radio": 40,
+   "a": {
+    "x": 1420,
+    "y": 700,
+    "yaw": -1.5707963267948966
+   }
+  },
+  {
+   "x": 1420,
+   "y": 500,
+   "radio": 40,
+   "a": {
+    "x": 220,
+    "y": 440,
+    "yaw": -1.5707963267948966
+   }
+  },
+  {
+   "x": 3100,
+   "y": 380,
+   "radio": 40,
+   "a": {
+    "x": 1780,
+    "y": 700,
+    "yaw": 1.5707963267948966
+   }
+  },
+  {
+   "x": 1780,
+   "y": 500,
+   "radio": 40,
+   "a": {
+    "x": 2980,
+    "y": 440,
+    "yaw": 1.5707963267948966
+   }
+  }
+ ],
+ "impulsos": [
+  {
+   "x": 1500,
+   "y": 150,
+   "radio": 40,
+   "v": [
+    0,
+    300,
+    560
+   ]
+  },
+  {
+   "x": 1700,
+   "y": 150,
+   "radio": 40,
+   "v": [
+    0,
+    300,
+    560
+   ]
+  },
+  {
+   "x": 1500,
+   "y": 1250,
+   "radio": 40,
+   "v": [
+    0,
+    -300,
+    560
+   ]
+  },
+  {
+   "x": 1700,
+   "y": 1250,
+   "radio": 40,
+   "v": [
+    0,
+    -300,
+    560
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "tipo": "bot",
+   "eq": "rojo",
+   "x": 250,
+   "y": 520
+  },
+  {
+   "tipo": "bot",
+   "eq": "rojo",
+   "x": 250,
+   "y": 880
+  },
+  {
+   "tipo": "bot",
+   "eq": "rojo",
+   "x": 330,
+   "y": 700
+  },
+  {
+   "tipo": "bot",
+   "eq": "azul",
+   "x": 2950,
+   "y": 520
+  },
+  {
+   "tipo": "bot",
+   "eq": "azul",
+   "x": 2950,
+   "y": 880
+  },
+  {
+   "tipo": "bot",
+   "eq": "azul",
+   "x": 2870,
+   "y": 700
+  },
+  {
+   "tipo": "arma",
+   "arma": "railgun",
+   "x": 1600,
+   "y": 700
+  },
+  {
+   "tipo": "poder",
+   "poder": "daño",
+   "x": 1600,
+   "y": 560
+  },
+  {
+   "tipo": "poder",
+   "poder": "velocidad",
+   "x": 1600,
+   "y": 840
+  },
+  {
+   "tipo": "megasalud",
+   "x": 1500,
+   "y": 560
+  },
+  {
+   "tipo": "armadura",
+   "x": 1700,
+   "y": 840
+  },
+  {
+   "tipo": "arma",
+   "arma": "cohete",
+   "x": 1000,
+   "y": 200,
+   "cantidad": 10
+  },
+  {
+   "tipo": "arma",
+   "arma": "cohete",
+   "x": 2200,
+   "y": 1200,
+   "cantidad": 10
+  },
+  {
+   "tipo": "arma",
+   "arma": "plasma",
+   "x": 1000,
+   "y": 1200
+  },
+  {
+   "tipo": "arma",
+   "arma": "plasma",
+   "x": 2200,
+   "y": 200
+  },
+  {
+   "tipo": "arma",
+   "arma": "escopeta",
+   "x": 900,
+   "y": 700
+  },
+  {
+   "tipo": "arma",
+   "arma": "escopeta",
+   "x": 2300,
+   "y": 700
+  },
+  {
+   "tipo": "armadura",
+   "x": 100,
+   "y": 400
+  },
+  {
+   "tipo": "armadura",
+   "x": 3100,
+   "y": 400
+  },
+  {
+   "tipo": "vida",
+   "x": 100,
+   "y": 1000
+  },
+  {
+   "tipo": "vida",
+   "x": 3100,
+   "y": 1000
+  },
+  {
+   "tipo": "vida",
+   "x": 800,
+   "y": 80
+  },
+  {
+   "tipo": "vida",
+   "x": 2400,
+   "y": 80
+  },
+  {
+   "tipo": "vida",
+   "x": 800,
+   "y": 1320
+  },
+  {
+   "tipo": "vida",
+   "x": 2400,
+   "y": 1320
+  },
+  {
+   "tipo": "municion",
+   "arma": "ametralladora",
+   "x": 1300,
+   "y": 200
+  },
+  {
+   "tipo": "municion",
+   "arma": "ametralladora",
+   "x": 1900,
+   "y": 1200
+  },
+  {
+   "tipo": "municion",
+   "arma": "cohete",
+   "x": 1300,
+   "y": 1200
+  },
+  {
+   "tipo": "municion",
+   "arma": "cohete",
+   "x": 1900,
+   "y": 200
+  },
+  {
+   "tipo": "municion",
+   "arma": "railgun",
+   "x": 1300,
+   "y": 700
+  },
+  {
+   "tipo": "municion",
+   "arma": "railgun",
+   "x": 1900,
+   "y": 700
+  },
+  {
+   "tipo": "municion",
+   "arma": "plasma",
+   "x": 1000,
+   "y": 1100
+  },
+  {
+   "tipo": "municion",
+   "arma": "plasma",
+   "x": 2200,
+   "y": 300
+  },
+  {
+   "tipo": "municion",
+   "arma": "escopeta",
+   "x": 900,
+   "y": 820
+  },
+  {
+   "tipo": "municion",
+   "arma": "escopeta",
+   "x": 2300,
+   "y": 580
+  },
+  {
+   "tipo": "municion",
+   "arma": "plasma",
+   "x": 250,
+   "y": 420
+  },
+  {
+   "tipo": "municion",
+   "arma": "escopeta",
+   "x": 250,
+   "y": 980
+  },
+  {
+   "tipo": "municion",
+   "arma": "plasma",
+   "x": 2950,
+   "y": 420
+  },
+  {
+   "tipo": "municion",
+   "arma": "escopeta",
+   "x": 2950,
+   "y": 980
+  },
+  {
+   "tipo": "vida",
+   "x": 250,
+   "y": 700
+  },
+  {
+   "tipo": "vida",
+   "x": 2950,
+   "y": 700
+  },
+  {
+   "tipo": "armadura",
+   "x": 1400,
+   "y": 150
+  },
+  {
+   "tipo": "armadura",
+   "x": 1800,
+   "y": 1250
+  }
+ ],
+ "cosas": [
+  {
+   "id": "pn0",
+   "x": 800,
+   "y": 45,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps0",
+   "x": 800,
+   "y": 1355,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn1",
+   "x": 1000,
+   "y": 45,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps1",
+   "x": 1000,
+   "y": 1355,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn2",
+   "x": 1200,
+   "y": 45,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps2",
+   "x": 1200,
+   "y": 1355,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn3",
+   "x": 1400,
+   "y": 45,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps3",
+   "x": 1400,
+   "y": 1355,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn4",
+   "x": 1800,
+   "y": 45,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps4",
+   "x": 1800,
+   "y": 1355,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn5",
+   "x": 2000,
+   "y": 45,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps5",
+   "x": 2000,
+   "y": 1355,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn6",
+   "x": 2200,
+   "y": 45,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps6",
+   "x": 2200,
+   "y": 1355,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "pn7",
+   "x": 2400,
+   "y": 45,
+   "forma": "survival:barrel",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "ps7",
+   "x": 2400,
+   "y": 1355,
+   "forma": "blaster:crate-wide",
+   "fijo": true,
+   "escala": 1.4
+  },
+  {
+   "id": "fu150a",
+   "x": 480,
+   "y": 330,
+   "forma": "fuego",
+   "fijo": true
+  },
+  {
+   "id": "fu150b",
+   "x": 480,
+   "y": 1070,
+   "forma": "fuego",
+   "fijo": true
+  },
+  {
+   "id": "fu3050a",
+   "x": 2720,
+   "y": 330,
+   "forma": "fuego",
+   "fijo": true
+  },
+  {
+   "id": "fu3050b",
+   "x": 2720,
+   "y": 1070,
+   "forma": "fuego",
+   "fijo": true
+  },
+  {
+   "id": "fa150a",
+   "x": 270,
+   "y": 360,
+   "forma": "farol",
+   "fijo": true,
+   "escala": 1.6
+  },
+  {
+   "id": "fa150b",
+   "x": 270,
+   "y": 1040,
+   "forma": "farol",
+   "fijo": true,
+   "escala": 1.6
+  },
+  {
+   "id": "fa3050a",
+   "x": 2930,
+   "y": 360,
+   "forma": "farol",
+   "fijo": true,
+   "escala": 1.6
+  },
+  {
+   "id": "fa3050b",
+   "x": 2930,
+   "y": 1040,
+   "forma": "farol",
+   "fijo": true,
+   "escala": 1.6
+  }
+ ],
+ "puntos": []
+}

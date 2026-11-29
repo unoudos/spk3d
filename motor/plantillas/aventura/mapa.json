@@ -1,0 +1,220 @@
+{
+ "formato": 2,
+ "nombre": "aventura",
+ "titulo": "La casa de Marta",
+ "mundo": {
+  "fisica": "q3",
+  "camara": "primera"
+ },
+ "salas": [
+  {
+   "id": "patio",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     1000,
+     0
+    ],
+    [
+     1000,
+     700
+    ],
+    [
+     0,
+     700
+    ]
+   ],
+   "suelo": 0,
+   "techo": 240,
+   "abierta": true,
+   "luz": 255,
+   "tex": {
+    "suelo": "cesped",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "puerta1",
+   "poligono": [
+    [
+     440,
+     700
+    ],
+    [
+     560,
+     700
+    ],
+    [
+     560,
+     720
+    ],
+    [
+     440,
+     720
+    ]
+   ],
+   "suelo": 0,
+   "techo": 200,
+   "puerta": {
+    "rapida": true,
+    "manual": true
+   },
+   "luz": 200,
+   "tex": {
+    "pared": "piedra"
+   }
+  },
+  {
+   "id": "cuarto",
+   "poligono": [
+    [
+     300,
+     720
+    ],
+    [
+     700,
+     720
+    ],
+    [
+     700,
+     1000
+    ],
+    [
+     300,
+     1000
+    ]
+   ],
+   "suelo": 0,
+   "techo": 240,
+   "luz": 190,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  }
+ ],
+ "exterior": {
+  "cielo": [
+   "#2f62b5",
+   "#c6e0f0"
+  ],
+  "niebla": {
+   "color": "#c6e0f0",
+   "cerca": 1100,
+   "lejos": 4300
+  }
+ },
+ "inicio": {
+  "x": 500,
+  "y": 120,
+  "yaw": 0
+ },
+ "scripts": [
+  "aventura.js"
+ ],
+ "npcs": [
+  {
+   "id": "marta",
+   "nombre": "Marta",
+   "x": 250,
+   "y": 330,
+   "color": "#d9467a",
+   "tipo": "humano"
+  }
+ ],
+ "cosas": [
+  {
+   "id": "llave",
+   "x": 800,
+   "y": 560,
+   "forma": "llave"
+  },
+  {
+   "id": "cofre",
+   "x": 500,
+   "y": 900,
+   "forma": "cofre"
+  }
+ ],
+ "zonas": [
+  {
+   "id": "puertaCuarto",
+   "x": 500,
+   "y": 665,
+   "radio": 90
+  }
+ ],
+ "eventos": [
+  {
+   "cuando": {
+    "t": "recoger",
+    "id": "llave"
+   },
+   "hacer": [
+    {
+     "a": "dar",
+     "obj": "llave",
+     "n": 1
+    },
+    {
+     "a": "quitarCosa",
+     "id": "llave"
+    },
+    {
+     "a": "sonido",
+     "nombre": "recoger"
+    },
+    {
+     "a": "aviso",
+     "texto": "Has encontrado la llave. ¡Vuelve con Marta!"
+    }
+   ]
+  },
+  {
+   "cuando": {
+    "t": "entrar",
+    "id": "puertaCuarto"
+   },
+   "si": {
+    "tiene": "llave"
+   },
+   "hacer": [
+    {
+     "a": "abrir",
+     "sala": "puerta1"
+    },
+    {
+     "a": "sonido",
+     "nombre": "puerta"
+    }
+   ],
+   "sino": [
+    {
+     "a": "aviso",
+     "texto": "La puerta está cerrada con llave"
+    }
+   ]
+  },
+  {
+   "cuando": {
+    "t": "recoger",
+    "id": "cofre"
+   },
+   "hacer": [
+    {
+     "a": "sonido",
+     "nombre": "recoger"
+    },
+    {
+     "a": "decir",
+     "texto": "¡Has encontrado el tesoro! ¡Has ganado!",
+     "quien": "Narrador"
+    }
+   ]
+  }
+ ]
+}

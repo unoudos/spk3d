@@ -1,0 +1,10 @@
+{
+ "titulo": "Hola mundo",
+ "descripcion": "Tu primer juego: una sala, un robot y una moneda. Es el ejemplo del MANUAL.md.",
+ "inicio": "hola",
+ "mapas": [
+  "hola"
+ ],
+ "tex": [],
+ "modelos": []
+}

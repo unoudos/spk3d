@@ -1,0 +1,482 @@
+{
+ "formato": 2,
+ "nombre": "camino",
+ "titulo": "El camino",
+ "mundo": {
+  "fisica": "q3",
+  "combate": false,
+  "vuelo": true,
+  "camara": "tercera"
+ },
+ "exterior": {
+  "cielo": [
+   "#4a86d8",
+   "#f3dfc4"
+  ],
+  "niebla": {
+   "color": "#f3dfc4",
+   "cerca": 900,
+   "lejos": 3800
+  },
+  "agua": "#2c6fa8"
+ },
+ "terreno": {
+  "celdas": 128,
+  "celda": 32,
+  "x0": 0,
+  "y0": 0,
+  "ruido": {
+   "semilla": 21,
+   "amplitud": 150,
+   "escala": 900,
+   "base": 60
+  },
+  "isla": {
+   "radio": 2048,
+   "borde": 0.6,
+   "fondo": -170
+  },
+  "mar": -30,
+  "agua": -6,
+  "aplanar": [
+   {
+    "x": 2048,
+    "y": 700,
+    "radio": 200,
+    "alto": 50,
+    "margen": 200
+   }
+  ]
+ },
+ "salas": [],
+ "scripts": [
+  "camino.js"
+ ],
+ "inicio": {
+  "x": 2048,
+  "y": 700,
+  "yaw": 0
+ },
+ "npcs": [
+  {
+   "id": "viajero",
+   "nombre": "Viajero",
+   "tipo": "perro",
+   "x": 2150,
+   "y": 1950,
+   "color": "#c98a4a",
+   "yaw": 3.14
+  },
+  {
+   "id": "mago",
+   "nombre": "Mago",
+   "tipo": "mago",
+   "x": 1900,
+   "y": 2400,
+   "color": "#6a4ad0",
+   "yaw": 3.14,
+   "sombrero": null
+  },
+  {
+   "id": "tendero",
+   "nombre": "Tendero",
+   "x": 2010,
+   "y": 1470,
+   "yaw": 3.14,
+   "apariencia": {
+    "modelo": "kenney:j"
+   }
+  },
+  {
+   "id": "kai",
+   "nombre": "Kai",
+   "x": 2130,
+   "y": 1180,
+   "yaw": 3.14,
+   "apariencia": {
+    "modelo": "kenney:g"
+   }
+  },
+  {
+   "id": "lia",
+   "nombre": "Lía",
+   "x": 1950,
+   "y": 1200,
+   "yaw": 3.14,
+   "apariencia": {
+    "pelo": "#7a3b1c",
+    "peloEstilo": "largo",
+    "camisa": "#e0508a",
+    "pantalon": "#5a4a9a",
+    "altura": 0.95,
+    "ancho": 0.92
+   }
+  },
+  {
+   "id": "fontanero",
+   "nombre": "Mario-no",
+   "x": 2160,
+   "y": 2850,
+   "yaw": 3.14,
+   "apariencia": {
+    "pelo": "#3a2312",
+    "camisa": "#d03030",
+    "pantalon": "#2a55c0",
+    "sombrero": "#d03030",
+    "barba": true,
+    "altura": 0.9,
+    "ancho": 1.15,
+    "cabeza": 1.1,
+    "zapatos": "#5a3a1a"
+   }
+  },
+  {
+   "id": "fantasma",
+   "nombre": "Fantasma",
+   "tipo": "fantasma",
+   "x": 2200,
+   "y": 2700,
+   "color": "#e8f0ff",
+   "yaw": 3.14
+  }
+ ],
+ "cosas": [
+  {
+   "id": "botella",
+   "forma": "botella",
+   "x": 1960,
+   "y": 1650,
+   "color": "#6fd3ff"
+  },
+  {
+   "id": "d_cartel",
+   "fijo": true,
+   "forma": "cartel",
+   "texto": "Hoy es un buen dia para empezar",
+   "x": 2000,
+   "y": 1050
+  },
+  {
+   "id": "d_cartel2",
+   "fijo": true,
+   "forma": "cartel",
+   "texto": "Sigue",
+   "x": 2100,
+   "y": 2250
+  },
+  {
+   "id": "d_farol",
+   "fijo": true,
+   "forma": "farol",
+   "x": 2110,
+   "y": 1350
+  },
+  {
+   "id": "d_cofre",
+   "fijo": true,
+   "forma": "cofre",
+   "x": 2110,
+   "y": 3200,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "d_arbol0",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 1900,
+   "y": 900,
+   "escala": 1.4
+  },
+  {
+   "id": "d_arbol1",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 2200,
+   "y": 1100,
+   "escala": 1.7999999999999998
+  },
+  {
+   "id": "d_arbol2",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 1850,
+   "y": 1500,
+   "escala": 2.2
+  },
+  {
+   "id": "d_arbol3",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 2250,
+   "y": 1700,
+   "escala": 1.4
+  },
+  {
+   "id": "d_arbol4",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 1800,
+   "y": 2000,
+   "escala": 1.7999999999999998
+  },
+  {
+   "id": "d_arbol5",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 2300,
+   "y": 2200,
+   "escala": 2.2
+  },
+  {
+   "id": "d_arbol6",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 1850,
+   "y": 2800,
+   "escala": 1.4
+  },
+  {
+   "id": "d_arbol7",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 2250,
+   "y": 3000,
+   "escala": 1.7999999999999998
+  },
+  {
+   "id": "d_arbol8",
+   "fijo": true,
+   "forma": "arbol",
+   "x": 1980,
+   "y": 3050,
+   "escala": 2.2
+  },
+  {
+   "id": "d_flor0",
+   "fijo": true,
+   "forma": "flor",
+   "x": 2010,
+   "y": 800,
+   "color": "#ff6a8a"
+  },
+  {
+   "id": "d_flor1",
+   "fijo": true,
+   "forma": "flor",
+   "x": 2090,
+   "y": 1250,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "d_flor2",
+   "fijo": true,
+   "forma": "flor",
+   "x": 1990,
+   "y": 1800,
+   "color": "#c07aff"
+  },
+  {
+   "id": "d_flor3",
+   "fijo": true,
+   "forma": "flor",
+   "x": 2080,
+   "y": 2100,
+   "color": "#ff6a8a"
+  },
+  {
+   "id": "d_flor4",
+   "fijo": true,
+   "forma": "flor",
+   "x": 2000,
+   "y": 2650,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "d_flor5",
+   "fijo": true,
+   "forma": "flor",
+   "x": 2100,
+   "y": 2950,
+   "color": "#c07aff"
+  },
+  {
+   "id": "d_roca0",
+   "fijo": true,
+   "forma": "roca",
+   "x": 2150,
+   "y": 1500,
+   "escala": 1.5
+  },
+  {
+   "id": "d_roca1",
+   "fijo": true,
+   "forma": "roca",
+   "x": 1920,
+   "y": 2200,
+   "escala": 1.5
+  },
+  {
+   "id": "d_roca2",
+   "fijo": true,
+   "forma": "roca",
+   "x": 2180,
+   "y": 2500,
+   "escala": 1.5
+  },
+  {
+   "id": "d_puesto",
+   "fijo": true,
+   "forma": "pueblo:stall-red",
+   "x": 1960,
+   "y": 1450,
+   "escala": 1.2,
+   "giro": 0
+  },
+  {
+   "id": "d_banner",
+   "fijo": true,
+   "forma": "pueblo:banner-red",
+   "x": 1900,
+   "y": 1440
+  },
+  {
+   "id": "d_farol2",
+   "fijo": true,
+   "forma": "pueblo:lantern",
+   "x": 2030,
+   "y": 1400
+  },
+  {
+   "id": "d_barril",
+   "fijo": true,
+   "forma": "survival:barrel",
+   "x": 2040,
+   "y": 1500
+  },
+  {
+   "id": "d_exp",
+   "fijo": true,
+   "forma": "blaster:blaster-p",
+   "x": 1960,
+   "y": 1450,
+   "escala": 0.9
+  },
+  {
+   "id": "d_tienda",
+   "fijo": true,
+   "forma": "survival:tent",
+   "x": 1790,
+   "y": 2100,
+   "escala": 1.5
+  },
+  {
+   "id": "d_fuego",
+   "fijo": true,
+   "forma": "survival:campfire-pit",
+   "x": 1850,
+   "y": 2060
+  },
+  {
+   "id": "d_poste",
+   "fijo": true,
+   "forma": "survival:signpost",
+   "x": 2070,
+   "y": 900,
+   "escala": 1.2
+  },
+  {
+   "id": "moneda",
+   "forma": "moneda",
+   "x": 2000,
+   "y": 900,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "forma": "moneda",
+   "x": 2120,
+   "y": 1300,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "forma": "moneda",
+   "x": 1950,
+   "y": 1850,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "forma": "moneda",
+   "x": 2100,
+   "y": 2400,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "forma": "moneda",
+   "x": 2000,
+   "y": 2900,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "forma": "moneda",
+   "x": 2100,
+   "y": 3150,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "estrella",
+   "forma": "estrella",
+   "x": 2048,
+   "y": 3260,
+   "color": "#ffe45a"
+  },
+  {
+   "id": "corazon",
+   "forma": "corazon",
+   "x": 1990,
+   "y": 2850,
+   "color": "#ff5a7a"
+  }
+ ],
+ "zonas": [
+  {
+   "id": "cartel",
+   "x": 2048,
+   "y": 1050,
+   "radio": 110
+  },
+  {
+   "id": "viento",
+   "x": 2048,
+   "y": 1350,
+   "radio": 110
+  },
+  {
+   "id": "cielo",
+   "x": 2048,
+   "y": 2250,
+   "radio": 120
+  },
+  {
+   "id": "huellas",
+   "x": 2048,
+   "y": 2550,
+   "radio": 120
+  },
+  {
+   "id": "grafiti",
+   "x": 2048,
+   "y": 2850,
+   "radio": 120
+  },
+  {
+   "id": "cumbre",
+   "x": 2048,
+   "y": 3200,
+   "radio": 130
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Datos de MakeHuman (https://github.com/makehumancommunity/makehuman): malla base, morfologias (targets), esqueleto y pesos.
+Licencia: CC0 1.0 (assets del sistema de MakeHuman). Convertidos a mh.json + mh.bin.

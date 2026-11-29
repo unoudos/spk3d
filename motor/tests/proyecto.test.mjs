@@ -1,0 +1,35 @@
+// node tests/proyecto.test.mjs — la lógica de proyectos del editor: crear, guardar, leer, sincronizar y rutas peligrosas
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { nuevoProyecto, guardaArchivo, leeArchivo, leeProyecto, listaProyectos, sincroniza, rutaSegura, validaId, ErrorProyecto } from "../tools/proyecto.mjs";
+import { fsNode } from "../tools/fs_node.mjs";
+let ok = true; const chk = (n, c, v) => { console.log((c ? "OK  " : "FALLA ") + n + (v !== undefined ? "  → " + v : "")); if (!c) ok = false; };
+const rechaza = async (f) => { try { await f(); return false; } catch (e) { return e instanceof ErrorProyecto || /fuera de la raíz/.test(e.message); } };
+const R = mkdtempSync(join(tmpdir(), "spk3d-"));
+const w = (r, t) => { mkdirSync(join(R, r, ".."), { recursive: true }); writeFileSync(join(R, r), t); };
+// proyecto de ejemplo mínimo
+w("motor/src/main.js", "//"); w("motor/vendor/three.module.js", "//"); w("motor/tex/cesped.jpg", "x"); w("motor/tex/ladrillo.jpg", "x"); w("motor/tex/losas.jpg", "x"); w("motor/tex/piedra.jpg", "x"); w("motor/tex/oxido.jpg", "x"); w("motor/tex/oxido_n.jpg", "x");
+w("motor/creditos.html", "c"); w("motor/creditos.json", "{}"); w("motor/plantilla/jugar.html", "<script>window.SPK3D=/*CONFIG*/{};</script>");
+w("motor/modelos/kenney_blocky/a.glb", "x"); w("motor/modelos/quaternius_ual/ual.glb", "x");
+w("juegos/hola/assets/mapas/hola.json", JSON.stringify({ nombre: "hola", salas: [] })); w("juegos/hola/assets/mapas/hola.js", "aviso('hola');");
+w("juegos/hola/juego.json", JSON.stringify({ titulo: "Hola", mapas: ["hola"] })); w("juegos/lista.json", '["hola"]'); w("index.html", "<b>/*JUEGOS*/[]/*FIN*/</b>");
+const fs = fsNode(R);
+chk("nombres de proyecto válidos y no válidos", validaId("mi_juego1") && !validaId("../x") && !validaId("Mayus") && !validaId("a b") && !validaId(""));
+chk("rutas peligrosas se rechazan", ["../x", "a/../b", "/etc/passwd", "C:/x", "a\\b", "a//b", ""].every((r) => rutaSegura(r) === null) && rutaSegura("a/b.json") === "a/b.json");
+const r = await nuevoProyecto(fs, "mijuego", "Mi juego");
+chk("nuevo proyecto: carpeta, mapa, script y motor propio", existsSync(join(R, "juegos/mijuego/assets/mapas/mijuego.json")) && existsSync(join(R, "juegos/mijuego/assets/motor/src/main.js")) && existsSync(join(R, "juegos/mijuego/index.html")), r.tex.join(","));
+chk("lo apunta en lista.json y en la portada", JSON.parse(readFileSync(join(R, "juegos/lista.json"), "utf8")).includes("mijuego") && /"mijuego"/.test(readFileSync(join(R, "index.html"), "utf8")));
+chk("el index.html del proyecto lleva su configuración", /"inicio":"mijuego"/.test(readFileSync(join(R, "juegos/mijuego/index.html"), "utf8")));
+chk("no deja crear uno que ya existe ni con nombre malo", await rechaza(() => nuevoProyecto(fs, "mijuego")) && await rechaza(() => nuevoProyecto(fs, "../fuera")) && await rechaza(() => nuevoProyecto(fs, "Malo")));
+chk("lista los proyectos", (await listaProyectos(fs)).map((p) => p.id).join() === "hola,mijuego");
+await guardaArchivo(fs, "mijuego", "arena.json", JSON.stringify({ nombre: "arena", salas: [], paredes: "oxido" }));
+chk("guardar un mapa nuevo lo añade a juego.json", JSON.parse(readFileSync(join(R, "juegos/mijuego/juego.json"), "utf8")).mapas.includes("arena"));
+chk("leer devuelve lo guardado", JSON.parse(await leeArchivo(fs, "mijuego", "arena.json")).nombre === "arena" && (await leeProyecto(fs, "mijuego")).archivos.includes("arena.json"));
+chk("rechaza JSON roto, nombres peligrosos y proyectos que no existen", await rechaza(() => guardaArchivo(fs, "mijuego", "roto.json", "{no")) && await rechaza(() => guardaArchivo(fs, "mijuego", "../../x.json", "{}")) && await rechaza(() => guardaArchivo(fs, "mijuego", "a.html", "x")) && await rechaza(() => guardaArchivo(fs, "../hola", "a.json", "{}")) && await rechaza(() => leeArchivo(fs, "nada", "a.json")));
+chk("guardar un script .js no toca la lista de mapas", (await guardaArchivo(fs, "mijuego", "extra.js", "aviso('x')")).ok && !JSON.parse(readFileSync(join(R, "juegos/mijuego/juego.json"), "utf8")).mapas.includes("extra"));
+const s = await sincroniza(fs, "mijuego");
+chk("sincronizar copia solo las texturas que el mapa nombra (oxido y su normal)", s.tex.includes("oxido") && existsSync(join(R, "juegos/mijuego/assets/tex/oxido_n.jpg")), s.tex.join(","));
+chk("la ruta del adaptador no puede salirse de la raíz", await rechaza(() => fs.leer("../../etc/passwd")) && await rechaza(() => fs.escribir("../x.txt", "no")));
+rmSync(R, { recursive: true, force: true });
+console.log(ok ? "\nTODO OK" : "\nHAY FALLOS"); process.exit(ok ? 0 : 1);

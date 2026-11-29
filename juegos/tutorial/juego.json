@@ -1,0 +1,10 @@
+{
+ "titulo": "Mi primer juego (tutorial)",
+ "descripcion": "Mi juego hecho con Spk3d.",
+ "inicio": "tutorial",
+ "mapas": [
+  "tutorial"
+ ],
+ "tex": [],
+ "modelos": []
+}

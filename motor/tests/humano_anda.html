@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#334"><script type="module">
+import * as THREE from "../vendor/three.module.js";
+import { FiguraHumano } from "../src/figura_humano.js";
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 1, 1000); cam.position.set(150, 40, 0); cam.lookAt(0, 30, 0); window.cam = cam;
+const q = new URLSearchParams(location.search), est = q.get("v") || "120", f = new FiguraHumano({ color: "#d03a3a", mujer: false, semilla: 3, arma: q.get("arma") || undefined }); f.grupo.rotation.y = 0; sc.add(f.grupo);
+sc.add(new THREE.GridHelper(200, 20));
+if (q.get("auto")) setInterval(() => f.dispara(), +q.get("auto")); let t = performance.now(); window.f = f; (function L() { const n = performance.now(), dt = (n - t) / 1000; t = n; f.anima(dt, { vel: +est, suelo: q.get("s") === "1" ? ((performance.now() / 1000) % 1.6 > 0.9) : true, vz: ((performance.now() / 1000) % 1.6 < 0.45 ? 200 : -100), agacha: q.get("a") === "1", muerto: q.get("m") === "1" && (performance.now() / 1000) % 6 > 1.5 }); r.render(sc, cam); requestAnimationFrame(L); })();
+</script>

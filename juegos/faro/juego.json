@@ -1,0 +1,10 @@
+{
+ "titulo": "El faro",
+ "descripcion": "Mi juego hecho con Spk3d.",
+ "inicio": "faro",
+ "mapas": [
+  "faro"
+ ],
+ "tex": [],
+ "modelos": []
+}

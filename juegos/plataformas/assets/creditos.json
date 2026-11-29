@@ -1,0 +1,135 @@
+{
+ "proyecto": {
+  "nombre": "Spk3d",
+  "autor": "@uno_u_dos",
+  "github": "https://github.com/unoudos"
+ },
+ "recursos": [
+  {
+   "nombre": "Three.js r170",
+   "autor": "mrdoob y colaboradores de Three.js",
+   "licencia": "MIT",
+   "url": "https://github.com/mrdoob/three.js",
+   "uso": "Render 3D (copia local en vendor/, licencia en vendor/three.LICENSE)"
+  },
+  {
+   "nombre": "Texturas tex/*.jpg (césped, ladrillo, losas, piedra)",
+   "autor": "Generadas por procedimiento para Spk3d",
+   "licencia": "Propias del proyecto",
+   "url": "https://github.com/unoudos",
+   "uso": "Suelos, paredes y terreno"
+  },
+  {
+   "nombre": "Movimiento y combate estilo Quake 3",
+   "autor": "id Software (referencia de diseño; sin código ni activos copiados)",
+   "licencia": "Solo inspiración: reglas de juego reimplementadas desde cero",
+   "url": "https://github.com/id-Software/Quake-III-Arena",
+   "uso": "Velocidades, aceleración, empuje de cohetes, cadencias"
+  },
+  {
+   "nombre": "Blocky Characters 2.0 (modelos modelos/kenney_blocky/)",
+   "autor": "Kenney (www.kenney.nl)",
+   "licencia": "CC0 1.0",
+   "url": "https://kenney.nl/assets/blocky-characters",
+   "uso": "Personajes animados glTF (idle, andar, correr)"
+  },
+  {
+   "nombre": "Blaster Kit 2.1 (modelos/kenney_blaster/)",
+   "autor": "Kenney (www.kenney.nl)",
+   "licencia": "CC0 1.0",
+   "url": "https://kenney.nl/assets/blaster-kit",
+   "uso": "Armas en primera persona y objetos del suelo"
+  },
+  {
+   "nombre": "Survival Kit (modelos/kenney_survival/)",
+   "autor": "Kenney (www.kenney.nl)",
+   "licencia": "CC0 1.0",
+   "url": "https://kenney.nl/assets/survival-kit",
+   "uso": "Utensilios, herramientas y campamento"
+  },
+  {
+   "nombre": "Fantasy Town Kit 2.0 (modelos/kenney_pueblo/)",
+   "autor": "Kenney (www.kenney.nl)",
+   "licencia": "CC0 1.0",
+   "url": "https://kenney.nl/assets/fantasy-town-kit",
+   "uso": "Puestos, faroles, carros y árboles de pueblo"
+  },
+  {
+   "nombre": "Universal Animation Library (modelos/quaternius_ual/)",
+   "autor": "Quaternius (quaternius.com)",
+   "licencia": "CC0 1.0",
+   "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+   "uso": "Maniquí esquelético y animaciones de los soldados (andar, correr, saltar, agacharse, disparar, morir)"
+  },
+  {
+   "nombre": "Textura tex/bloques.jpg (Bricks076A, 512 px)",
+   "autor": "ambientCG (Lennart Demes)",
+   "licencia": "CC0 1.0",
+   "url": "https://ambientcg.com/view?id=Bricks076A",
+   "uso": "Paredes de piedra del patio"
+  },
+  {
+   "nombre": "Textura tex/metal.jpg (MetalPlates013, 512 px)",
+   "autor": "ambientCG (Lennart Demes)",
+   "licencia": "CC0 1.0",
+   "url": "https://ambientcg.com/view?id=MetalPlates013",
+   "uso": "Paredes y techos de metal oxidado"
+  },
+  {
+   "nombre": "Textura tex/placa.jpg (DiamondPlate008C, 512 px)",
+   "autor": "ambientCG (Lennart Demes)",
+   "licencia": "CC0 1.0",
+   "url": "https://ambientcg.com/view?id=DiamondPlate008C",
+   "uso": "Suelo de chapa de las bases"
+  },
+  {
+   "nombre": "Textura tex/hormigon.jpg (Concrete012, 512 px)",
+   "autor": "ambientCG (Lennart Demes)",
+   "licencia": "CC0 1.0",
+   "url": "https://ambientcg.com/view?id=Concrete012",
+   "uso": "Suelo del patio"
+  },
+  {
+   "nombre": "Textura tex/oxido.jpg (Metal064, 512 px)",
+   "autor": "ambientCG (Lennart Demes)",
+   "licencia": "CC0 1.0",
+   "url": "https://ambientcg.com/view?id=Metal064",
+   "uso": "Metal oxidado (disponible)"
+  },
+  {
+   "nombre": "Oldschool AFPS weapons",
+   "autor": "Drummyfish",
+   "licencia": "CC0 1.0",
+   "url": "https://opengameart.org/content/oldschool-afps-weapons",
+   "uso": "Armas del combate (visor, objetos del suelo y soldados); texturas reducidas a 512 px"
+  },
+  {
+   "nombre": "Car Kit (Kenney)",
+   "autor": "Kenney (www.kenney.nl)",
+   "licencia": "CC0 1.0",
+   "url": "https://kenney.nl/assets/car-kit",
+   "uso": "Coches de la carrera (modelos glTF en modelos/kenney_coches)"
+  },
+  {
+   "nombre": "Asphalt012",
+   "autor": "ambientCG",
+   "licencia": "CC0 1.0",
+   "url": "https://ambientcg.com/view?id=Asphalt012",
+   "uso": "Asfalto del circuito (tex/juegos/carreras/tex/asfalto.jpg, reducida)"
+  },
+  {
+   "nombre": "juegos/carreras/tex/piano.jpg",
+   "autor": "@uno_u_dos (generada con ruido gris)",
+   "licencia": "Propia del proyecto",
+   "url": "https://github.com/unoudos",
+   "uso": "Bordillos rojo y blanco del circuito"
+  },
+  {
+   "nombre": "Sonidos",
+   "autor": "Sintetizados con WebAudio en sonido.js",
+   "licencia": "Propios del proyecto",
+   "url": "https://github.com/unoudos",
+   "uso": "Disparos, explosiones, objetos"
+  }
+ ]
+}

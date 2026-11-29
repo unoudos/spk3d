@@ -1,0 +1,257 @@
+{
+ "formato": 2,
+ "nombre": "plataformas",
+ "titulo": "Plataformas",
+ "mundo": {
+  "fisica": "plataformas",
+  "vacio": "cae",
+  "abismo": -500,
+  "combate": false,
+  "camara": "tercera"
+ },
+ "exterior": {
+  "cielo": [
+   "#3b7bd8",
+   "#d4ecff"
+  ],
+  "niebla": {
+   "color": "#d4ecff",
+   "cerca": 1800,
+   "lejos": 6000
+  }
+ },
+ "scripts": [
+  "plataformas.js"
+ ],
+ "salas": [
+  {
+   "id": "p0",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     300,
+     0
+    ],
+    [
+     300,
+     300
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "suelo": 0,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "p1",
+   "poligono": [
+    [
+     420,
+     60
+    ],
+    [
+     580,
+     60
+    ],
+    [
+     580,
+     240
+    ],
+    [
+     420,
+     240
+    ]
+   ],
+   "suelo": 30,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "p2",
+   "poligono": [
+    [
+     700,
+     90
+    ],
+    [
+     860,
+     90
+    ],
+    [
+     860,
+     270
+    ],
+    [
+     700,
+     270
+    ]
+   ],
+   "suelo": 60,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "p3",
+   "poligono": [
+    [
+     980,
+     30
+    ],
+    [
+     1140,
+     30
+    ],
+    [
+     1140,
+     210
+    ],
+    [
+     980,
+     210
+    ]
+   ],
+   "suelo": 100,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "p4",
+   "poligono": [
+    [
+     1260,
+     80
+    ],
+    [
+     1420,
+     80
+    ],
+    [
+     1420,
+     260
+    ],
+    [
+     1260,
+     260
+    ]
+   ],
+   "suelo": 140,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo"
+   }
+  },
+  {
+   "id": "meta",
+   "poligono": [
+    [
+     1540,
+     0
+    ],
+    [
+     1900,
+     0
+    ],
+    [
+     1900,
+     360
+    ],
+    [
+     1540,
+     360
+    ]
+   ],
+   "suelo": 200,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "piedra",
+    "pared": "ladrillo"
+   }
+  }
+ ],
+ "inicio": {
+  "x": 150,
+  "y": 150,
+  "yaw": -1.5708
+ },
+ "cosas": [
+  {
+   "id": "moneda",
+   "x": 500,
+   "y": 150,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "x": 780,
+   "y": 180,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "x": 1060,
+   "y": 120,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "x": 1340,
+   "y": 170,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "x": 1600,
+   "y": 100,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "moneda",
+   "x": 1700,
+   "y": 260,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "estrella",
+   "x": 1720,
+   "y": 180,
+   "color": "#fff27a"
+  }
+ ]
+}

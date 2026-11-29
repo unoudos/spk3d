@@ -1,0 +1,506 @@
+{
+ "formato": 2,
+ "nombre": "isla",
+ "titulo": "La isla",
+ "mundo": {
+  "fisica": "q3",
+  "combate": true,
+  "vuelo": true,
+  "camara": "primera"
+ },
+ "exterior": {
+  "cielo": [
+   "#2f62b5",
+   "#c6e0f0"
+  ],
+  "niebla": {
+   "color": "#c6e0f0",
+   "cerca": 1100,
+   "lejos": 4300
+  },
+  "agua": "#2c6fa8",
+  "muro": true
+ },
+ "terreno": {
+  "celdas": 128,
+  "celda": 32,
+  "x0": 0,
+  "y0": 0,
+  "ruido": {
+   "semilla": 7,
+   "amplitud": 120,
+   "escala": 700,
+   "base": 70
+  },
+  "isla": {
+   "radio": 2048,
+   "borde": 0.55,
+   "fondo": -170
+  },
+  "mar": -30,
+  "agua": -6,
+  "aplanar": [
+   {
+    "x": 2048,
+    "y": 2048,
+    "radio": 330,
+    "alto": 60,
+    "margen": 260
+   }
+  ]
+ },
+ "salas": [
+  {
+   "id": "porche",
+   "poligono": [
+    [
+     1900,
+     1750
+    ],
+    [
+     2200,
+     1750
+    ],
+    [
+     2200,
+     1900
+    ],
+    [
+     1900,
+     1900
+    ]
+   ],
+   "suelo": 60,
+   "techo": 120,
+   "abierta": true,
+   "bordes": "libres",
+   "luz": 255,
+   "tex": {
+    "suelo": "losas"
+   }
+  },
+  {
+   "id": "hall",
+   "poligono": [
+    [
+     1900,
+     1900
+    ],
+    [
+     2200,
+     1900
+    ],
+    [
+     2200,
+     2150
+    ],
+    [
+     1900,
+     2150
+    ]
+   ],
+   "suelo": 60,
+   "techo": 240,
+   "luz": 230,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "puerta1",
+   "poligono": [
+    [
+     2020,
+     2150
+    ],
+    [
+     2080,
+     2150
+    ],
+    [
+     2080,
+     2170
+    ],
+    [
+     2020,
+     2170
+    ]
+   ],
+   "suelo": 60,
+   "techo": 200,
+   "puerta": {
+    "rapida": true,
+    "manual": true
+   },
+   "luz": 200,
+   "tex": {
+    "pared": "piedra"
+   }
+  },
+  {
+   "id": "cuarto",
+   "poligono": [
+    [
+     1900,
+     2170
+    ],
+    [
+     2200,
+     2170
+    ],
+    [
+     2200,
+     2400
+    ],
+    [
+     1900,
+     2400
+    ]
+   ],
+   "suelo": 60,
+   "techo": 240,
+   "luz": 190,
+   "tex": {
+    "suelo": "losas",
+    "pared": "ladrillo",
+    "techo": "piedra"
+   }
+  },
+  {
+   "id": "muelle0",
+   "poligono": [
+    [
+     1968,
+     572
+    ],
+    [
+     2128,
+     572
+    ],
+    [
+     2128,
+     732
+    ],
+    [
+     1968,
+     732
+    ]
+   ],
+   "suelo": 6,
+   "techo": 60,
+   "abierta": true,
+   "bordes": "libres",
+   "sobreTerreno": false,
+   "luz": 255,
+   "tex": {
+    "suelo": "losas"
+   }
+  },
+  {
+   "id": "muelle1",
+   "poligono": [
+    [
+     1968,
+     412
+    ],
+    [
+     2128,
+     412
+    ],
+    [
+     2128,
+     572
+    ],
+    [
+     1968,
+     572
+    ]
+   ],
+   "suelo": 6,
+   "techo": 60,
+   "abierta": true,
+   "bordes": "libres",
+   "sobreTerreno": false,
+   "luz": 255,
+   "tex": {
+    "suelo": "losas"
+   }
+  },
+  {
+   "id": "muelle2",
+   "poligono": [
+    [
+     1968,
+     252
+    ],
+    [
+     2128,
+     252
+    ],
+    [
+     2128,
+     412
+    ],
+    [
+     1968,
+     412
+    ]
+   ],
+   "suelo": 6,
+   "techo": 60,
+   "abierta": true,
+   "bordes": "libres",
+   "sobreTerreno": false,
+   "luz": 255,
+   "tex": {
+    "suelo": "losas"
+   }
+  },
+  {
+   "id": "muelle3",
+   "poligono": [
+    [
+     1968,
+     150
+    ],
+    [
+     2128,
+     150
+    ],
+    [
+     2128,
+     252
+    ],
+    [
+     1968,
+     252
+    ]
+   ],
+   "suelo": 6,
+   "techo": 60,
+   "abierta": true,
+   "bordes": "libres",
+   "sobreTerreno": false,
+   "luz": 255,
+   "tex": {
+    "suelo": "losas"
+   }
+  },
+  {
+   "id": "exit",
+   "poligono": [
+    [
+     1998,
+     110
+    ],
+    [
+     2098,
+     110
+    ],
+    [
+     2098,
+     150
+    ],
+    [
+     1998,
+     150
+    ]
+   ],
+   "suelo": 6,
+   "techo": 150,
+   "puerta": {
+    "quedaAbierta": true
+   },
+   "luz": 255,
+   "tex": {
+    "pared": "ladrillo"
+   },
+   "sobreTerreno": false
+  },
+  {
+   "id": "fuera",
+   "poligono": [
+    [
+     1998,
+     60
+    ],
+    [
+     2098,
+     60
+    ],
+    [
+     2098,
+     110
+    ],
+    [
+     1998,
+     110
+    ]
+   ],
+   "suelo": 6,
+   "techo": 170,
+   "luz": 70,
+   "tex": {
+    "suelo": "losas",
+    "pared": "piedra",
+    "techo": "piedra"
+   },
+   "sobreTerreno": false
+  }
+ ],
+ "scripts": [
+  "isla.js"
+ ],
+ "npcs": [
+  {
+   "id": "marta",
+   "nombre": "Marta",
+   "x": 2000,
+   "y": 1800,
+   "color": "#d9467a",
+   "yaw": 0
+  }
+ ],
+ "zonas": [
+  {
+   "id": "puertaCuarto",
+   "x": 2050,
+   "y": 2110,
+   "radio": 90
+  },
+  {
+   "id": "slimes",
+   "x": 1700,
+   "y": 1600,
+   "radio": 70
+  }
+ ],
+ "cosas": [
+  {
+   "id": "llave",
+   "x": 2048,
+   "y": 680,
+   "color": "#ffd23a"
+  },
+  {
+   "id": "cofre",
+   "x": 2050,
+   "y": 2320,
+   "color": "#4fd0ff"
+  }
+ ],
+ "batallas": {
+  "slimes": {
+   "fondo": "linear-gradient(#27406b,#1b3a2a 60%,#0f1d16)",
+   "enemigos": [
+    {
+     "id": "slime",
+     "nombre": "Slime",
+     "icono": "🟢",
+     "hp": 26,
+     "atq": 6,
+     "def": 1,
+     "vel": 7,
+     "xp": 12
+    },
+    {
+     "id": "slime",
+     "nombre": "Slime",
+     "icono": "🟢",
+     "hp": 26,
+     "atq": 6,
+     "def": 1,
+     "vel": 8,
+     "xp": 12
+    },
+    {
+     "id": "rey",
+     "nombre": "Slime rey",
+     "icono": "👑",
+     "hp": 50,
+     "atq": 9,
+     "def": 2,
+     "vel": 6,
+     "xp": 25
+    }
+   ]
+  }
+ },
+ "inicio": {
+  "x": 2048,
+  "y": 1500,
+  "yaw": 0
+ },
+ "objetos": [
+  {
+   "tipo": "armadura",
+   "x": 2000,
+   "y": 2000
+  },
+  {
+   "tipo": "arma",
+   "arma": "cohete",
+   "x": 2100,
+   "y": 2300,
+   "cantidad": 10
+  },
+  {
+   "tipo": "vida",
+   "x": 2048,
+   "y": 1800
+  },
+  {
+   "tipo": "municion",
+   "arma": "ametralladora",
+   "x": 2150,
+   "y": 1850
+  },
+  {
+   "tipo": "bot",
+   "x": 1500,
+   "y": 2300
+  },
+  {
+   "tipo": "bot",
+   "x": 2600,
+   "y": 1900
+  }
+ ],
+ "puntos": [
+  {
+   "x": 2048,
+   "y": 1500
+  },
+  {
+   "x": 1700,
+   "y": 2200
+  },
+  {
+   "x": 2500,
+   "y": 2300
+  }
+ ],
+ "pasos": [
+  {
+   "x": 2050,
+   "y": 2330,
+   "radio": 60,
+   "destino": "arena",
+   "efecto": "cueva",
+   "llegada": {
+    "x": 200,
+    "y": 500,
+    "yaw": -1.5708
+   }
+  },
+  {
+   "x": 2048,
+   "y": 80,
+   "radio": 40,
+   "mensaje": "¡Fin de la demo! Te has salido del plató.",
+   "vuelve": true
+  }
+ ]
+}
