@@ -1,5 +1,5 @@
 // Copia un juego a otra carpeta lista para usar (ya es independiente): bun motor/tools/exporta.mjs carreras [salida]
-// Antes pone al día su motor y recursos. Esa carpeta se puede abrir con vspk, empaquetar en un .wsk, copiar al móvil o a un hosting.
+// Antes pone al día su motor y recursos. Esa carpeta se puede abrir con spkui, empaquetar en un .wsk, copiar al móvil o a un hosting.
 // By @uno_u_dos · https://github.com/unoudos
 import { cpSync, existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";

@@ -9,4 +9,4 @@ Para regenerarlo desde `fuente/main.js`:
     npm i esbuild @codemirror/state @codemirror/view @codemirror/commands @codemirror/language @codemirror/autocomplete @codemirror/lint @codemirror/lang-javascript @lezer/highlight
     npx esbuild fuente/main.js --bundle --minify --format=iife --target=es2019 --outfile=codigo.js
 
-Mismo modo Spork y mismo contrato que el editor de vspk-android (`tools/editor/main.js`). By @uno_u_dos
+Mismo modo Spork y mismo contrato que el editor de spkui-android (`tools/editor/main.js`). By @uno_u_dos

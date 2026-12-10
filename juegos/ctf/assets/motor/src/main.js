@@ -11,6 +11,7 @@ import { Juego } from "./juego.js";
 import { luchar } from "./batalla_ui.js";
 import { Carrera, OBJETOS } from "./carrera.js";
 import { Red } from "./red.js";
+import { punteria } from "./camara.js";
 
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search);
 const BASE = ASSETS, CFG = window.SPK3D || {};                         // todo el juego vive en su carpeta assets/ (mapas, scripts, tex, modelos y una copia del motor)
@@ -95,9 +96,18 @@ async function irA(p) {                                               // cambio 
   cargando = false; fx.style.opacity = 0;
 }
 
+// ─ botón (y tecla V) para cambiar entre primera y tercera persona; se recuerda
+let camPref = null; try { if (!Q.get("camara")) camPref = localStorage.getItem("spk3d_camara"); } catch (e) {}
+const bCam = document.createElement("button"); bCam.style.cssText = "position:fixed;left:10px;top:82px;z-index:5;display:none;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font:600 14px system-ui"; document.body.appendChild(bCam);
+function cambiaCamara() { if (!mundo) return; const m = camaraEn(); if (m !== "primera" && m !== "tercera") return; camPref = m === "primera" ? "tercera" : "primera"; try { localStorage.setItem("spk3d_camara", camPref); } catch (e) {} bCam.blur(); }
+bCam.onclick = cambiaCamara; addEventListener("keydown", (e) => { if (e.code === "KeyV" && !e.repeat) cambiaCamara(); });
+function rotuloCamara(m) { const on = empezado && !cr && (m === "primera" || m === "tercera"), t = m === "primera" ? "👁 1ª persona" : "🧍 3ª persona"; bCam.style.display = on ? "block" : "none"; if (on && bCam.textContent !== t) bCam.textContent = t; }
+
 function camaraEn() {
   for (const z of mapa.camaras || []) if (Math.hypot(j.x - z.x, j.y - z.y) < z.radio) return z.modo;
-  return (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";   /* en carreras la cámara es siempre la del coche: forzar "tercera" dibujaba además el muñeco a pie */
+  const base = (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";
+  if (camPref && (base === "primera" || base === "tercera")) return camPref;      // elegida con el botón o la V
+  return base;   /* en carreras la cámara es siempre la del coche: forzar "tercera" dibujaba además el muñeco a pie */
 }
 
 
@@ -111,7 +121,7 @@ function depura(ahora) {
 function frame(ahora) {
   depura(ahora);
   requestAnimationFrame(frame); let dt = Math.min(0.05, (ahora - previo) / 1000); previo = ahora; if (!mundo || cargando || luchando) { return; }
-  const I = ent.lee(), modo = camaraEn(); vista.modo = modo; const vivo = c.muerto <= 0, directa = modo === "primera" || modo === "tercera";
+  const I = ent.lee(), modo = camaraEn(); vista.modo = modo; rotuloCamara(modo); const vivo = c.muerto <= 0, directa = modo === "primera" || modo === "tercera";
   if (!empezado) { vista.actualiza(0, j, c); vista.dibuja(); return; }
   // ─ mirada / movimiento según la cámara
   let f = 0, s = 0, inpYaw;
@@ -141,7 +151,7 @@ function frame(ahora) {
   { const t = mundo.tele(j, mapa.teletransportes); if (t) { if (t.a.yaw !== undefined) yaw = t.a.yaw; son.suena("pad"); vista.fx("explosion", { x: t.x, y: t.y, z: (mundo.suelo(t.x, t.y) ?? 0) + 30, tam: 0.3 }); vista.fx("explosion", { x: t.a.x, y: t.a.y, z: j.z + 30, tam: 0.3 }); } }
   for (const p of mapa.impulsos || []) if (j.suelo && Math.hypot(j.x - p.x, j.y - p.y) < p.radio) { j.vx = p.v[0]; j.vy = p.v[1]; j.vz = p.v[2]; j.suelo = false; son.suena("pad"); }
   if (mundo.cfg.combate) {
-    if (I.fuego && vivo) { const cp = Math.cos(pitch), a = { dx: -Math.sin(inpYaw) * cp, dy: Math.cos(inpYaw) * cp, dz: Math.sin(pitch) }; c.disparar(c.t, a); }
+    if (I.fuego && vivo) { const cp = Math.cos(pitch), a = modo === "tercera" ? punteria(mundo, j, c.ojo(), inpYaw, pitch, c.bots) : { dx: -Math.sin(inpYaw) * cp, dy: Math.cos(inpYaw) * cp, dz: Math.sin(pitch) }; c.disparar(c.t, a); }
     c.actualizar(dt);
   } else c.t += dt;
   // ─ pasos entre zonas

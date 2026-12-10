@@ -26,12 +26,15 @@ button,select,input,textarea{font:inherit;color:inherit;background:#2a2e3a;borde
 #pres{flex:0 0 8px;cursor:col-resize;touch-action:none;background:#0000;border-left:1px solid #0006}#pres:hover,#pres.on{background:#2fd67366}#ampl{padding:1px 8px;float:right;font-size:13px}
 @media(max-width:700px){#pres,#ampl{display:none}}
 #tabs{display:flex;gap:2px;padding:4px 6px 0;background:#14161c;border-bottom:1px solid #0006}#tabs button{border-radius:8px 8px 0 0;border-bottom:0;background:#1d2029;opacity:.75;padding:5px 14px}#tabs button.on{background:#2a2e3a;color:#e8e8ee;opacity:1;font-weight:700;border-color:#3a3f4e}#t2d,#t3x,#t4s{flex:1;min-height:0;display:none;border:0;width:100%;background:#14161c}body.tab2d #t2d,body.tabtex #t3x,body.tabson #t4s{display:block}body.tab2d #bar,body.tab2d #main,body.tab2d #hint,body.tabtex #bar,body.tabtex #main,body.tabtex #hint,body.tabson #bar,body.tabson #main,body.tabson #hint{display:none}
+#bar{flex-direction:column;align-items:stretch;gap:5px}#bar>.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#bar .menu{border-bottom:1px solid #3a3f4e;gap:2px}#bar .menu button{border-radius:8px 8px 0 0;border-bottom:0;opacity:.7}#bar .menu button.on{opacity:1;font-weight:700;background:#2fd673;color:#052}
+#bar .grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#bar .grupo[hidden]{display:none}body:not(.srv) #bar .solosrv,body:not(.srv) #bar [data-g=herram]{display:none}
+@media(max-width:700px){#bar{overflow:visible}#bar>.fila{flex-wrap:nowrap;overflow-x:auto}#bar>.fila>*,#bar .grupo>*{flex:0 0 auto}#bar .grupo{flex-wrap:nowrap}}
 </style><script src="editor/codigo.js"></script></head><body><div id="app">
 <div id="tabs"><button id="tMapa" class="on">🗺 Mapa</button><button id="tAnim" title="Editor de animaciones 2D (vectorial, con sonido)">🎞 Animación 2D</button><button id="tTex" title="Editor de texturas: generador sin costuras, pincel, foto, mapa normal">🎨 Texturas</button><button id="tSon" title="Sonido del mapa: ambiente y fuentes de sonido colocadas en el plano">🔊 Sonido</button></div>
 <div id="bar">
  <button data-t="sel" class="on">Seleccionar</button><button data-t="rect">Rectángulo</button><button data-t="poly">Polígono</button><button data-t="hand">Mano</button>
  <button data-t="inicio">Inicio</button><button data-t="obj">Objeto</button><select id="otipo"><option value="bot">👾 bot</option><option value="vida">❤ vida</option><option value="megasalud">💙 megasalud</option><option value="armadura">🛡 armadura</option><option value="arma:escopeta">🔫 escopeta</option><option value="arma:cohete">🚀 cohete</option><option value="arma:plasma">🟣 plasma</option><option value="arma:railgun">🔷 railgun</option><option value="municion:ametralladora">▪ munición</option></select>
- <button data-t="npc">🧍 NPC</button><button data-t="cosa">💎 Cosa</button><button data-t="zona">⚑ Zona</button><button data-t="paso">🌀 Paso</button><button data-t="impulso">⏫ Trampolín</button><button data-t="camara">🎥 Cámara</button><button data-t="f_caja" title="Caja sólida: arrastra sobre el suelo (en 2D o en 3D)">🧊 Caja</button><button data-t="f_cil" title="Cilindro sólido">🛢 Cilindro</button><button data-t="f_cuna" title="Cuña (rampa maciza) que sube a lo largo del lado más largo">◢ Cuña</button><button data-t="f_esc" title="Escalera de 4 peldaños">🪜 Escalera</button><button data-t="f_agu" title="Agujero (como el Hueco de Tinkercad): arrastra y recorta esa zona de los suelos y piezas">🕳 Agujero</button><button data-t="f_agc" title="Agujero redondo">🕳 Agujero redondo</button><button data-t="ven" title="Ventana: clic en una pared (otra vez en ella para quitarla)">🪟 Ventana</button><button data-t="ocu" title="Óculo (ventana redonda): clic en una pared">⭕ Óculo</button><button data-t="hue" title="Hueco de puerta sin hoja: clic en una pared">⬚ Hueco pared</button><button data-t="pue" title="Puerta que se abre: clic en una pared; crea una sala-puerta pegada a ella">🚪 Puerta</button><button id="b3dd" title="Diseño 3D: trabajar directamente en 3D, como en Tinkercad">🎨 Diseño 3D</button>
+ <button data-t="npc">🧍 NPC</button><button data-t="cosa">💎 Cosa</button><button data-t="zona">⚑ Zona</button><button data-t="paso">🌀 Paso</button><button data-t="impulso">⏫ Trampolín</button><button data-t="camara">🎥 Cámara</button><button data-t="mueble" title="Mueble: toca para ponerlo, o arrastra para darle tamaño (en 2D o en 3D)">🛋 Mueble</button><select id="mtipo" title="Qué mueble se pone al tocar"><option>mesa</option><option>estantería</option><option>cama</option><option>banco</option><option>baúl</option><option>caja</option><option>columna</option></select><button data-t="camfija" title="Cámara fija de una habitación (estilo Alone in the Dark): toca dentro de la sala">📽 Cámara fija</button><button data-t="f_caja" title="Caja sólida: arrastra sobre el suelo (en 2D o en 3D)">🧊 Caja</button><button data-t="f_cil" title="Cilindro sólido">🛢 Cilindro</button><button data-t="f_cuna" title="Cuña (rampa maciza) que sube a lo largo del lado más largo">◢ Cuña</button><button data-t="f_esc" title="Escalera de 4 peldaños">🪜 Escalera</button><button data-t="f_agu" title="Agujero (como el Hueco de Tinkercad): arrastra y recorta esa zona de los suelos y piezas">🕳 Agujero</button><button data-t="f_agc" title="Agujero redondo">🕳 Agujero redondo</button><button data-t="ven" title="Ventana: clic en una pared (otra vez en ella para quitarla)">🪟 Ventana</button><button data-t="ocu" title="Óculo (ventana redonda): clic en una pared">⭕ Óculo</button><button data-t="hue" title="Hueco de puerta sin hoja: clic en una pared">⬚ Hueco pared</button><button data-t="pue" title="Puerta que se abre: clic en una pared; crea una sala-puerta pegada a ella">🚪 Puerta</button><button id="b3dd" title="Diseño 3D: trabajar directamente en 3D, como en Tinkercad">🎨 Diseño 3D</button>
  <select id="snap"><option>8</option><option>16</option><option selected>32</option><option>64</option></select>
  <button id="undo">↶</button><button id="del">Borrar</button><button id="b3d" title="Ver el mapa en 3D mientras lo editas">🧊 Vista 3D</button><select id="abre"><option value="">Abrir del proyecto…</option></select><button id="file">Cargar JSON</button><button id="save">Guardar JSON</button><button id="nuevo">Nuevo</button><span id="srv" style="display:none"><button id="pnuevo">＋ Proyecto</button><button id="pguarda">💾 Guardar en proyecto</button><button id="bcod">💻 Código</button><a href="editor_pista.html" target="_blank" style="color:inherit;text-decoration:none"><button type="button">🏁 Circuitos</button></a><button id="bcat" type="button">🧰 Catálogo</button><button type="button" onclick="window.open('modelador.html','_blank')" title="Diseña avionetas, coches, personajes y objetos con piezas">🧱 Modelador</button><button id="btut">🎓 Tutorial</button></span><span id="est" style="font-size:12px;opacity:.85"></span><button id="aqui" class="go">▶ Jugar aquí</button><button id="try">↗ Probar en pestaña</button>
  <input type="file" id="fi" accept=".json" style="display:none">
@@ -42,7 +45,7 @@ import { ponBloque, CUANDO, ACCIONES, SONIDOS } from "./tools/eventos.mjs";
 import { Terreno } from "./src/terreno.js";
 import { Mundo } from "./src/mundo.js";
 const $ = (id) => document.getElementById(id), esc = (s) => String(s ?? "").replace(/"/g, "&quot;");
-const NUEVO = () => ({ formato: 2, nombre: "mi_mapa", titulo: "Mi mapa", mundo: { fisica: "q3", combate: false, camara: "primera" }, salas: [], inicio: { x: 64, y: 64, yaw: 0 }, objetos: [], npcs: [], cosas: [], zonas: [], pasos: [], impulsos: [], camaras: [] });
+const NUEVO = () => ({ formato: 2, nombre: "mi_mapa", titulo: "Mi mapa", mundo: { fisica: "q3", combate: false, camara: "primera" }, salas: [], inicio: { x: 64, y: 64, yaw: 0 }, objetos: [], npcs: [], cosas: [], zonas: [], pasos: [], impulsos: [], camaras: [], muebles: [] });
 let M = NUEVO(), hist = [], tool = "sel", sel = null, nextId = 1, drag = null, polyPts = [], hover = null, terImg = null, terKey = "";
 const view = { ox: 200, oy: 500, s: 0.3 }, snapV = () => +$("snap").value, snap = (v) => Math.round(v / snapV()) * snapV();
 const toW = (px, py) => ({ x: (px - view.ox) / view.s, y: (view.oy - py) / view.s }), toS = (x, y) => ({ x: view.ox + x * view.s, y: view.oy - y * view.s });
@@ -82,10 +85,12 @@ function draw() {
     if (es) for (const p of P) { g.fillStyle = "#5ab0ff"; g.fillRect(p.x - 4, p.y - 4, 8, 8); }
     const c = centro(P.map((p) => [p.x, p.y])); g.fillStyle = "#fff"; g.font = "12px system-ui"; g.textAlign = "center"; g.fillText(r.id + (r.puerta ? " 🚪" : ""), c[0], c[1] - 4); g.fillStyle = "#ffffffaa"; g.fillText((r.suelo ?? 0) + " → " + (r.abierta ? "cielo" : (r.techo ?? 256)), c[0], c[1] + 11);
   });
-  const circ = (lista, col, dash, txt) => M[lista].forEach((z, i) => { const q = toS(z.x, z.y), es = es_(lista, i); g.strokeStyle = es ? "#fff" : col; g.setLineDash(dash); g.lineWidth = es ? 2.5 : 1.5; g.beginPath(); g.arc(q.x, q.y, Math.max(6, z.radio * view.s), 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = col + "33"; g.fill(); g.fillStyle = "#fff"; g.font = "12px system-ui"; g.textAlign = "center"; g.fillText(txt(z), q.x, q.y + 4); });
+  dibujaMuebles();
+  const circ = (lista, col, dash, txt) => M[lista].forEach((z, i) => { if (z.x === undefined) return; const q = toS(z.x, z.y), es = es_(lista, i); g.strokeStyle = es ? "#fff" : col; g.setLineDash(dash); g.lineWidth = es ? 2.5 : 1.5; g.beginPath(); g.arc(q.x, q.y, Math.max(6, z.radio * view.s), 0, 7); g.stroke(); g.setLineDash([]); g.fillStyle = col + "33"; g.fill(); g.fillStyle = "#fff"; g.font = "12px system-ui"; g.textAlign = "center"; g.fillText(txt(z), q.x, q.y + 4); });
   circ("zonas", COL.zona, [3, 3], (z) => "⚑ " + z.id); circ("pasos", COL.paso, [], (z) => "🌀 " + (z.destino || z.mensaje || "?")); circ("camaras", COL.camara, [8, 4], (z) => "🎥 " + z.modo); circ("impulsos", COL.impulso, [], () => "⏫");
   const dot = (lista, ico, col) => M[lista].forEach((p, i) => { const q = toS(p.x, p.y); g.fillStyle = col; g.beginPath(); g.arc(q.x, q.y, 11, 0, 7); g.fill(); g.strokeStyle = es_(lista, i) ? "#fff" : "#000a"; g.lineWidth = es_(lista, i) ? 3 : 1.5; g.stroke(); g.fillStyle = "#fff"; g.font = "13px system-ui"; g.textAlign = "center"; g.fillText(ico(p), q.x, q.y + 4); });
   dot("objetos", (p) => ({ bot: "👾", vida: "❤", megasalud: "💙", armadura: "🛡", arma: "🔫", municion: "▪" }[p.tipo] || "?"), "#d96a3a"); dot("npcs", () => "🧍", COL.npc); dot("cosas", () => "💎", "#b89a22");
+  dibujaCamFijas();
   const s = toS(M.inicio.x, M.inicio.y), an = (M.inicio.yaw || 0) + Math.PI / 2; g.fillStyle = "#2fd673"; g.beginPath(); g.arc(s.x, s.y, 8, 0, 7); g.fill(); if (sel && sel.lista === "inicio") { g.strokeStyle = "#fff"; g.lineWidth = 3; g.stroke(); } g.strokeStyle = "#2fd673"; g.lineWidth = 3; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x + Math.cos(an) * 24, s.y - Math.sin(an) * 24); g.stroke();
   if (tool === "poly" && polyPts.length) { g.strokeStyle = "#ffd070"; g.lineWidth = 2; g.beginPath(); polyPts.forEach((p, k) => { const q = toS(p[0], p[1]); k ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); if (hover) { const q = toS(hover.x, hover.y); g.lineTo(q.x, q.y); } g.stroke(); polyPts.forEach((p) => { const q = toS(p[0], p[1]); g.fillStyle = "#ffd070"; g.fillRect(q.x - 4, q.y - 4, 8, 8); }); }
   if (drag && drag.kind === "rect") { const A = toS(drag.x0, drag.y0), B = toS(drag.x1, drag.y1); g.strokeStyle = "#ffd070"; g.setLineDash([6, 4]); g.lineWidth = 2; g.strokeRect(Math.min(A.x, B.x), Math.min(A.y, B.y), Math.abs(A.x - B.x), Math.abs(A.y - B.y)); g.setLineDash([]); g.fillStyle = "#ffd070"; g.textAlign = "left"; g.fillText(`${Math.abs(drag.x1 - drag.x0)} × ${Math.abs(drag.y1 - drag.y0)}`, Math.max(A.x, B.x) + 6, Math.min(A.y, B.y) - 6); }
@@ -112,7 +117,7 @@ for (const id of ["tx", "ty", "tz", "tl", "ta", "th"]) $(id).addEventListener("c
 const BT = 16;   // grosor de las barras (zona táctil)
 function limites() { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const add = (x, y) => { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
   for (const r of M.salas) for (const q of r.poligono) add(q[0], q[1]);
-  for (const l of ["objetos", "npcs", "cosas", "impulsos", "camaras", "pasos", "zonas"]) for (const o of M[l]) add(o.x, o.y);
+  for (const l of ["objetos", "npcs", "cosas", "impulsos", "camaras", "pasos", "zonas", "muebles"]) for (const o of M[l] || []) add(o.x, o.y);
   add(M.inicio.x, M.inicio.y); if (x0 > x1) { x0 = -500; x1 = 500; y0 = -500; y1 = 500; } return { x0, x1, y0, y1 }; }
 function barras(rng) {
   const W = cv.clientWidth, H = cv.clientHeight, a = toW(0, H), b = toW(W, 0), vw = b.x - a.x, vh = b.y - a.y, L = limites();
@@ -150,19 +155,22 @@ function moverBarra(px, py) { const B = barras(drag.rng);
   if (drag.kind === "barH") { const tx = Math.max(0, Math.min(B.tw_ - B.h.w, px - drag.off)); view.ox = -(B.r.x0 + tx / B.tw_ * B.rw) * view.s; }
   else { const ty = Math.max(0, Math.min(B.th_ - B.v.h, py - drag.off)); view.oy = (B.r.y1 - ty / B.th_ * B.rh) * view.s; }
   draw(); }
-const AYUDA = { sel: "Toca algo para editarlo; arrastra para moverlo (una sala se mueve al arrastrarla cuando ya está seleccionada; con ella seleccionada, sus esquinas también). Mover la vista: barras, arrastrar en vacío o sobre una sala sin seleccionar, arrastra en vacío, botón derecho o central, Espacio+arrastrar o flechas; rueda para zoom.", rect: "Arrastra para dibujar una sala rectangular.", poly: "Toca las esquinas; cierra tocando la primera, con doble toque o Intro. Vale cualquier forma.", hand: "Arrastra para mover la vista; rueda o pellizco para zoom.", inicio: "Toca para poner el inicio del jugador.", obj: "Toca para colocar el objeto elegido.", npc: "Toca para colocar un personaje.", cosa: "Toca para colocar un objeto que se recoge.", zona: "Toca para crear una zona (para scripts: alEntrar).", paso: "Toca para crear un paso a otro mapa (o un mensaje).", impulso: "Toca para crear un trampolín.", camara: "Toca para crear una zona con otra cámara." };
+const AYUDA = { mueble: "Toca para poner el mueble elegido, o arrastra para darle tamaño", camfija: "Toca dentro de una sala para ponerle una cámara fija", sel: "Toca algo para editarlo; arrastra para moverlo (una sala se mueve al arrastrarla cuando ya está seleccionada; con ella seleccionada, sus esquinas también). Mover la vista: barras, arrastrar en vacío o sobre una sala sin seleccionar, arrastra en vacío, botón derecho o central, Espacio+arrastrar o flechas; rueda para zoom.", rect: "Arrastra para dibujar una sala rectangular.", poly: "Toca las esquinas; cierra tocando la primera, con doble toque o Intro. Vale cualquier forma.", hand: "Arrastra para mover la vista; rueda o pellizco para zoom.", inicio: "Toca para poner el inicio del jugador.", obj: "Toca para colocar el objeto elegido.", npc: "Toca para colocar un personaje.", cosa: "Toca para colocar un objeto que se recoge.", zona: "Toca para crear una zona (para scripts: alEntrar).", paso: "Toca para crear un paso a otro mapa (o un mensaje).", impulso: "Toca para crear un trampolín.", camara: "Toca para crear una zona con otra cámara." };
 function problemas() {
   const p = [], ids = new Set(), dentro = (x, y) => M.salas.some((s) => inPoly(x, y, s.poligono)) || enTerreno(x, y);
   for (const s of M.salas) { if (ids.has(s.id)) p.push("sala repetida: " + s.id); ids.add(s.id); if (s.poligono.length < 3) p.push(`${s.id}: menos de 3 puntos`); if ((s.techo ?? 256) <= (s.suelo ?? 0) + 56 && !s.abierta && !s.puerta) p.push(`${s.id}: techo muy bajo`); }
   if (!dentro(M.inicio.x, M.inicio.y)) p.push("el inicio no está sobre ninguna sala ni terreno");
   for (const [l, n] of [["objetos", "objeto"], ["npcs", "npc"], ["cosas", "cosa"]]) M[l].forEach((o, i) => { if (!dentro(o.x, o.y)) p.push(`${n} ${i + 1} fuera del mundo`); });
   for (const l of ["zonas", "npcs"]) { const a = M[l].map((z) => z.id); if (new Set(a).size !== a.length) p.push(`ids de ${l} repetidos`); }
+  M.camaras.forEach((c) => { if (esFija(c) && !ids.has(c.sala)) p.push(`cámara fija sin sala (${c.sala || "?"})`); });
+  if ((M.mundo || {}).camara === "fija") { const sin = M.salas.filter((s) => !s.puerta && !s.pieza && !M.camaras.some((c) => esFija(c) && c.sala === s.id)).map((s) => s.id); if (sin.length) p.push("salas sin cámara fija: " + sin.join(", ")); }
+  (M.muebles || []).forEach((o, i) => { if (!dentro(o.x, o.y)) p.push(`mueble ${i + 1} fuera del mundo`); });
   try { new Mundo(JSON.parse(JSON.stringify(limpia(M)))); } catch (e) { p.push(e.message); } return p;
 }
 function avisos() { const p = problemas(); $("hint").innerHTML = (AYUDA[tool] || "") + (p.length ? ` · <span class="bad">${p.join(" · ")}</span>` : ` · <span class="ok">✓ mapa válido</span>`); }
 
 // ───── panel ─────
-function ob(s) { const c = cur(); return { m: M, mundo: (M.mundo ||= {}), ext: M.exterior, ter: M.terreno, ruido: M.terreno && M.terreno.ruido, isla: M.terreno && M.terreno.isla, sel: c, puerta: c && c.puerta, llegada: c && c.llegada, inicio: M.inicio, tex: c && (c.tex ||= {}) }[s]; }
+function ob(s) { const c = cur(); return { m: M, mundo: (M.mundo ||= {}), ext: M.exterior, ter: M.terreno, ruido: M.terreno && M.terreno.ruido, isla: M.terreno && M.terreno.isla, sel: c, puerta: c && c.puerta, llegada: c && c.llegada, inicio: M.inicio, tex: c && sel.lista === "salas" ? (c.tex ||= {}) : null }[s]; }
 function get(s, k) { const o = ob(s); return o ? (o[k] ?? "") : ""; }
 const T = (l, k, s, t = "text", extra = "") => `<label>${l}</label><input type="${t === "num" ? "number" : "text"}" data-s="${s}" data-k="${k}" data-t="${t}" value="${esc(get(s, k))}" ${extra}>`;
 const C = (l, k, s, v) => `<label class="c"><input type="checkbox" data-s="${s}" data-k="${k}" data-t="bool" ${(v ?? get(s, k)) ? "checked" : ""}> ${l}</label>`;
@@ -170,32 +178,42 @@ const S = (l, k, s, opts) => `<label>${l}</label><select data-s="${s}" data-k="$
 let cm = null;   // editor de código del panel (CodeMirror)
 let SRV = false, PJ = null, SN = null, ST = "", PROYS = [];   // servidor del editor, proyecto abierto, archivo .js del mapa y su texto
 function panel() {
-  const P = $("panel"), c = cur(); let h = `<h3 style="border:0;margin-top:0">Mapa</h3>${T("Nombre de fichero", "nombre", "m")}${T("Título", "titulo", "m")}${S("Física", "fisica", "mundo", ["q3", "clasica", "plataformas"])}${S("Cámara", "camara", "mundo", ["primera", "tercera", "cenital", "isometrica"])}${C("Combate (armas, bots, objetos)", "combate", "mundo")}${C("Se puede volar (tecla F)", "vuelo", "mundo")}${S("Vacío", "vacio", "mundo", ["", "cae"])}${T("Abismo (z de caída)", "abismo", "mundo", "num")}`;
+  const P = $("panel"), c = cur(); let h = `<h3 style="border:0;margin-top:0">Mapa</h3>${T("Nombre de fichero", "nombre", "m")}${T("Título", "titulo", "m")}${S("Física", "fisica", "mundo", ["q3", "clasica", "plataformas"])}${S("Cámara", "camara", "mundo", ["primera", "tercera", "cenital", "isometrica", "fija"])}${C("Combate (armas, bots, objetos)", "combate", "mundo")}${C("Se puede volar (tecla F)", "vuelo", "mundo")}${S("Vacío", "vacio", "mundo", ["", "cae"])}${T("Abismo (z de caída)", "abismo", "mundo", "num")}`;
   h += `<label class="c"><input type="checkbox" id="extOn" ${M.exterior ? "checked" : ""}> Exterior (cielo y niebla)</label>`;
   if (M.exterior) { const cl = M.exterior.cielo || ["#2f62b5", "#c6e0f0"]; h += `<label>Cielo (arriba, horizonte)</label><input type="text" id="skyA" value="${esc(cl[0])}"><input type="text" id="skyB" value="${esc(cl[1])}">${C("Cielo pintado en el borde (Truman)", "muro", "ext")}`; }
   h += `<label class="c"><input type="checkbox" id="terOn" ${M.terreno ? "checked" : ""}> Terreno</label>`;
   if (M.terreno) h += `${T("Celdas", "celdas", "ter", "num")}${T("Tamaño de celda", "celda", "ter", "num")}${T("Semilla", "semilla", "ruido", "num")}${T("Amplitud", "amplitud", "ruido", "num")}${T("Escala", "escala", "ruido", "num")}${T("Altura base", "base", "ruido", "num")}${T("Mar (bloquea)", "mar", "ter", "num")}${T("Agua (nivel)", "agua", "ter", "num")}<label class="c"><input type="checkbox" id="islaOn" ${M.terreno.isla ? "checked" : ""}> Isla (baja hacia el borde)</label>${M.terreno.isla ? T("Radio", "radio", "isla", "num") + T("Borde (0–1)", "borde", "isla", "num") + T("Fondo", "fondo", "isla", "num") : ""}`;
-  h += `<h3>Inicio</h3>${T("Giro (radianes)", "yaw", "inicio", "num", 'step="0.1"')}`;
+  h += `<label class="c"><input type="checkbox" id="oscOn" ${M.oscuro ? "checked" : ""}> Mapa oscuro (con linterna)</label>`;
+  if (M.oscuro) h += `<label>Luz de ambiente (0 = negro)</label><input type="number" id="oscAmb" step="0.1" min="0" value="${M.oscuro.ambiente ?? 1.5}">`;
+  h += `<h3>Inicio</h3>${T("Giro (radianes)", "yaw", "inicio", "num", 'step="0.1"')}${apHtml(M.jugador, "jug")}`;
+  const mapaH = h; h = "";   // lo que está elegido va arriba del panel; los ajustes del mapa, debajo
   if (c) {
     const l = sel.lista;
     if (l === "salas") h += `<h3>Sala</h3>${T("Id", "id", "sel")}${T("Suelo", "suelo", "sel", "num")}${T("Techo / altura de paredes", "techo", "sel", "num")}${T("Luz (0–255)", "luz", "sel", "num")}${T("Textura suelo", "suelo", "tex")}${T("Textura pared", "pared", "tex")}${T("Textura techo", "techo", "tex")}${C("Abierta (sin techo)", "abierta", "sel")}${C("Bordes libres (porche, muelle)", "bordesL", "sel", c.bordes === "libres")}${C("No aplanar el terreno debajo", "noTer", "sel", c.sobreTerreno === false)}${C("Es una puerta", "esPuerta", "sel", !!c.puerta)}${c.puerta ? C("Rápida", "rapida", "puerta") + C("Solo la abren los scripts", "manual", "puerta") + C("Se queda abierta", "quedaAbierta", "puerta") : ""}`;
     else if (l === "objetos") h += `<h3>Objeto</h3>${T("Tipo", "tipo", "sel")}${T("Arma (si aplica)", "arma", "sel")}${T("Cantidad", "cantidad", "sel", "num")}`;
-    else if (l === "npcs") h += `<h3>NPC</h3>${T("Id (para alHablar)", "id", "sel")}${T("Nombre", "nombre", "sel")}${S("Aspecto", "tipo", "sel", ["humano", "robot", "perro", "gato", "fantasma", "slime", "mago"])}${T("Color", "color", "sel")}${T("Sombrero (color)", "sombrero", "sel")}${T("Tamaño (1 = normal)", "escala", "sel", "num", 'step="0.1"')}`;
+    else if (l === "npcs") h += `<h3>NPC</h3>${T("Id (para alHablar)", "id", "sel")}${T("Nombre", "nombre", "sel")}${S("Aspecto", "tipo", "sel", ["humano", "robot", "perro", "gato", "fantasma", "slime", "mago"])}${T("Color", "color", "sel")}${apHtml(c.apariencia, "npc")}${T("Sombrero (color)", "sombrero", "sel")}${T("Tamaño (1 = normal)", "escala", "sel", "num", 'step="0.1"')}`;
     else if (l === "cosas") h += `<h3>Cosa</h3>${T("Id (para alRecoger)", "id", "sel")}${S("Forma", "forma", "sel", ["gema", "estrella", "moneda", "corazon", "llave", "cofre", "botella", "cartel", "flor", "arbol", "roca", "farol"])}${T("Color", "color", "sel")}${T("Texto (cartel)", "texto", "sel")}${T("Tamaño (1 = normal)", "escala", "sel", "num", 'step="0.1"')}${C("Decorado (no se recoge)", "fijo", "sel")}`;
     else if (l === "zonas") h += `<h3>Zona</h3>${T("Id (para alEntrar)", "id", "sel")}${T("Radio", "radio", "sel", "num")}`;
     else if (l === "pasos") h += `<h3>Paso</h3>${T("Destino (mapa)", "destino", "sel")}${T("Mensaje (si no hay destino)", "mensaje", "sel")}${C("Vuelve al inicio", "vuelve", "sel")}${T("Radio", "radio", "sel", "num")}${S("Efecto", "efecto", "sel", ["", "niebla", "cueva", "cascada"])}${c.llegada ? T("Llegada x", "x", "llegada", "num") + T("Llegada y", "y", "llegada", "num") + T("Llegada giro", "yaw", "llegada", "num", 'step="0.1"') : ""}`;
     else if (l === "impulsos") h += `<h3>Trampolín</h3>${T("Radio", "radio", "sel", "num")}<label>Velocidad vx, vy, vz</label><input type="text" data-s="sel" data-k="v" data-t="vec" value="${(c.v || [0, 0, 500]).join(",")}">`;
+    else if (l === "muebles") h += muebleHtml(c);
+    else if (l === "camaras" && esFija(c)) h += camaraHtml(c);
     else if (l === "camaras") h += `<h3>Cámara de zona</h3>${S("Modo", "modo", "sel", ["primera", "tercera", "cenital", "isometrica"])}${T("Radio", "radio", "sel", "num")}`;
   }
-  h += evHtml();
+  h += mapaH + evHtml();
   h += `<h3>Script (${SRV && SN ? SN : "JavaScript"}) <button id="ampl" title="Ensanchar / estrechar el panel">⤢</button></h3>${window.SpkCodigo ? '<div id="script" class="cmbox"></div>' : `<textarea id="script" spellcheck="false" placeholder="alHablar('marta', async () => { await decir('Hola'); });">${scriptDoc().replace(/</g, "&lt;")}</textarea>`}<label>Batallas (JSON)</label><textarea id="bat" spellcheck="false" placeholder='{"slimes": {"enemigos": []}}'>${M.batallas ? JSON.stringify(M.batallas, null, 1).replace(/</g, "&lt;") : ""}</textarea>`;
   if (cm) { cm.destruye(); cm = null; }
-  P.innerHTML = h;
+  P.innerHTML = h; { const k = c ? sel.lista + ":" + sel.i : ""; if (k !== panel.ult) { panel.ult = k; P.scrollTop = 0; } }
   { const am = $("ampl"); if (am) am.onclick = alternaPanel; }
   const cb = $("script"); if (window.SpkCodigo && cb && cb.tagName === "DIV") cm = SpkCodigo.crea({ parent: cb, doc: scriptDoc(), lang: "js", onChange: fijaScript });
 }
 $("panel").addEventListener("change", (e) => {
   const el = e.target; push();
+  if (el.dataset.ap) { cambiaAp(el); panel(); draw(); return; }
+  if (el.id === "oscOn") { if (el.checked) M.oscuro = { ambiente: 1.5 }; else delete M.oscuro; panel(); draw(); return; }
+  if (el.id === "oscAmb") { M.oscuro = { ...M.oscuro, ambiente: Math.max(0, +el.value || 0) }; draw(); return; }
+  if ((el.dataset.s === "tam" || el.dataset.s === "desde" || el.dataset.s === "mira") && el.value === "") { panel(); return; }
+  if (el.dataset.s === "sel" && el.dataset.k === "id" && sel && sel.lista === "salas") for (const c of M.camaras) if (c.sala === cur().id) c.sala = el.value;
   if (el.id === "extOn") { if (el.checked) M.exterior = { cielo: ["#2f62b5", "#c6e0f0"], niebla: { color: "#c6e0f0", cerca: 1100, lejos: 4300 } }; else delete M.exterior; panel(); draw(); return; }
   if (el.id === "skyA" || el.id === "skyB") { M.exterior.cielo = [$("skyA").value, $("skyB").value]; M.exterior.niebla = { ...(M.exterior.niebla || {}), color: $("skyB").value, cerca: 1100, lejos: 4300 }; draw(); return; }
   if (el.id === "terOn") { if (el.checked) M.terreno = { celdas: 128, celda: 32, x0: 0, y0: 0, ruido: { semilla: 1, amplitud: 120, escala: 700, base: 60 }, isla: { radio: 2048, borde: 0.55, fondo: -170 }, mar: -30, agua: -6 }; else delete M.terreno; panel(); draw(); return; }
@@ -213,12 +231,80 @@ $("panel").addEventListener("change", (e) => {
   panel(); draw();
 });
 
+// ───── muebles, cámaras fijas y aspecto de personajes ─────
+const PRESETS = { "mesa": { tam: [130, 80, 40], tex: "madera" }, "estantería": { tam: [50, 100, 110], tex: "libros" }, "cama": { tam: [90, 170, 30], tex: "alfombra" }, "banco": { tam: [70, 22, 26], tex: "madera" }, "baúl": { tam: [72, 42, 34], tex: "porton" }, "caja": { tam: [48, 48, 48], tex: "madera" }, "columna": { tam: [40, 40, 200], tex: "piedra" } };
+const TEX_MUEBLE = ["madera", "libros", "alfombra", "papel", "porton", ...["losas", "ladrillo", "piedra", "hormigon", "metal", "cesped", "bloques", "oxido", "piano", "placa"]];
+function esFija(c) { return !!c && c.modo === "fija"; }
+function ponMueble(x0, y0, x1, y1) {
+  const t = $("mtipo").value, base = PRESETS[t] || PRESETS.caja; push(); M.muebles ||= [];
+  const grande = Math.abs(x1 - x0) >= 16 && Math.abs(y1 - y0) >= 16;
+  M.muebles.push({ x: grande ? (x0 + x1) / 2 : x0, y: grande ? (y0 + y1) / 2 : y0, tam: grande ? [Math.abs(x1 - x0), Math.abs(y1 - y0), base.tam[2]] : base.tam.slice(), tex: base.tex });
+  sel = { lista: "muebles", i: M.muebles.length - 1 }; panel(); draw();
+}
+function ponCamara(x, y) {   // la cámara de la sala tocada: arriba en una esquina, mirando al centro
+  const s = M.salas.find((r) => !r.puerta && !r.pieza && inPoly(x, y, r.poligono)); if (!s) { estado("Toca dentro de una sala"); return; }
+  const k = M.camaras.findIndex((c) => esFija(c) && c.sala === s.id); if (k >= 0) { sel = { lista: "camaras", i: k, parte: "desde" }; estado("Esa sala ya tiene cámara: queda elegida"); panel(); draw(); return; }
+  push(); const [cx, cy] = centro(s.poligono), p = s.poligono[0], su = s.suelo ?? 0;
+  M.camaras.push({ modo: "fija", sala: s.id, desde: [Math.round(p[0] + (cx - p[0]) * 0.12), Math.round(p[1] + (cy - p[1]) * 0.12), Math.round(Math.min((s.techo ?? 256) - 40, su + 200))], mira: [Math.round(cx), Math.round(cy), su + 20], sigue: 0.55 });
+  M.mundo ||= {}; if (M.mundo.camara !== "fija") { M.mundo.camara = "fija"; estado("El mapa pasa a usar cámaras fijas (se cambia en «Cámara»)"); }
+  sel = { lista: "camaras", i: M.camaras.length - 1, parte: "desde" }; panel(); draw();
+}
+function dibujaMuebles() {
+  g.save(); (M.muebles || []).forEach((q, i) => { const a = toS(q.x - q.tam[0] / 2, q.y + q.tam[1] / 2), b = toS(q.x + q.tam[0] / 2, q.y - q.tam[1] / 2), es = es_("muebles", i);
+    g.fillStyle = q.color && q.color !== "#ffffff" ? q.color + "dd" : "#8a6a4add"; g.fillRect(a.x, a.y, b.x - a.x, b.y - a.y); g.strokeStyle = es ? "#fff" : "#000a"; g.lineWidth = es ? 2.5 : 1; g.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
+    if (b.x - a.x > 34) { g.fillStyle = "#fff"; g.font = "11px system-ui"; g.textAlign = "center"; g.fillText(q.tex || "mueble", (a.x + b.x) / 2, (a.y + b.y) / 2 + 4); }
+    if (es) { g.fillStyle = "#35c8ff"; g.fillRect(b.x - 6, b.y - 6, 12, 12); } });
+  g.restore();
+}
+function dibujaCamFijas() {
+  g.save(); M.camaras.forEach((c, i) => { if (!esFija(c) || !c.desde) return; const es = es_("camaras", i), a = toS(c.desde[0], c.desde[1]), m = c.mira ? toS(c.mira[0], c.mira[1]) : a;
+    g.strokeStyle = es ? "#fff" : COL.camara; g.lineWidth = es ? 2 : 1; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(m.x, m.y); g.stroke(); g.setLineDash([]);
+    g.fillStyle = COL.camara; g.beginPath(); g.arc(a.x, a.y, 10, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#000"; g.font = "11px system-ui"; g.textAlign = "center"; g.fillText("📽", a.x, a.y + 4);
+    g.fillStyle = es ? "#ffe14a" : COL.camara; g.beginPath(); g.arc(m.x, m.y, 5, 0, 7); g.fill(); });
+  g.restore();
+}
+const opciones = (lista, v) => (v && !lista.includes(v) ? [v, ...lista] : lista).map((o) => `<option value="${esc(o)}" ${o === v ? "selected" : ""}>${o || "—"}</option>`).join("");
+const num3 = (c, k, nom) => `<label>${nom} (x, y, altura)</label><div style="display:flex;gap:4px">${[0, 1, 2].map((i) => `<input type="number" data-s="${k}" data-k="${i}" data-t="num" value="${(c[k] || [])[i] ?? 0}" style="min-width:0">`).join("")}</div>`;
+function muebleHtml(c) {
+  return `<h3>Mueble</h3>${T("X", "x", "sel", "num")}${T("Y", "y", "sel", "num")}<label>Ancho, fondo, alto</label><div style="display:flex;gap:4px">${[0, 1, 2].map((i) => `<input type="number" data-s="tam" data-k="${i}" data-t="num" value="${c.tam[i]}" min="8" style="min-width:0">`).join("")}</div><label>Textura</label><select data-s="sel" data-k="tex" data-t="text">${opciones(["", ...TEX_MUEBLE], c.tex || "")}</select><label>Color (tinte)</label><input type="color" data-s="sel" data-k="color" data-t="text" value="${esc(c.color || "#ffffff")}"><div style="display:flex;gap:4px;margin-top:6px"><button data-m="girar">↻ Girar 90°</button><button data-m="copiar">⧉ Duplicar</button></div>`;
+}
+function camaraHtml(c) {
+  return `<h3>Cámara fija</h3><label>Sala</label><select data-s="sel" data-k="sala" data-t="text">${opciones(M.salas.filter((s) => !s.puerta && !s.pieza).map((s) => s.id), c.sala || "")}</select><div style="display:flex;gap:4px;margin:6px 0;flex-wrap:wrap"><button data-m="ver">👁 Ver desde aquí</button><button data-m="usar">📷 Usar la vista 3D</button></div>${num3(c, "desde", "Cámara")}${num3(c, "mira", "Mira a")}${T("Sigue al jugador (0 a 1)", "sigue", "sel", "num", 'step="0.05" min="0" max="1"')}${T("Ángulo de lente (62)", "fov", "sel", "num")}`;
+}
+const MODELOS_AP = ["", "humano", "soldado", ..."abcdefghijklmnopqr".split("").map((l) => "kenney:" + l)];
+const PELOS_H = ["", "corto hombre 2", "pelo 5", "desgreñado", "flequillo recto", "shaggy", "bob con flequillo", "bob recto", "largo liso", "trenza francesa", "moño", "bob invertido con flequillo"];
+const apAbierto = {};
+document.addEventListener("toggle", (e) => { const q = e.target.dataset && e.target.dataset.det; if (q) apAbierto[q] = e.target.open; }, true);
+function apHtml(ap, q) {
+  ap ||= {}; const d = (k) => `data-ap="${k}" data-q="${q}"`, col = (k, nom, def) => `<label style="flex:1">${nom}<input type="color" ${d(k)} value="${esc(/^#[0-9a-f]{6}$/i.test(ap[k] || "") ? ap[k] : def)}"></label>`, num = (k, nom, def, paso) => `<label>${nom}</label><input type="number" ${d(k)} step="${paso}" value="${ap[k] ?? def}">`, sl = (k, nom, ops, v) => `<label>${nom}</label><select ${d(k)}>${opciones(ops, v)}</select>`;
+  let h = `<details ${ap.modelo && q !== "jug" ? "open" : apAbierto[q] ? "open" : ""} data-det="${q}"><summary style="cursor:pointer;margin:6px 0">🧑 Aspecto ${q === "jug" ? "del jugador" : "del personaje"}</summary>${sl("modelo", "Modelo", MODELOS_AP, ap.modelo || "")}`;
+  if (ap.modelo === "humano") h += `<label class="c"><input type="checkbox" ${d("mujer")} ${ap.mujer ? "checked" : ""}> Mujer</label><div style="display:flex;gap:4px">${col("color", "Camisa", "#c24b3a")}${col("pantalon", "Pantalón", "#2b303b")}</div><div style="display:flex;gap:4px">${col("piel", "Piel", "#e8c3a2")}${col("pcolor", "Pelo", "#2a1a10")}</div>${sl("pelo", "Peinado", PELOS_H, ap.pelo || "")}${sl("mangas", "Mangas", ["", "corta", "larga", "sin"], ap.mangas || "")}${sl("zapatos", "Zapatos", ["", "zapatillas", "botas", "descalzo"], ap.zapatos || "")}${num("peso", "Peso (0 a 1)", 0.5, 0.05)}${num("escala", "Tamaño", 1, 0.02)}`;
+  else if (ap.modelo) h += `${col("color", "Color", "#ffffff")}${num("escala", "Tamaño", 1, 0.02)}`;
+  return h + "</details>";
+}
+function cambiaAp(el) {
+  const jug = el.dataset.q === "jug", o = jug ? M : cur(), k = jug ? "jugador" : "apariencia", a = el.dataset.ap; if (!o) return;
+  if (a === "modelo" && !el.value) { delete o[k]; return; }
+  const ap = { ...(o[k] || {}) }; let v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? undefined : +el.value) : el.value;
+  if (v === "" || v === undefined) delete ap[a]; else ap[a] = v;
+  if (a === "modelo" && v === "humano") { ap.semilla ??= Math.floor(Math.random() * 1000); ap.mujer ??= false; if (!(M.mundo || {}).combate) ap.arma ??= "ninguna"; }
+  o[k] = ap;
+}
+$("panel").addEventListener("click", (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; const c = cur(); if (!c) return; const a = b.dataset.m, f = $("v3f");
+  if (a === "girar") { push(); c.tam = [c.tam[1], c.tam[0], c.tam[2]]; panel(); draw(); }
+  else if (a === "copiar") { push(); M.muebles.push({ ...JSON.parse(JSON.stringify(c)), x: c.x + snapV(), y: c.y - snapV() }); sel = { lista: "muebles", i: M.muebles.length - 1 }; panel(); draw(); }
+  else if (!v3dOn) { $("b3d").onclick(); estado("Se abre la vista 3D: vuelve a pulsar el botón cuando se vea"); }
+  else if (f.contentWindow) f.contentWindow.postMessage({ t: a === "ver" ? "verCam" : "usaVista", cam: c }, "*");
+});
+
 // ───── interacción ─────
 const pos = (e) => { const r = cv.getBoundingClientRect(); return { px: e.clientX - r.left, py: e.clientY - r.top }; };
 function pick(w) {
   const rr = 14 / view.s; if (Math.hypot(w.x - M.inicio.x, w.y - M.inicio.y) < rr) return { lista: "inicio", i: 0 };
   for (const l of ["objetos", "npcs", "cosas"]) for (let i = M[l].length - 1; i >= 0; i--) if (Math.hypot(w.x - M[l][i].x, w.y - M[l][i].y) < rr) return { lista: l, i };
+  for (let i = M.camaras.length - 1; i >= 0; i--) { const c = M.camaras[i]; if (!esFija(c)) continue; for (const parte of ["desde", "mira"]) if (c[parte] && Math.hypot(w.x - c[parte][0], w.y - c[parte][1]) < rr) return { lista: "camaras", i, parte }; }
   for (const l of ["impulsos", "camaras", "pasos", "zonas"]) for (let i = M[l].length - 1; i >= 0; i--) if (Math.hypot(w.x - M[l][i].x, w.y - M[l][i].y) < Math.max(M[l][i].radio, rr)) return { lista: l, i };
+  for (let i = (M.muebles || []).length - 1; i >= 0; i--) { const q = M.muebles[i]; if (Math.abs(w.x - q.x) <= q.tam[0] / 2 && Math.abs(w.y - q.y) <= q.tam[1] / 2) return { lista: "muebles", i }; }
   for (let i = M.salas.length - 1; i >= 0; i--) if (inPoly(w.x, w.y, M.salas[i].poligono)) return { lista: "salas", i }; return null;
 }
 const ptrs = new Map(); let pinch = null;
@@ -309,6 +395,7 @@ function dibujaHuecos() {
   g.restore();
 }
 function coloca(sx, sy) {
+  if (tool === "camfija") { ponCamara(sx, sy); return true; }
   if (tool === "inicio") { push(); M.inicio.x = sx; M.inicio.y = sy; draw(); return true; }
   if (COLOCA) { push(); const c = COLOCA, id = c.nombre.replace(/-/g, "_") + nextId++; if (c.tipo === "npc") { M.npcs.push({ id, nombre: "Personaje", x: sx, y: sy, apariencia: { modelo: c.ref } }); sel = { lista: "npcs", i: M.npcs.length - 1 }; } else { M.cosas.push({ id, x: sx, y: sy, forma: c.ref, ...(c.tipo === "decor" ? { fijo: true } : {}) }); sel = { lista: "cosas", i: M.cosas.length - 1 }; } panel(); draw(); return true; }
   const nuevo = { obj: () => { const [t, a] = $("otipo").value.split(":"); return ["objetos", { tipo: t, ...(a ? { arma: a } : {}), x: sx, y: sy }]; }, npc: () => ["npcs", { id: "npc" + nextId++, nombre: "NPC", x: sx, y: sy, color: "#3aa86b" }], cosa: () => ["cosas", { id: "cosa" + nextId++, x: sx, y: sy, color: "#ffd23a" }], zona: () => ["zonas", { id: "zona" + nextId++, x: sx, y: sy, radio: 90 }], paso: () => ["pasos", { x: sx, y: sy, radio: 60, destino: "", efecto: "niebla", llegada: { x: 0, y: 0, yaw: 0 } }], impulso: () => ["impulsos", { x: sx, y: sy, radio: 40, v: [330, 0, 560] }], camara: () => ["camaras", { x: sx, y: sy, radio: 250, modo: "cenital" }] }[tool];
@@ -323,11 +410,12 @@ cv.addEventListener("pointerdown", (e) => {
     if (py >= B.H - BT && px < B.tw_) { const on = px >= B.h.x && px <= B.h.x + B.h.w; drag = { kind: "barH", off: on ? px - B.h.x : B.h.w / 2, rng: B.r }; moverBarra(px, py); return; } }
   const w = toW(px, py), sx = snap(w.x), sy = snap(w.y);
   if (e.button === 1 || e.button === 2 || spaceDown || tool === "hand") { drag = { kind: "pan", px, py, ox: view.ox, oy: view.oy }; return; }
-  if (tool === "rect" || tool.startsWith("f_")) { drag = { kind: "rect", x0: sx, y0: sy, x1: sx, y1: sy }; return; }
+  if (tool === "rect" || tool === "mueble" || tool.startsWith("f_")) { drag = { kind: "rect", x0: sx, y0: sy, x1: sx, y1: sy }; return; }
   if (tool === "poly") { if (polyPts.length >= 3 && Math.hypot(sx - polyPts[0][0], sy - polyPts[0][1]) < 12 / view.s) { cierraPoly(); return; } polyPts.push([sx, sy]); draw(); return; }
   if (tool === "ven" || tool === "ocu" || tool === "hue" || tool === "pue") { hueco2d(w, tool); return; }
   if (coloca(sx, sy)) return;
   if (tomaAsa(px, py)) { draw(); return; }
+  if (sel && sel.lista === "muebles") { const q = M.muebles[sel.i], c = q && toS(q.x + q.tam[0] / 2, q.y - q.tam[1] / 2); if (c && Math.hypot(c.x - px, c.y - py) < 12) { push(); drag = { kind: "mtam" }; return; } }
   if (sel && sel.lista === "salas") { const r = M.salas[sel.i], vi = r.poligono.findIndex((p) => Math.hypot(p[0] - w.x, p[1] - w.y) < 10 / view.s); if (vi >= 0) { push(); drag = { kind: "vert", vi }; return; } }
   const prev = sel, h = pick(w); sel = h; panel(); if (!h || (h.lista === "salas" && !(prev && prev.lista === "salas" && prev.i === h.i))) drag = { kind: "pan", px, py, ox: view.ox, oy: view.oy }; else { push(); drag = { kind: "mover", sx0: px, sy0: py, w0: { x: sx, y: sy }, orig: JSON.stringify(h.lista === "inicio" ? M.inicio : M[h.lista][h.i]) }; } draw();
 });
@@ -343,11 +431,12 @@ cv.addEventListener("pointermove", (e) => {
   else if (drag.kind === "esc") { const { h, b, orig } = drag, ax = h.hx > 0 ? b.x0 : h.hx < 0 ? b.x1 : 0, ay = h.hy > 0 ? b.y0 : h.hy < 0 ? b.y1 : 0; let fx = h.hx ? (sx - ax) / (h.x - ax) : 1, fy = h.hy ? (sy - ay) / (h.y - ay) : 1;
     if (e.shiftKey && h.hx && h.hy) fx = fy = Math.abs(fx) > Math.abs(fy) ? fx : fy; if (Math.abs(fx) < 0.05) fx = 0.05 * Math.sign(fx || 1); if (Math.abs(fy) < 0.05) fy = 0.05 * Math.sign(fy || 1);
     M.salas[drag.idx].poligono = orig.map((p) => [snap(h.hx ? ax + (p[0] - ax) * fx : p[0]), snap(h.hy ? ay + (p[1] - ay) * fy : p[1])]); }
+  else if (drag.kind === "mtam") { const q = M.muebles[sel.i]; q.tam = [Math.max(8, (sx - q.x) * 2), Math.max(8, (q.y - sy) * 2), q.tam[2]]; }
   else if (drag.kind === "vert") { M.salas[sel.i].poligono[drag.vi] = [sx, sy]; }
-  else if (drag.kind === "mover") { const dx = sx - drag.w0.x, dy = sy - drag.w0.y, o = JSON.parse(drag.orig), t = sel.lista === "inicio" ? M.inicio : M[sel.lista][sel.i]; if (sel.lista === "salas") t.poligono = o.poligono.map((p) => [p[0] + dx, p[1] + dy]); else { t.x = o.x + dx; t.y = o.y + dy; } }
+  else if (drag.kind === "mover") { const dx = sx - drag.w0.x, dy = sy - drag.w0.y, o = JSON.parse(drag.orig), t = sel.lista === "inicio" ? M.inicio : M[sel.lista][sel.i]; if (esFija(o)) { const a = sel.parte || "desde"; t[a] = [o[a][0] + dx, o[a][1] + dy, o[a][2]]; } else if (sel.lista === "salas") t.poligono = o.poligono.map((p) => [p[0] + dx, p[1] + dy]); else { t.x = o.x + dx; t.y = o.y + dy; } }
   draw();
 });
-const fin = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (drag && drag.kind === "rect") { const x0 = Math.min(drag.x0, drag.x1), x1 = Math.max(drag.x0, drag.x1), y0 = Math.min(drag.y0, drag.y1), y1 = Math.max(drag.y0, drag.y1); if (x1 - x0 >= 8 && y1 - y0 >= 8) tool.startsWith("f_") ? creaForma(tool, x0, y0, x1, y1) : creaSala([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); } drag = null; panel(); draw(); };
+const fin = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (drag && drag.kind === "rect" && tool === "mueble") { ponMueble(drag.x0, drag.y0, drag.x1, drag.y1); drag = null; } if (drag && drag.kind === "rect") { const x0 = Math.min(drag.x0, drag.x1), x1 = Math.max(drag.x0, drag.x1), y0 = Math.min(drag.y0, drag.y1), y1 = Math.max(drag.y0, drag.y1); if (x1 - x0 >= 8 && y1 - y0 >= 8) tool.startsWith("f_") ? creaForma(tool, x0, y0, x1, y1) : creaSala([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); } drag = null; panel(); draw(); };
 cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
 cv.addEventListener("wheel", (e) => { e.preventDefault(); const { px, py } = pos(e); zoomAt(px, py, view.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
 let spaceDown = false;
@@ -370,8 +459,8 @@ function borra() { if (!sel || !sel.lista || sel.lista === "inicio") return; pus
 document.querySelectorAll("#bar [data-t]").forEach((b) => (b.onclick = () => { tool = b.dataset.t; COLOCA = null; polyPts = []; document.querySelectorAll("#bar [data-t]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
 $("undo").onclick = undo; $("del").onclick = borra; $("snap").onchange = draw;
 $("nuevo").onclick = () => { if (confirm("¿Empezar un mapa nuevo? Se pierde lo no guardado.")) { push(); M = NUEVO(); sel = null; panel(); draw(); } };
-function limpia(m) { const o = JSON.parse(JSON.stringify(m)); for (const k of ["objetos", "npcs", "cosas", "zonas", "pasos", "impulsos", "camaras"]) if (!o[k] || !o[k].length) delete o[k]; for (const s of o.salas || []) if (s.tex && !Object.keys(s.tex).length) delete s.tex; (o.pasos || []).forEach((p) => { if (!p.destino) { delete p.destino; delete p.efecto; delete p.llegada; } }); return o; }
-function carga(txt, sn = null, st = "") { try { const m = JSON.parse(txt); SN = sn; ST = st; for (const k of ["salas", "objetos", "npcs", "cosas", "zonas", "pasos", "impulsos", "camaras"]) m[k] ||= []; m.inicio ||= { x: 0, y: 0, yaw: 0 }; m.mundo ||= {}; push(); M = m; sel = null; nextId = 100; fit(); panel(); draw(); } catch (e) { alert("JSON no válido: " + e.message); } }
+function limpia(m) { const o = JSON.parse(JSON.stringify(m)); for (const k of ["objetos", "npcs", "cosas", "zonas", "pasos", "impulsos", "camaras", "muebles"]) if (!o[k] || !o[k].length) delete o[k]; for (const s of o.salas || []) if (s.tex && !Object.keys(s.tex).length) delete s.tex; (o.pasos || []).forEach((p) => { if (!p.destino) { delete p.destino; delete p.efecto; delete p.llegada; } }); return o; }
+function carga(txt, sn = null, st = "") { try { const m = JSON.parse(txt); SN = sn; ST = st; for (const k of ["salas", "objetos", "npcs", "cosas", "zonas", "pasos", "impulsos", "camaras", "muebles"]) m[k] ||= []; m.inicio ||= { x: 0, y: 0, yaw: 0 }; m.mundo ||= {}; push(); M = m; sel = null; nextId = 100; fit(); panel(); draw(); } catch (e) { alert("JSON no válido: " + e.message); } }
 $("file").onclick = () => $("fi").click(); $("fi").onchange = async () => { const f = $("fi").files[0]; if (f) carga(await f.text()); $("fi").value = ""; };
 
 // ─ proyectos en el servidor (bun editor.ts): abrir, crear y guardar en juegos/<proyecto>/. Sin servidor todo sigue como mapa suelto.
@@ -390,7 +479,7 @@ async function texProy() { const f = $("matp"); if (!f) return; f.style.display 
   try { const r = await api(`/proyecto/${PJ}/texturas`); if (!r.ok) return; const l = (await r.json()).filter((x) => !x.endsWith("_n")); if (!l.length) return;
     for (const t of l) { const i = document.createElement("img"); i.dataset.x = t; i.title = t; i.src = `/juegos/${PJ}/assets/tex/${t}.jpg?` + Date.now(); f.appendChild(i); } f.style.display = ""; } catch (e) { /* sin texturas propias */ } }
 window.addEventListener("spk-mapa", texProy);
-async function detecta() { try { const r = await api("/proyectos"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) { SRV = true; PROYS = await r.json(); $("srv").style.display = ""; llenaLista(); estado("Servidor del editor conectado"); } } catch (e) { /* sin servidor */ } }
+async function detecta() { try { const r = await api("/proyectos"); if (r.ok && (r.headers.get("content-type") || "").includes("json")) { SRV = true; document.body.classList.add("srv"); PROYS = await r.json(); $("srv").style.display = ""; llenaLista(); estado("Servidor del editor conectado"); } } catch (e) { /* sin servidor */ } }
 async function abreMapa(jg, mp) {
   const r = await api(`/proyecto/${jg}/archivo/${mp}.json`); if (!r.ok) throw new Error((await r.json()).error);
   const txt = await r.text(); let sn = null, st = "";
@@ -555,9 +644,9 @@ $("try").onclick = () => { try { localStorage.setItem("spk3d_mapa_editor", JSON.
 function fit() { const pts = M.salas.flatMap((s) => s.poligono); if (M.terreno) { const t = M.terreno, w = (t.celdas || 64) * (t.celda || 32); pts.push([t.x0 || 0, t.y0 || 0], [(t.x0 || 0) + w, (t.y0 || 0) + w]); } if (!pts.length) pts.push([0, 0], [1000, 1000]); const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), r = cv.getBoundingClientRect(), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); view.s = Math.min(r.width / (x1 - x0 + 200), r.height / (y1 - y0 + 200)); view.ox = r.width / 2 - ((x0 + x1) / 2) * view.s; view.oy = r.height / 2 + ((y0 + y1) / 2) * view.s; }
 // Vista 3D: el mapa en tiempo real con el mismo motor del juego (visor3d.html en un marco). Se reenvía 0,4 s después de dejar de editar.
 var v3dOn = false, v3dT = 0, v3dUlt = "";
-function v3dEnvia(fuerza) { const f = $("v3f"); if (!v3dOn || !f || !f.contentWindow) return; let js; try { js = JSON.stringify(paraProbar()); } catch (e) { return; } if (!fuerza && js === v3dUlt) return; v3dUlt = js; f.contentWindow.postMessage({ t: "mapa", json: js }, "*"); }
-function v3dSel() { const f = $("v3f"); if (!f || !f.contentWindow) return; const r = sel && sel.lista === "salas" ? M.salas[sel.i] : null; f.contentWindow.postMessage({ t: "sel", i: r ? sel.i : -1, snap: snapV() || 16, tool, coloca: !!COLOCA, eo: sel && sel.lista !== "salas" ? { lista: sel.lista, i: sel.i } : null, r: r ? { poligono: r.poligono, suelo: r.suelo ?? 0, techo: r.techo ?? 256, abierta: !!r.abierta, pieza: !!r.pieza, grosor: r.grosor, huecos: r.huecos || [] } : null }, "*"); }
-addEventListener("message", (e) => { const d = e.data; if (!d) return; if (d.t === "grande") v3dGrande(!!d.on); else if (d.t === "eligeObj") { sel = { lista: d.lista, i: d.i }; panel(); draw(); } else if (d.t === "muevo") { const o = d.lista === "inicio" ? M.inicio : (M[d.lista] || [])[d.i]; if (o) { if (d.ini) push(); o.x = d.x; o.y = d.y; draw(); } } else if (d.t === "hueco") { ponHueco(d.i, d.e, d.tc, d.z, d.tool); } else if (d.t === "hset" && M.salas[d.i] && (M.salas[d.i].huecos || [])[d.h]) { const hh = M.salas[d.i].huecos[d.h]; if (d.ini) push(); hh.t0 = d.t0; hh.t1 = d.t1; hh.z0 = d.z0; hh.z1 = d.z1; draw(); } else if (d.t === "coloca") { coloca(d.x, d.y); } else if (d.t === "poly") { if (d.pts && d.pts.length >= 3) creaSala(d.pts); } else if (d.t === "forma") { creaForma(d.tool, d.x0, d.y0, d.x1, d.y1); } else if (d.t === "rect") { creaSala([[d.x0, d.y0], [d.x1, d.y0], [d.x1, d.y1], [d.x0, d.y1]]); } else if (d.t === "elige" && M.salas[d.i]) { sel = { lista: "salas", i: d.i }; panel(); draw(); } else if (d.t === "edita" && M.salas[d.i]) { const r = M.salas[d.i]; if (d.ini) push(); r.poligono = d.poligono; r.suelo = d.suelo; r.techo = d.techo; if (d.grosor != null) r.grosor = d.grosor; panel(); draw(); } });
+function v3dEnvia(fuerza) { const f = $("v3f"); if (!v3dOn || !f || !f.contentWindow) return; let js; try { js = JSON.stringify(paraProbar()); } catch (e) { return; } if (!fuerza && js === v3dUlt) return; v3dUlt = js; f.contentWindow.postMessage({ t: "mapa", json: js, juego: JU }, "*"); }
+function v3dSel() { const f = $("v3f"); if (!f || !f.contentWindow) return; const r = sel && sel.lista === "salas" ? M.salas[sel.i] : null; f.contentWindow.postMessage({ t: "sel", i: r ? sel.i : -1, snap: snapV() || 16, tool, coloca: !!COLOCA, eo: sel && sel.lista !== "salas" ? { lista: sel.lista, i: sel.i } : null, ver: JU, r: r ? { poligono: r.poligono, suelo: r.suelo ?? 0, techo: r.techo ?? 256, abierta: !!r.abierta, pieza: !!r.pieza, grosor: r.grosor, huecos: r.huecos || [] } : null }, "*"); }
+addEventListener("message", (e) => { const d = e.data; if (!d) return; if (d.t === "grande") v3dGrande(!!d.on); else if (d.t === "eligeObj") { sel = { lista: d.lista, i: d.i, parte: d.parte }; panel(); draw(); } else if (d.t === "mueble") { ponMueble(d.x0, d.y0, d.x1, d.y1); panel(); } else if (d.t === "mtam") { const q = M.muebles[d.i]; if (q) { if (d.ini) push(); q.tam = d.tam; panel(); draw(); } } else if (d.t === "altz") { const c = M.camaras[d.i]; if (c && c[d.parte]) { if (d.ini) push(); c[d.parte][2] = d.z; panel(); draw(); } } else if (d.t === "camvista") { const c = cur(); if (c && esFija(c)) { push(); c.desde = d.desde; c.mira = d.mira; panel(); draw(); estado("✓ Cámara puesta donde estabas mirando"); } } else if (d.t === "muevo") { const o = d.lista === "inicio" ? M.inicio : (M[d.lista] || [])[d.i]; if (o) { if (d.ini) push(); if (d.parte && o[d.parte]) o[d.parte] = [d.x, d.y, o[d.parte][2]]; else { o.x = d.x; o.y = d.y; } draw(); } } else if (d.t === "hueco") { ponHueco(d.i, d.e, d.tc, d.z, d.tool); } else if (d.t === "hset" && M.salas[d.i] && (M.salas[d.i].huecos || [])[d.h]) { const hh = M.salas[d.i].huecos[d.h]; if (d.ini) push(); hh.t0 = d.t0; hh.t1 = d.t1; hh.z0 = d.z0; hh.z1 = d.z1; draw(); } else if (d.t === "coloca") { coloca(d.x, d.y); } else if (d.t === "poly") { if (d.pts && d.pts.length >= 3) creaSala(d.pts); } else if (d.t === "forma") { creaForma(d.tool, d.x0, d.y0, d.x1, d.y1); } else if (d.t === "rect") { creaSala([[d.x0, d.y0], [d.x1, d.y0], [d.x1, d.y1], [d.x0, d.y1]]); } else if (d.t === "elige" && M.salas[d.i]) { sel = { lista: "salas", i: d.i }; panel(); draw(); } else if (d.t === "edita" && M.salas[d.i]) { const r = M.salas[d.i]; if (d.ini) push(); r.poligono = d.poligono; r.suelo = d.suelo; r.techo = d.techo; if (d.grosor != null) r.grosor = d.grosor; panel(); draw(); } });
 function v3dGrande(on) { try { localStorage.setItem("spk3d.d3", on ? "1" : "0"); } catch (e) {} if (on && !v3dOn) $("b3d").onclick(); document.body.classList.toggle("v3dg", on); $("b3d").classList.toggle("on", v3dOn); const f = $("v3f"); if (f.contentWindow) f.contentWindow.postMessage({ t: "grande-ok", on }, "*"); setTimeout(() => { resize(); draw(); }, 60); }
 $("b3dd").onclick = () => v3dGrande(!document.body.classList.contains("v3dg"));
 try { if (localStorage.getItem("spk3d.d3") === "1") setTimeout(() => v3dGrande(true), 300); } catch (e) {}
@@ -573,6 +662,33 @@ function alternaPanel() { const w = $("panel").getBoundingClientRect().width, g 
   h.addEventListener("pointermove", (e) => { if (h._d) anchoPanel($("main").getBoundingClientRect().right - e.clientX); });
   const suelta = () => { if (!h._d) return; h._d = false; h.classList.remove("on"); try { localStorage.setItem("spk3d.panelW", Math.round($("panel").getBoundingClientRect().width)); } catch {} };
   h.addEventListener("pointerup", suelta); h.addEventListener("pointercancel", suelta); h.addEventListener("dblclick", alternaPanel); }
+// ───── la barra, ordenada por lo que hace cada botón: arriba lo de siempre, debajo el menú de grupos y los botones del grupo elegido ─────
+{
+  const bar = $("bar"), por = (q) => bar.querySelector(q), t = (n) => por(`[data-t="${n}"]`);
+  const GRUPOS = [
+    ["salas", "🏠 Salas", [t("rect"), t("poly"), t("pue"), t("ven"), t("ocu"), t("hue"), t("f_agu"), t("f_agc"), t("f_caja"), t("f_cil"), t("f_cuna"), t("f_esc")]],
+    ["cosas", "🛋 Muebles y objetos", [t("mueble"), $("mtipo"), t("cosa"), t("obj"), $("otipo")]],
+    ["gente", "🧍 Personajes", [t("inicio"), t("npc")]],
+    ["acciones", "⚑ Acciones", [t("zona"), t("paso"), t("impulso")]],
+    ["camaras", "🎥 Cámaras", [t("camfija"), t("camara")]],
+    ["proyecto", "📁 Proyecto", [$("abre"), $("pnuevo"), $("nuevo"), $("file"), $("save")]],
+    ["herram", "🧰 Herramientas", [$("bcod"), por('a[href="editor_pista.html"]'), $("bcat"), por('button[onclick*="modelador"]'), $("btut")]],
+  ];
+  const fila = (cl) => { const d = document.createElement("div"); d.className = "fila " + cl; return d; };
+  const fija = fila("siempre"), menu = fila("menu"), sub = fila("sub"), cajas = {}, botones = {};
+  for (const el of $("srv").children) el.classList.add("solosrv");   // lo que necesita el servidor del editor sigue oculto sin él
+  $("pguarda").classList.add("solosrv");
+  const ayudaSn = por("#b3dd");
+  fija.append(...[t("sel"), t("hand"), $("undo"), $("del"), $("snap"), $("b3d"), ayudaSn, $("aqui"), $("try"), $("pguarda"), $("est")].filter(Boolean));
+  const grupo = (k, soltar) => { if (!cajas[k]) k = "salas"; for (const x in cajas) { cajas[x].hidden = x !== k; botones[x].classList.toggle("on", x === k); } if (soltar) t("sel").click(); try { localStorage.setItem("spk3d.grupo", k); } catch {} };
+  for (const [k, nombre, els] of GRUPOS) {
+    const c = document.createElement("span"); c.className = "grupo"; c.append(...els.filter(Boolean)); cajas[k] = c; sub.append(c);
+    const b = document.createElement("button"); b.textContent = nombre; b.dataset.g = k; b.onclick = () => grupo(k, true); botones[k] = b; menu.append(b);
+  }
+  bar.append(fija, menu, sub); $("srv").hidden = true;
+  let g0 = "salas"; try { g0 = localStorage.getItem("spk3d.grupo") || g0; } catch {} grupo(g0, false);
+}
+
 setTimeout(() => { resize(); fit(); panel(); draw(); }, 0);
 
 </script>

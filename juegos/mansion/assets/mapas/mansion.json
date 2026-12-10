@@ -1,0 +1,56 @@
+{
+  "formato": 2,
+  "nombre": "mansion",
+  "titulo": "La casa Aldana",
+  "mundo": {"fisica": "clasica", "camara": "fija", "personajes": "humano", "velMul": 0.46, "sinSalto": true},
+  "oscuro": {"ambiente": 1.55},
+  "fondo": "#020204",
+  "jugador": {"modelo": "humano", "arma": "ninguna", "mujer": false, "semilla": 3, "peso": 0.55, "color": "#6e5636", "pantalon": "#33302b", "mangas": "larga", "zapatos": "botas", "pelo": "pelo 5", "pcolor": "#2a1a10", "piel": "#d9a884"},
+  "salas": [
+    {"id": "vestibulo", "poligono": [[0, 0], [600, 0], [600, 500], [0, 500]], "suelo": 0, "techo": 220, "luz": 205, "tex": {"suelo": "madera", "pared": "papel", "techo": "madera", "puerta": "porton"}},
+    {"id": "porton", "poligono": [[250, -20], [350, -20], [350, 0], [250, 0]], "suelo": 0, "techo": 130, "luz": 205, "tex": {"suelo": "madera", "pared": "porton", "techo": "madera", "puerta": "porton"}, "puerta": {"quedaAbierta": true, "manual": true}},
+    {"id": "pasillo", "poligono": [[220, 500], [380, 500], [380, 1000], [220, 1000]], "suelo": 0, "techo": 220, "luz": 205, "tex": {"suelo": "alfombra", "pared": "papel", "techo": "madera"}},
+    {"id": "pbiblio", "poligono": [[200, 720], [220, 720], [220, 820], [200, 820]], "suelo": 0, "techo": 130, "luz": 205, "tex": {"suelo": "madera", "pared": "porton", "techo": "madera", "puerta": "porton"}, "puerta": {"manual": false}},
+    {"id": "biblioteca", "poligono": [[-280, 580], [200, 580], [200, 960], [-280, 960]], "suelo": 0, "techo": 220, "luz": 205, "tex": {"suelo": "madera", "pared": "papel", "techo": "madera", "puerta": "porton"}, "paredes": {"0": {"tex": "libros"}, "2": {"tex": "libros"}, "3": {"tex": "libros"}}},
+    {"id": "pdespacho", "poligono": [[380, 720], [400, 720], [400, 820], [380, 820]], "suelo": 0, "techo": 130, "luz": 205, "tex": {"suelo": "madera", "pared": "porton", "techo": "madera", "puerta": "porton"}, "puerta": {"quedaAbierta": true, "manual": true}},
+    {"id": "despacho", "poligono": [[400, 580], [860, 580], [860, 960], [400, 960]], "suelo": 0, "techo": 220, "luz": 205, "tex": {"suelo": "madera", "pared": "papel", "techo": "madera", "puerta": "porton"}, "paredes": {"0": {"tex": "libros"}}},
+    {"id": "pcapilla", "poligono": [[250, 1000], [350, 1000], [350, 1020], [250, 1020]], "suelo": 0, "techo": 130, "luz": 205, "tex": {"suelo": "madera", "pared": "porton", "techo": "madera", "puerta": "porton"}, "puerta": {"quedaAbierta": true, "manual": true}},
+    {"id": "capilla", "poligono": [[140, 1020], [460, 1020], [460, 1400], [140, 1400]], "suelo": 0, "techo": 220, "luz": 150, "tex": {"suelo": "losas", "pared": "piedra", "techo": "piedra"}}
+  ],
+  "inicio": {"x": 300, "y": 90, "yaw": 0},
+  "camaras": [
+    {"modo": "fija", "sala": "vestibulo", "desde": [566, 470, 208], "mira": [250, 170, 10], "sigue": 0.6},
+    {"modo": "fija", "sala": "pasillo", "desde": [234, 506, 210], "mira": [320, 800, 20], "sigue": 0.55, "fov": 58},
+    {"modo": "fija", "sala": "biblioteca", "desde": [180, 600, 208], "mira": [-90, 810, 10], "sigue": 0.55},
+    {"modo": "fija", "sala": "despacho", "desde": [420, 938, 208], "mira": [660, 740, 10], "sigue": 0.55},
+    {"modo": "fija", "sala": "capilla", "desde": [440, 1042, 208], "mira": [280, 1250, 10], "sigue": 0.55}
+  ],
+  "muebles": [
+    {"x": 90, "y": 300, "tam": [70, 150, 44], "tex": "madera", "color": "#a08070"},
+    {"x": 530, "y": 120, "tam": [60, 90, 70], "tex": "libros"},
+    {"x": -40, "y": 770, "tam": [130, 80, 40], "tex": "madera"},
+    {"x": 660, "y": 740, "tam": [150, 80, 40], "tex": "madera", "color": "#b08868"},
+    {"x": 830, "y": 900, "tam": [50, 90, 110], "tex": "libros"},
+    {"x": 300, "y": 1330, "tam": [130, 50, 52], "tex": "alfombra"},
+    {"x": 200, "y": 1200, "tam": [70, 22, 26], "tex": "madera", "color": "#807060"},
+    {"x": 400, "y": 1200, "tam": [70, 22, 26], "tex": "madera", "color": "#807060"},
+    {"x": 200, "y": 1130, "tam": [70, 22, 26], "tex": "madera", "color": "#807060"},
+    {"x": 400, "y": 1130, "tam": [70, 22, 26], "tex": "madera", "color": "#807060"}
+  ],
+  "cosas": [
+    {"id": "baul", "x": 560, "y": 380, "forma": "survival:chest", "escala": 1.6, "fijo": true},
+    {"id": "cama", "x": -230, "y": 910, "forma": "survival:bedroll", "escala": 1.4, "fijo": true},
+    {"id": "barril", "x": 40, "y": 455, "forma": "survival:barrel", "escala": 1.5, "fijo": true},
+    {"id": "caja", "x": 810, "y": 620, "forma": "survival:box-large", "escala": 1.5, "fijo": true},
+    {"id": "vela1", "x": 258, "y": 1330, "z": 52, "forma": "farol", "fijo": true},
+    {"id": "vela2", "x": 342, "y": 1330, "z": 52, "forma": "farol", "fijo": true},
+    {"id": "nota1", "x": 300, "y": 250, "forma": "nota"}
+  ],
+  "zonas": [
+    {"id": "salida", "x": 300, "y": 22, "radio": 55},
+    {"id": "zdespacho", "x": 372, "y": 770, "radio": 55},
+    {"id": "zcamabaul", "x": 530, "y": 380, "radio": 65},
+    {"id": "zescritorio", "x": 660, "y": 670, "radio": 75}
+  ],
+  "scripts": ["mansion.js"]
+}

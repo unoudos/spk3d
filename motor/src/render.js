@@ -8,6 +8,8 @@ import { hazPersonaje, hazObjeto } from "./figuras.js";
 import { creaFigura } from "./modelo.js";
 import { yawHacia, giraHacia } from "./locomocion.js";
 import { hazModelo, ARMA_MODELO } from "./objeto3d.js";
+import { Graficos, graficosActivos } from "./graficos.js";
+import { camaraHombro } from "./camara.js";
 
 const TEX_DEF = { suelo: "losas", techo: "piedra", pared: "ladrillo", terreno: "cesped" };
 const col = (c) => new THREE.Color(c);
@@ -54,11 +56,12 @@ export class Vista {
   texUrl(n) { return `${this.base}tex/${n}.jpg`; }
   constructor(canvas, base = "") {
     this.base = base; this.canvas = canvas;
-    this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+    this.r = new THREE.WebGLRenderer({ canvas, antialias: graficosActivos(), powerPreference: "high-performance" });
     this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); this.r.outputColorSpace = THREE.SRGBColorSpace;
     this.escena = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(90, 1, 8, 9000); this.camO = new THREE.OrthographicCamera(-1, 1, 1, -1, -6000, 9000);
     this.texCache = new Map(); this.matCache = new Map(); this.loader = new THREE.TextureLoader(); this.modo = "primera"; this.camPos = null; this.efectos = []; this.fov = 90; this.zoomIso = 520;
     this.glow = lienzo(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(255,255,255,.55)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+    this.gfx = new Graficos(this);
     this.redimensiona(); const rd = () => { this.redimensiona(); setTimeout(() => this.redimensiona(), 250); setTimeout(() => this.redimensiona(), 800); };   // varias veces: al girar o entrar en pantalla completa el tamaño tarda en asentarse
     addEventListener("resize", rd); addEventListener("orientationchange", rd); document.addEventListener("fullscreenchange", rd); if (window.visualViewport) visualViewport.addEventListener("resize", rd);
   }
@@ -71,7 +74,7 @@ export class Vista {
   }
   material(nombre) {
     if (!this.matCache.has(nombre)) this.matCache.set(nombre, new THREE.MeshBasicMaterial({ map: this.textura(nombre), vertexColors: true, side: THREE.DoubleSide }));
-    return this.matCache.get(nombre);
+    const m = this.matCache.get(nombre); m.userData.nombre = nombre; return m;
   }
 
   // ───── construir el mundo ─────
@@ -87,8 +90,13 @@ export class Vista {
     if (mundo.terreno) this.terreno(mundo.terreno, G, ext);
     if (ext && ext.muro && mundo.terreno) this.muro(mundo.terreno, G, ext);
     this.entidades(G);
+    for (const q of mapa.muebles || []) {                           // muebles: cajas con textura (chocan: ver mundo.bloqueaPaso)
+      const [a, f, h] = q.tam; let t = null; if (q.tex) { t = this.loader.load(this.texUrl(q.tex)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(Math.max(a, f) / 128)), 1); }
+      const me = new THREE.Mesh(new THREE.BoxGeometry(a, h, f), new THREE.MeshBasicMaterial({ map: t, color: col(q.color || "#ffffff") })), p = P(q.x, q.y, (mundo.suelo(q.x, q.y) ?? 0) + h / 2); me.position.set(p[0], p[1], p[2]); G.add(me);
+    }
     if (mapa.carrera && mapa.carrera.decor) G.add(construyeDecor(mapa.carrera.decor));   // decorado fuera de la pista (cactus, rocas, edificios…)
     if (mc.camara) this.modo = mc.camara;
+    this.gfx.cargar();
   }
   limpia() {
     if (this.grupo) { this.escena.remove(this.grupo); this.grupo.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
@@ -242,7 +250,7 @@ export class Vista {
     this.escena.add(this.cam); this.vm = new THREE.Group(); this.vm.position.set(9, -8, -20); this.cam.add(this.vm); this.vmArma = null; this.vmKick = 0; this.vmSig = 0;
     this.jugM = creaFigura(this.apJugador()); this.jug = this.jugM.grupo; this.jug.visible = false; this.jug.scale.setScalar(0.85); G.add(this.jug); this.munecos = [];
   }
-  apJugador() { try { return JSON.parse(localStorage.getItem("spk3d_personaje") || "null") || { camisa: "#3a6fd0" }; } catch (e) { return { camisa: "#3a6fd0" }; } }
+  apJugador() { if (this.mapa && this.mapa.jugador) return this.mapa.jugador; try { return JSON.parse(localStorage.getItem("spk3d_personaje") || "null") || { camisa: "#3a6fd0" }; } catch (e) { return { camisa: "#3a6fd0" }; } }
   hazHumano(c) {
     const g = new THREE.Group(), cu = new THREE.Mesh(new THREE.CapsuleGeometry(13, 26, 3, 8), new THREE.MeshBasicMaterial({ color: col(c) })), ca = new THREE.Mesh(new THREE.SphereGeometry(9, 8, 6), this.matCab || new THREE.MeshBasicMaterial({ color: col("#e8c9a0") })), vi = new THREE.Mesh(new THREE.BoxGeometry(12, 4, 4), new THREE.MeshBasicMaterial({ color: 0x101010 }));
     cu.position.y = 26; ca.position.y = 50; vi.position.set(0, 51, -8); g.add(cu, ca, vi); g.userData = { cu, ca }; return g;
@@ -307,12 +315,16 @@ export class Vista {
   // ───── cada fotograma ─────
   sincronizaJuego(J) {
     if (this.verJ === J.ver && this.juegoRef === J) return; this.juegoRef = J; this.verJ = J.ver; const G = this.gNpc; while (G.children.length) G.remove(G.children[0]); this.munecos = [];
-    for (const n of J.npcs) { let h; if (n.apariencia || n.tipo === "mii") { const mu = creaFigura(n.apariencia || {}); mu.fase = n.x; h = mu.grupo; this.munecos.push(mu); } else h = hazPersonaje(n); const p = P(n.x, n.y, n.z); h.position.set(p[0], p[1], p[2]); h.rotation.y = n.yaw || 0; const et = new THREE.Sprite(new THREE.SpriteMaterial({ map: lienzo(256, 64, (g, w, hh) => { g.font = "700 34px system-ui"; g.textAlign = "center"; g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 6; g.strokeText(n.nombre || n.id, w / 2, 44); g.fillText(n.nombre || n.id, w / 2, 44); }), transparent: true, depthWrite: false })); et.scale.set(80, 20, 1); et.position.y = 78; et.scale.multiplyScalar(1 / (n.escala || 1)); et.position.y = 78 / (n.escala || 1); h.add(et); G.add(h); }
+    for (const n of J.npcs) { let h; if (n.apariencia || n.tipo === "mii") { const mu = creaFigura(n.apariencia || {}); mu.fase = n.x; h = mu.grupo; mu.movil = !!n.movil; h.userData.mu = mu; this.munecos.push(mu); } else h = hazPersonaje(n); h.userData.npc = n; const p = P(n.x, n.y, n.z); h.position.set(p[0], p[1], p[2]); h.rotation.y = n.yaw || 0; const et = new THREE.Sprite(new THREE.SpriteMaterial({ map: lienzo(256, 64, (g, w, hh) => { g.font = "700 34px system-ui"; g.textAlign = "center"; g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 6; g.strokeText(n.nombre || n.id, w / 2, 44); g.fillText(n.nombre || n.id, w / 2, 44); }), transparent: true, depthWrite: false })); et.scale.set(80, 20, 1); et.position.y = 78; et.scale.multiplyScalar(1 / (n.escala || 1)); et.position.y = 78 / (n.escala || 1); h.add(et); G.add(h); }
     for (const c of J.cosas) {
       const col = c.color || "#ffd23a", m = hazObjeto(c), flota = m.userData.flota; const p = P(c.x, c.y, c.z + (flota ? 10 : 0)); m.position.set(p[0], p[1], p[2]); m.userData.cosa = true; m.userData.flota = flota; m.userData.base = p[1];
       if (flota) { const hl = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, color: col, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending })); hl.scale.set(50, 50, 1); hl.position.y = 12; m.add(hl); }
       G.add(m);
     }
+  }
+  animar(quien, clip, ts) {                                            // gesto de una vez en el jugador o en un personaje (solo figuras con "accion": el humano)
+    if (quien === "jugador") { this.jugM && this.jugM.accion && this.jugM.accion(clip, ts); return; }
+    for (const h of this.gNpc ? this.gNpc.children : []) if (h.userData.npc && h.userData.npc.id === quien && h.userData.mu && h.userData.mu.accion) h.userData.mu.accion(clip, ts);
   }
   actualiza(dt, j, c, aim, J) {
     this.sincroniza(c); if (J) this.sincronizaJuego(J); const tt = performance.now() / 1000; if (this.gNpc) for (const m of this.gNpc.children) if (m.userData.flota) { m.rotation.y = tt * 2; m.position.y = m.userData.base + Math.sin(tt * 2 + m.position.x) * 2; } const t = performance.now() / 1000;
@@ -346,15 +358,19 @@ export class Vista {
     { const k = c.arma, on = this.modo === "primera" && c.muerto <= 0 && this.mundo.cfg.combate; this.vm.visible = on; if (on) { if (this.vmArma !== k) { this.vmArma = k; while (this.vm.children.length) this.vm.remove(this.vm.children[0]); const h = hazModelo(ARMA_MODELO[k] || ARMA_MODELO.ametralladora, 1.05, { flota: false, tinte: 0xe0e4ea }); this.vm.add(h); if (!this.vmFlash) { this.vmFlash = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, color: 0xffd27a, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: 0 })); this.vmFlash.renderOrder = 30; } this.vmFlash.position.set(-4, 6, -30); this.vm.add(this.vmFlash); } if (c.sig > this.vmSig + 0.001 && c.sig - c.t > 0) this.vmKick = 1; this.vmSig = c.sig; this.vmKick = Math.max(0, this.vmKick - dt * 6); if (this.vmFlash) { const f = Math.max(0, this.vmKick - 0.35) / 0.65; this.vmFlash.material.opacity = f; this.vmFlash.scale.setScalar(10 + 22 * f); this.vmFlash.material.rotation = Math.random() * 6; } const bob = Math.sin(performance.now() / 160) * Math.min(1, Math.hypot(j.vx || 0, j.vy || 0) / 300); this.vm.position.set(11, -13 + bob * 0.5, -30 + this.vmKick * 5); this.vm.rotation.x = this.vmKick * 0.12; } }
     // cámara
     if (this.carr) this.sincCarrera(dt);
-    const m = this.modo, vis = m !== "primera" && m !== "coche"; this.soldadoJugador(c); if (this.jugSold && this.jugM.arma) this.jugM.arma(ARMA_MODELO[c.arma] || ARMA_MODELO.ametralladora); if (this.jugSold && c.sig > (this.jSig ?? c.sig) && this.jugM.dispara) this.jugM.dispara(); this.jSig = c.sig; this.jug.visible = vis && (c.muerto <= 0 || !!this.jugSold); const pj = P(j.x, j.y, j.z); this.jug.position.set(pj[0], pj[1], pj[2]); this.jug.rotation.y = j.cara ?? j.yaw; this.jugM.anima(dt, { vel: Math.hypot(j.vx || 0, j.vy || 0), suelo: j.suelo !== false, vz: j.vz || 0, agacha: !!j.agacha, muerto: !!this.jugSold && c.muerto > 0 }); for (const mu of this.munecos) mu.anima(dt, {});
-    for (const me of this.techos) me.visible = m === "primera" || m === "tercera";
+    const m = this.modo, vis = m !== "primera" && m !== "coche"; this.soldadoJugador(c); if (this.jugSold && this.jugM.arma) this.jugM.arma(ARMA_MODELO[c.arma] || ARMA_MODELO.ametralladora); if (this.jugSold && c.sig > (this.jSig ?? c.sig) && this.jugM.dispara) this.jugM.dispara(); this.jSig = c.sig; this.jug.visible = vis && (c.muerto <= 0 || !!this.jugSold); const pj = P(j.x, j.y, j.z); this.jug.position.set(pj[0], pj[1], pj[2]); this.jug.rotation.y = j.cara ?? j.yaw; this.jugM.anima(dt, { vel: Math.hypot(j.vx || 0, j.vy || 0), suelo: j.suelo !== false, vz: j.vz || 0, agacha: !!j.agacha, atras: m === "fija" && (j.vy || 0) * Math.cos(j.yaw) - (j.vx || 0) * Math.sin(j.yaw) < -5, muerto: !!this.jugSold && c.muerto > 0 }); for (const mu of this.munecos) if (!mu.movil) mu.anima(dt, {});
+    if (this.gNpc) for (const h of this.gNpc.children) { const n = h.userData.npc; if (n && n.movil) { const p = P(n.x, n.y, n.z); h.position.set(p[0], p[1], p[2]); h.rotation.y = n.yaw || 0; if (h.userData.mu) h.userData.mu.anima(dt, { vel: n.rapidez || 0, suelo: true }); } }
+    for (const me of this.techos) me.visible = m === "primera" || m === "tercera" || m === "fija";
+    { const f = m === "fija" && this.fija ? this.fija.fov || 62 : this.fov || 90; if (this.cam.fov !== f) { this.cam.fov = f; this.cam.updateProjectionMatrix(); } }
     this.camaraActual = m === "isometrica" ? this.camO : this.cam;
     const cam = this.camaraActual, ob = new THREE.Vector3(pj[0], pj[1] + 28, pj[2]);
     if (m === "primera") { const e = P(j.x, j.y, j.z + OJO); cam.position.set(e[0], e[1], e[2]); cam.rotation.set(j.pitch || 0, j.yaw, 0, "YXZ"); }
-    else if (m === "tercera") {
-      const d = 150, cy = Math.cos(j.pitch || 0), fx = -Math.sin(j.yaw) * cy, fy = Math.cos(j.yaw) * cy, fz = Math.sin(j.pitch || 0), ox = j.x, oy = j.y, oz = j.z + OJO;
-      const tx = ox - fx * d, ty = oy - fy * d, tz = oz - fz * d + 14, k = this.mundo.rayo(ox, oy, oz, tx, ty, tz), q = Math.max(0.12, k - 0.06), e = P(ox + (tx - ox) * q, oy + (ty - oy) * q, oz + (tz - oz) * q);
+    else if (m === "tercera") {                                                                    // al hombro, para que el muñeco no tape la mira
+      const h = camaraHombro(this.mundo, j, j.z + OJO, j.yaw, j.pitch || 0), e = P(h.x, h.y, h.z);
       cam.position.set(e[0], e[1], e[2]); cam.rotation.set(j.pitch || 0, j.yaw, 0, "YXZ");
+    } else if (m === "fija" && this.fija) {                                                        // cámara fija de la habitación: no se mueve, solo gira siguiendo al jugador
+      const F = this.fija, s = F.sigue ?? 0.65, o = F.mira || [j.x, j.y, 30], e = P(F.desde[0], F.desde[1], F.desde[2]), a = P(o[0] + (j.x - o[0]) * s, o[1] + (j.y - o[1]) * s, (o[2] ?? 30) + (j.z + 30 - (o[2] ?? 30)) * s);
+      cam.position.set(e[0], e[1], e[2]); cam.lookAt(a[0], a[1], a[2]);
     } else if (m === "coche") {                                                                    // cámara de persecución: detrás del coche, con el giro suavizado
       let d = j.yaw - (this.camYaw ?? j.yaw); d -= Math.round(d / 6.2832) * 6.2832; this.camYaw = (this.camYaw ?? j.yaw) + d * Math.min(1, 5 * dt);
       const cyw = this.camYaw, D = 200, H = 80, e = P(j.x + Math.sin(cyw) * D, j.y - Math.cos(cyw) * D, j.z + H);
@@ -370,6 +386,7 @@ export class Vista {
     this.moverHorizonte(cam, performance.now() / 1000);
     const amb = this.carr && this.carr.d.ambiente;                       // recorridos con sectores: cielo y niebla cambian según el progreso del coche (ambiente: [{t, cielo:[arriba, horizonte], niebla, cerca, lejos}])
     if (amb && this.cielo) { const N = Math.max(1, this.carr.d.puntos.length - 1), f = Math.max(0, Math.min(1, this.carr.coches[0].prog / N)); if (Math.abs(f - (this._af ?? -1)) > 0.003) { this._af = f; this.pintaAmbiente(amb, f); } }
+    this.gfx.actualiza(pj, dt, j);
   }
   pintaAmbiente(amb, f) {
     let i = 0; while (i < amb.length - 1 && f > amb[i + 1].t) i++; const a = amb[i], b = amb[Math.min(i + 1, amb.length - 1)], k = b.t > a.t ? Math.max(0, Math.min(1, (f - a.t) / (b.t - a.t))) : 0;

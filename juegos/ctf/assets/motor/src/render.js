@@ -8,6 +8,8 @@ import { hazPersonaje, hazObjeto } from "./figuras.js";
 import { creaFigura } from "./modelo.js";
 import { yawHacia, giraHacia } from "./locomocion.js";
 import { hazModelo, ARMA_MODELO } from "./objeto3d.js";
+import { Graficos, graficosActivos } from "./graficos.js";
+import { camaraHombro } from "./camara.js";
 
 const TEX_DEF = { suelo: "losas", techo: "piedra", pared: "ladrillo", terreno: "cesped" };
 const col = (c) => new THREE.Color(c);
@@ -54,11 +56,12 @@ export class Vista {
   texUrl(n) { return `${this.base}tex/${n}.jpg`; }
   constructor(canvas, base = "") {
     this.base = base; this.canvas = canvas;
-    this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+    this.r = new THREE.WebGLRenderer({ canvas, antialias: graficosActivos(), powerPreference: "high-performance" });
     this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia("(pointer:coarse)").matches ? 1.5 : 2)); this.r.outputColorSpace = THREE.SRGBColorSpace;
     this.escena = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(90, 1, 8, 9000); this.camO = new THREE.OrthographicCamera(-1, 1, 1, -1, -6000, 9000);
     this.texCache = new Map(); this.matCache = new Map(); this.loader = new THREE.TextureLoader(); this.modo = "primera"; this.camPos = null; this.efectos = []; this.fov = 90; this.zoomIso = 520;
     this.glow = lienzo(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(255,255,255,.55)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+    this.gfx = new Graficos(this);
     this.redimensiona(); const rd = () => { this.redimensiona(); setTimeout(() => this.redimensiona(), 250); setTimeout(() => this.redimensiona(), 800); };   // varias veces: al girar o entrar en pantalla completa el tamaño tarda en asentarse
     addEventListener("resize", rd); addEventListener("orientationchange", rd); document.addEventListener("fullscreenchange", rd); if (window.visualViewport) visualViewport.addEventListener("resize", rd);
   }
@@ -71,7 +74,7 @@ export class Vista {
   }
   material(nombre) {
     if (!this.matCache.has(nombre)) this.matCache.set(nombre, new THREE.MeshBasicMaterial({ map: this.textura(nombre), vertexColors: true, side: THREE.DoubleSide }));
-    return this.matCache.get(nombre);
+    const m = this.matCache.get(nombre); m.userData.nombre = nombre; return m;
   }
 
   // ───── construir el mundo ─────
@@ -89,6 +92,7 @@ export class Vista {
     this.entidades(G);
     if (mapa.carrera && mapa.carrera.decor) G.add(construyeDecor(mapa.carrera.decor));   // decorado fuera de la pista (cactus, rocas, edificios…)
     if (mc.camara) this.modo = mc.camara;
+    this.gfx.cargar();
   }
   limpia() {
     if (this.grupo) { this.escena.remove(this.grupo); this.grupo.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); }
@@ -351,9 +355,8 @@ export class Vista {
     this.camaraActual = m === "isometrica" ? this.camO : this.cam;
     const cam = this.camaraActual, ob = new THREE.Vector3(pj[0], pj[1] + 28, pj[2]);
     if (m === "primera") { const e = P(j.x, j.y, j.z + OJO); cam.position.set(e[0], e[1], e[2]); cam.rotation.set(j.pitch || 0, j.yaw, 0, "YXZ"); }
-    else if (m === "tercera") {
-      const d = 150, cy = Math.cos(j.pitch || 0), fx = -Math.sin(j.yaw) * cy, fy = Math.cos(j.yaw) * cy, fz = Math.sin(j.pitch || 0), ox = j.x, oy = j.y, oz = j.z + OJO;
-      const tx = ox - fx * d, ty = oy - fy * d, tz = oz - fz * d + 14, k = this.mundo.rayo(ox, oy, oz, tx, ty, tz), q = Math.max(0.12, k - 0.06), e = P(ox + (tx - ox) * q, oy + (ty - oy) * q, oz + (tz - oz) * q);
+    else if (m === "tercera") {                                                                    // al hombro, para que el muñeco no tape la mira
+      const h = camaraHombro(this.mundo, j, j.z + OJO, j.yaw, j.pitch || 0), e = P(h.x, h.y, h.z);
       cam.position.set(e[0], e[1], e[2]); cam.rotation.set(j.pitch || 0, j.yaw, 0, "YXZ");
     } else if (m === "coche") {                                                                    // cámara de persecución: detrás del coche, con el giro suavizado
       let d = j.yaw - (this.camYaw ?? j.yaw); d -= Math.round(d / 6.2832) * 6.2832; this.camYaw = (this.camYaw ?? j.yaw) + d * Math.min(1, 5 * dt);
@@ -370,6 +373,7 @@ export class Vista {
     this.moverHorizonte(cam, performance.now() / 1000);
     const amb = this.carr && this.carr.d.ambiente;                       // recorridos con sectores: cielo y niebla cambian según el progreso del coche (ambiente: [{t, cielo:[arriba, horizonte], niebla, cerca, lejos}])
     if (amb && this.cielo) { const N = Math.max(1, this.carr.d.puntos.length - 1), f = Math.max(0, Math.min(1, this.carr.coches[0].prog / N)); if (Math.abs(f - (this._af ?? -1)) > 0.003) { this._af = f; this.pintaAmbiente(amb, f); } }
+    this.gfx.actualiza(pj, dt);
   }
   pintaAmbiente(amb, f) {
     let i = 0; while (i < amb.length - 1 && f > amb[i + 1].t) i++; const a = amb[i], b = amb[Math.min(i + 1, amb.length - 1)], k = b.t > a.t ? Math.max(0, Math.min(1, (f - a.t) / (b.t - a.t))) : 0;

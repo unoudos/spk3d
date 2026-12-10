@@ -1,7 +1,7 @@
 # Anim2D — animaciones 2D vectoriales (Spk3d / SporkZero)
 
 Reproductor sin dependencias (Canvas 2D): capas, pivotes, keyframes con curvas, cámara con paralaje, texto y sonido.
-Ver una escena: `anim2d.html?escena=escenas2d/moto.json` (servida con `bun servidor.ts` o abierta en vspk).
+Ver una escena: `anim2d.html?escena=escenas2d/moto.json` (servida con `bun servidor.ts` o abierta en spkui).
 
 ```js
 import { Anim2D } from "./src/anim2d.js";

@@ -1,4 +1,4 @@
-// Regenera la portada (index.html): escribe la lista de juegos dentro de la propia página, así funciona también abierta como fichero o desde vspk.
+// Regenera la portada (index.html): escribe la lista de juegos dentro de la propia página, así funciona también abierta como fichero o desde spkui.
 //   bun motor/tools/portada.mjs      (lo llama nuevo_juego.mjs; los datos salen de juegos/lista.json y juegos/<juego>/juego.json)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

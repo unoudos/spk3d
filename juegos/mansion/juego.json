@@ -1,0 +1,18 @@
+{
+ "titulo": "La casa Aldana",
+ "descripcion": "Terror a la antigua: cámaras fijas, una linterna y un mayordomo que ya no es él.",
+ "inicio": "mansion",
+ "mapas": [
+  "mansion"
+ ],
+ "tex": [
+  "madera",
+  "papel",
+  "libros",
+  "alfombra",
+  "porton",
+  "losas",
+  "piedra"
+ ],
+ "modelos": []
+}

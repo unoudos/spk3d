@@ -9,7 +9,7 @@ import { setDiagnostics } from '@codemirror/lint';
 import { javascript } from '@codemirror/lang-javascript';
 import { tags as t } from '@lezer/highlight';
 
-// ── Spork (mismo resaltado que el editor de vspk-android)
+// ── Spork (mismo resaltado que el editor de spkui-android)
 const KW = new Set('def class struct if else elif return and or not while case when otherwise for in pass begin rescue ensure do then foreach unless until break next continue loop yield import from as async await is try except finally global fn new let mut'.split(' '));
 const ATOM = new Set('true false True False nil None null'.split(' '));
 const BUILTIN = new Set('print input int float str len range sqrt sin cos tan abs min max round floor ceil PI E rand sleep push pop map filter reduce join split keys values'.split(' '));

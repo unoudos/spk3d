@@ -29,16 +29,25 @@ function encuadra(mapa, arriba) {
   const c = P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); T.set(c[0], c[1], c[2]);
   rad = Math.max(x1 - x0, y1 - y0, 600) / 2; dist = rad * 1.25 / (Math.tan(vista.fov * Math.PI / 360) * Math.min(1, vista.ancho / vista.alto)); if (arriba) { pitch = 1.5; } else { pitch = 0.75; yaw = 0.7; }
 }
-let mapaAct = null, techos = false;
+let mapaAct = null, techos = false, JUEGO = "", ver = 0;
+// texturas: las de la librería del motor y, si no, las propias del juego que se está editando
+const DEL_MOTOR = new Set("alfombra arena asfalto bloques cesped hormigon ladrillo ladrillo_n libros losas losas_n madera metal oxido papel piano piedra piedra_n placa porton".split(" "));
+vista.texUrl = (n) => (!JUEGO || DEL_MOTOR.has(n) || /^(?!.*\/)(.*)_n$/.test(n) && DEL_MOTOR.has(n.slice(0, -2)) ? `tex/${n}.jpg` : `../juegos/${JUEGO}/assets/tex/${n}.jpg`);
+function personajes(mapa) {   // los personajes, las cosas y el jugador, con las mismas figuras que en el juego
+  const z = (o) => ({ ...o, z: sueloEn(o.x, o.y), movil: false });
+  vista.sincronizaJuego({ ver: ++ver, npcs: (mapa.npcs || []).map(z), cosas: (mapa.cosas || []).map(z) });
+  const i = mapa.inicio; if (vista.jug && i) { vista.jug.visible = true; vista.jug.position.set(...P(i.x, i.y, sueloEn(i.x, i.y))); vista.jug.rotation.y = i.yaw || 0; }
+}
 const aplicaTechos = () => { for (const m of vista.techos || []) m.visible = techos; $("tec").style.background = techos ? "#2fd673" : ""; $("tec").style.color = techos ? "#052" : ""; };
 $("tec").onclick = () => { techos = !techos; aplicaTechos(); };
 function carga(mapa) {
   try {
-    const mundo = new Mundo(mapa); vista.cargar(mundo, mapa); mapaAct = mapa; if (!ed) construyeEnts(); aplicaTechos(); $("err").textContent = "";
+    const mundo = new Mundo(mapa); vista.cargar(mundo, { ...mapa, oscuro: undefined });   // en el editor se ve con luz aunque el mapa sea oscuro
+    mapaAct = mapa; personajes(mapa); if (!ed) construyeEnts(); aplicaTechos(); $("err").textContent = "";
     if (primera) { primera = false; encuadra(mapa, false); }
   } catch (e) { $("err").textContent = "Mapa no válido: " + e.message; }   // se queda el último mapa bueno
 }
-$("enc").onclick = () => mapaAct && encuadra(mapaAct, false);
+$("enc").onclick = () => { vista.setFov(60); mapaAct && encuadra(mapaAct, false); };
 $("arr").onclick = () => mapaAct && encuadra(mapaAct, true);
 
 // ── entrada
@@ -55,7 +64,7 @@ cv.addEventListener("pointermove", (e) => {
   else if (ptr.size === 2) { const [a, b] = [...ptr.values()], d0 = Math.hypot(a.x - b.x, a.y - b.y); p.x = e.clientX; p.y = e.clientY; const [c, d] = [...ptr.values()], d1 = Math.hypot(c.x - d.x, c.y - d.y); if (gesto) { dist = Math.max(60, Math.min(rad * 12, dist * gesto / d1)); panea(dx / 2, dy / 2); } gesto = d1; return; }
   p.x = e.clientX; p.y = e.clientY;
 });
-const suelta = (e) => { if (ed && e.pointerId === ed.id) { ed = null; return; } if (rd && e.pointerId === rd.id) { rectFin(); return; } if (hd && e.pointerId === hd.id) { hd = null; return; } const p = ptr.get(e.pointerId); if (p && e.type === "pointerup" && p.b === 0 && !p.sh && ptr.size === 1 && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 5) clicTool(e); ptr.delete(e.pointerId); gesto = null; };
+const suelta = (e) => { if (ed && e.pointerId === ed.id) { ed = null; construyeEnts(); return; } if (rd && e.pointerId === rd.id) { rectFin(); return; } if (hd && e.pointerId === hd.id) { hd = null; return; } const p = ptr.get(e.pointerId); if (p && e.type === "pointerup" && p.b === 0 && !p.sh && ptr.size === 1 && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 5) clicTool(e); ptr.delete(e.pointerId); gesto = null; };
 cv.addEventListener("pointerup", suelta); cv.addEventListener("pointercancel", suelta); cv.addEventListener("contextmenu", (e) => e.preventDefault());
 cv.addEventListener("wheel", (e) => { e.preventDefault(); dist = Math.max(60, Math.min(rad * 12, dist * (e.deltaY < 0 ? 1 / 1.12 : 1.12))); }, { passive: false });
 const tec = new Set(); addEventListener("keydown", (e) => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === "f" && mapaAct) encuadra(mapaAct, false); tec.add(k); }); addEventListener("keyup", (e) => tec.delete(e.key.toLowerCase())); addEventListener("blur", () => tec.clear());
@@ -132,7 +141,7 @@ function eligeSala(e) {
     if (dentro) { md = t; mejor = i; } });
   if (mejor >= 0 && mejor !== selI) yaEd({ t: "elige", i: mejor });
 }
-addEventListener("message", (e) => { const d = e.data; if (!d || d.t !== "sel" || hd || ed) return; const js = JSON.stringify(d); if (js === selJs) return; selJs = js; tool = d.tool || "sel"; colo = !!d.coloca; if (tool !== "poly" && pp.length) { pp = []; dibujaPoly(); } entSel = d.eo ? d.eo.lista + ":" + d.eo.i : null; coloreaEnts(); selI = d.i; selR = d.r ? JSON.parse(JSON.stringify(d.r)) : null; snapV = d.snap || 16; reconstruyeGizmo(); });
+addEventListener("message", (e) => { const d = e.data; if (!d || d.t !== "sel" || hd || ed) return; const js = JSON.stringify(d); if (js === selJs) return; selJs = js; tool = d.tool || "sel"; colo = !!d.coloca; if (tool !== "poly" && pp.length) { pp = []; dibujaPoly(); } const antesSel = entSel; entSel = d.eo ? d.eo.lista + ":" + d.eo.i : null; if (antesSel !== entSel) construyeEnts(); selI = d.i; selR = d.r ? JSON.parse(JSON.stringify(d.r)) : null; snapV = d.snap || 16; reconstruyeGizmo(); });
 
 // ── crear salas en 3D: herramienta Rectángulo del editor, arrastrando sobre la rejilla
 const plGr = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), prevL = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd070, depthTest: false })); prevL.visible = false; prevL.renderOrder = 999; vista.escena.add(prevL);
@@ -141,9 +150,9 @@ function sueloBajo(e, y0) { const ry = rayo(e), o = ry.origin, d = ry.direction;
   const t = (best - o.y) / d.y; if (t <= 0) return null; return { p: [snapN(o.x + d.x * t), snapN(-(o.z + d.z * t))], z: best }; }
 function ptoGr(e) { const p = new THREE.Vector3(); return rayo(e).intersectPlane(plGr, p) ? [snapN(p.x), snapN(-p.z)] : null; }
 const FORMAS = new Set(["f_caja", "f_cil", "f_cuna", "f_esc", "f_agu", "f_agc"]);
-function rectDown(e) { if (tool !== "rect" && !FORMAS.has(tool)) return false; const q = sueloBajo(e); if (!q) return false; cv.setPointerCapture(e.pointerId); rd = { id: e.pointerId, a: q.p, b: q.p, z: q.z, tool }; return true; }
+function rectDown(e) { if (tool !== "rect" && tool !== "mueble" && !FORMAS.has(tool)) return false; const q = sueloBajo(e); if (!q) return false; cv.setPointerCapture(e.pointerId); rd = { id: e.pointerId, a: q.p, b: q.p, z: q.z, tool }; return true; }
 function rectMove(e) { const q = sueloBajo(e, rd.z); if (!q) return; const b = q.p; rd.b = b; const a = rd.a, z = rd.z; prevL.geometry.setFromPoints([V3(a[0], a[1], z), V3(b[0], a[1], z), V3(b[0], b[1], z), V3(a[0], b[1], z)]); prevL.visible = true; }
-function rectFin() { const { a, b, tool: tl } = rd; rd = null; prevL.visible = false; if (Math.abs(a[0] - b[0]) >= 16 && Math.abs(a[1] - b[1]) >= 16) yaEd({ t: FORMAS.has(tl) ? "forma" : "rect", tool: tl, x0: Math.min(a[0], b[0]), y0: Math.min(a[1], b[1]), x1: Math.max(a[0], b[0]), y1: Math.max(a[1], b[1]) }); }
+function rectFin() { const { a, b, tool: tl } = rd; rd = null; prevL.visible = false; if (tl === "mueble") { const g = Math.abs(a[0] - b[0]) >= 16 && Math.abs(a[1] - b[1]) >= 16; yaEd({ t: "mueble", x0: g ? a[0] : a[0], y0: a[1], x1: g ? b[0] : a[0], y1: g ? b[1] : a[1] }); return; } if (Math.abs(a[0] - b[0]) >= 16 && Math.abs(a[1] - b[1]) >= 16) yaEd({ t: FORMAS.has(tl) ? "forma" : "rect", tool: tl, x0: Math.min(a[0], b[0]), y0: Math.min(a[1], b[1]), x1: Math.max(a[0], b[0]), y1: Math.max(a[1], b[1]) }); }
 
 function paredBajo(e) {   // la pared (arista de sala) que atraviesa el rayo: sala, arista, punto 0..1 y altura sobre el suelo
   const ry = rayo(e), o = ry.origin, d = ry.direction; let mejor = null, ms = 1e12;
@@ -161,19 +170,47 @@ function construyeEnts() {
   entG.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); entG.clear(); entH = []; if (!mapaAct) return; const G = new THREE.SphereGeometry(1, 12, 8);
   const add = (lista, i, o) => { if (o.x == null) return; const z = sueloEn(o.x, o.y) + 24, m = new THREE.Mesh(G, matH(LISTAS[lista])); m.position.copy(V3(o.x, o.y, z)); m.renderOrder = 997; m.userData = { lista, i }; entG.add(m); entH.push(m); };
   for (const k in LISTAS) { if (k === "inicio") add("inicio", 0, mapaAct.inicio || {}); else (mapaAct[k] || []).forEach((o, i) => add(k, i, o)); }
+  asasMueblesYCamaras();
   coloreaEnts();
 }
-function coloreaEnts() { for (const m of entH) { const s = entSel === m.userData.lista + ":" + m.userData.i; m.userData.sel = s; m.material.color.setHex(s ? 0xffffff : LISTAS[m.userData.lista]); } }
+function coloreaEnts() { for (const m of entH) { const s = !m.userData.asa && entSel === m.userData.lista + ":" + m.userData.i; m.userData.sel = s; m.material.color.setHex(s ? 0xffffff : (m.userData.col ?? LISTAS[m.userData.lista])); } }
 function entDown(e) {
   if (tool !== "sel" || !entH.length) return false; const h = cerca(entH, e); if (!h) return false; const u = h.userData;
-  entSel = u.lista + ":" + u.i; coloreaEnts(); yaEd({ t: "eligeObj", lista: u.lista, i: u.i }); cv.setPointerCapture(e.pointerId);
-  ed = { id: e.pointerId, h, pl: new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.position.y), ini: true, mov: false, x0: e.clientX, y0: e.clientY }; return true;
+  entSel = u.lista + ":" + u.i; coloreaEnts(); yaEd({ t: "eligeObj", lista: u.lista, i: u.i, parte: u.parte }); cv.setPointerCapture(e.pointerId);
+  let pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.position.y);
+  if (u.asa === "z" || u.asa === "mh") { const f = new THREE.Vector3(); vista.cam.getWorldDirection(f); f.y = 0; if (f.lengthSq() < 1e-6) f.set(0, 0, 1); pl = new THREE.Plane().setFromNormalAndCoplanarPoint(f.normalize(), h.position); }
+  const p0 = new THREE.Vector3(); rayo(e).intersectPlane(pl, p0);
+  ed = { id: e.pointerId, h, pl, p0, tam: u.lista === "muebles" ? mapaAct.muebles[u.i].tam.slice() : null, z0: u.parte && u.lista === "camaras" ? mapaAct.camaras[u.i][u.parte][2] : 0, ini: true, mov: false, x0: e.clientX, y0: e.clientY }; return true;
 }
 function entMove(e) {
   if (!ed.mov && Math.hypot(e.clientX - ed.x0, e.clientY - ed.y0) < 5) return; ed.mov = true; const p = new THREE.Vector3(); if (!rayo(e).intersectPlane(ed.pl, p)) return;
-  const x = snapN(p.x), y = snapN(-p.z), u = ed.h.userData; ed.h.position.set(...P(x, y, ed.pl.constant * -1)); yaEd({ t: "muevo", lista: u.lista, i: u.i, x, y, ini: ed.ini }); ed.ini = false;
+  const u = ed.h.userData;
+  if (u.asa === "z") { yaEd({ t: "altz", i: u.i, parte: u.parte, z: ed.z0 + snapN(p.y - ed.p0.y), ini: ed.ini }); ed.h.position.y = p.y; }
+  else if (u.asa) { const t = ed.tam.slice(); if (u.asa === "mw") t[0] = Math.max(8, ed.tam[0] + 2 * snapN(p.x - ed.p0.x)); else if (u.asa === "md") t[1] = Math.max(8, ed.tam[1] + 2 * snapN(-(p.z - ed.p0.z))); else t[2] = Math.max(8, ed.tam[2] + snapN(p.y - ed.p0.y)); yaEd({ t: "mtam", i: u.i, tam: t, ini: ed.ini }); ed.h.position.copy(p); }
+  else { const x = snapN(p.x), y = snapN(-p.z); ed.h.position.set(...P(x, y, ed.pl.constant * -1)); yaEd({ t: "muevo", lista: u.lista, i: u.i, parte: u.parte, x, y, ini: ed.ini }); }
+  ed.ini = false;
 }
-const COLOCAR = new Set(["inicio", "obj", "npc", "cosa", "zona", "paso", "impulso", "camara"]);
+const COLOCAR = new Set(["inicio", "obj", "npc", "cosa", "zona", "paso", "impulso", "camara", "camfija"]);
+function asasMueblesYCamaras() {
+  const asa = (geo, col, pos, ud) => { const m = new THREE.Mesh(geo, matH(col)); m.position.copy(pos); m.renderOrder = 997; m.userData = { ...ud, col }; entG.add(m); entH.push(m); };
+  const linea = (pts, col) => { const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: col, depthTest: false, transparent: true })); l.renderOrder = 996; entG.add(l); };
+  const S = () => new THREE.SphereGeometry(1, 12, 8), B = () => new THREE.BoxGeometry(1.6, 1.6, 1.6), K = () => new THREE.ConeGeometry(1, 2.2, 12);
+  (mapaAct.muebles || []).forEach((q, i) => {
+    const [a, f, h] = q.tam, su = sueloEn(q.x, q.y), sel = entSel === "muebles:" + i;
+    asa(S(), 0xc89060, V3(q.x, q.y, su + h), { lista: "muebles", i });
+    if (!sel) return;
+    const e = new THREE.BoxGeometry(a, h, f), c = new THREE.LineSegments(new THREE.EdgesGeometry(e), new THREE.LineBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true })); e.dispose(); c.position.copy(V3(q.x, q.y, su + h / 2)); c.renderOrder = 996; entG.add(c);
+    asa(B(), 0x35c8ff, V3(q.x + a / 2, q.y, su + h / 2), { lista: "muebles", i, asa: "mw" });
+    asa(B(), 0x35c8ff, V3(q.x, q.y + f / 2, su + h / 2), { lista: "muebles", i, asa: "md" });
+    asa(K(), 0x35d07a, V3(q.x, q.y, su + h + 34), { lista: "muebles", i, asa: "mh" });
+  });
+  (mapaAct.camaras || []).forEach((c, i) => {
+    if (c.modo !== "fija" || !c.desde || !c.mira) return; const d = V3(...c.desde), m = V3(...c.mira), sel = entSel === "camaras:" + i;
+    linea([d, m], sel ? 0xffffff : 0xff9f43);
+    asa(B(), 0xff9f43, d, { lista: "camaras", i, parte: "desde" }); asa(S(), 0xffe14a, m, { lista: "camaras", i, parte: "mira" });
+    if (sel) for (const parte of ["desde", "mira"]) asa(K(), 0x4aa8ff, V3(c[parte][0], c[parte][1], c[parte][2] + 40), { lista: "camaras", i, parte, asa: "z" });
+  });
+}
 const polyL = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffd070, depthTest: false })); polyL.visible = false; polyL.renderOrder = 999; vista.escena.add(polyL);
 const polyP = new THREE.Group(); vista.escena.add(polyP);
 function dibujaPoly() { polyP.clear(); if (!pp.length) { polyL.visible = false; return; } polyL.geometry.setFromPoints(pp.map((p) => V3(p[0], p[1], ppZ))); polyL.visible = true; pp.forEach((p, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), matH(i ? 0xffd070 : 0x35d07a)); m.position.copy(V3(p[0], p[1], ppZ)); m.renderOrder = 999; polyP.add(m); }); }
@@ -208,12 +245,17 @@ function frame(now) {
   try { vista.moverHorizonte(cam, now / 1000); } catch (e) {}
   rej.position.set(Math.round(T.x / 64) * 64, (selR && selR.suelo != null ? selR.suelo : 0) - 0.5, Math.round(T.z / 64) * 64);
   for (const m of hand) m.scale.setScalar(cam.position.distanceTo(m.position) * 0.017 * (m === hov ? 1.5 : 1)); for (const m of entH) m.scale.setScalar(cam.position.distanceTo(m.position) * (m.userData.sel ? 0.02 : 0.012) * (m === hov ? 1.5 : 1)); for (const m of polyP.children) m.scale.setScalar(cam.position.distanceTo(m.position) * 0.012);
+  for (const h of vista.gNpc ? vista.gNpc.children : []) if (h.userData.mu && h.userData.mu.anima) h.userData.mu.anima(dt, { vel: 0, suelo: true });
+  if (vista.jugM && vista.jugM.anima) vista.jugM.anima(dt, { vel: 0, suelo: true });
   vista.dibuja(); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
 // ── el mapa llega del editor (o del almacenamiento local si se abre suelto)
-addEventListener("message", (e) => { const d = e.data; if (!d || d.t !== "mapa") return; try { carga(typeof d.json === "string" ? JSON.parse(d.json) : d.mapa); } catch (err) { $("err").textContent = "Mapa no válido: " + err.message; } });
+addEventListener("message", (e) => { const d = e.data; if (!d || !mapaAct) return;
+  if (d.t === "verCam" && d.cam && d.cam.desde) { const c = d.cam, o = V3(...c.desde); T.copy(V3(...(c.mira || [0, 0, 30]))); o.sub(T); dist = Math.max(60, o.length()); yaw = Math.atan2(o.x, o.z); pitch = Math.asin(Math.max(-1, Math.min(1, o.y / dist))); vista.setFov(c.fov || 62); }
+  else if (d.t === "usaVista") { const g = (v) => [Math.round(v.x), Math.round(-v.z), Math.round(v.y)]; vista.setFov(62); yaEd({ t: "camvista", desde: g(vista.cam.position), mira: g(T) }); } });
+addEventListener("message", (e) => { const d = e.data; if (!d || d.t !== "mapa") return; try { if ((d.juego || "") !== JUEGO) { JUEGO = d.juego || ""; vista.texCache.clear(); vista.matCache.clear(); primera = true; } carga(typeof d.json === "string" ? JSON.parse(d.json) : d.mapa); } catch (err) { $("err").textContent = "Mapa no válido: " + err.message; } });
 if (parent !== window) parent.postMessage({ t: "visor3d-listo" }, "*");
 else { try { const j = localStorage.getItem("spk3d_mapa_editor"); if (j) carga(JSON.parse(j)); else $("err").textContent = "Abre este visor desde el editor (🧊 Vista 3D)."; } catch (e) { $("err").textContent = e.message; } }
 </script></body></html>

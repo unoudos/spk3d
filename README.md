@@ -20,7 +20,7 @@ juegos/
       mapas/          ← mapas .json y scripts .js
       tex/ modelos/   ← solo las texturas y modelos que el juego usa (más los tuyos)
 ```
-- Copiar la carpeta `juegos/<juego>/` basta para llevárselo: abrirlo con vspk, meterlo en un `.wsk`, compilarlo a Kotlin, subirlo a un hosting… Nada se lee de fuera de esa carpeta.
+- Copiar la carpeta `juegos/<juego>/` basta para llevárselo: abrirlo con spkui, meterlo en un `.wsk`, compilarlo a Kotlin, subirlo a un hosting… Nada se lee de fuera de esa carpeta.
 - **Juego nuevo:** `bun motor/tools/nuevo_juego.mjs mijuego "Mi juego"` crea `juegos/mijuego/` completo a partir de «Hola mundo».
 - **Actualizar el motor de un juego:** `bun motor/tools/sincroniza.mjs mijuego` (o `todos`) vuelve a copiar el motor y los recursos que el juego usa (detecta texturas y modelos en sus mapas; añade a mano en `juego.json` lo que no se detecte). Nunca borra tus ficheros de `assets/`.
 - **Copia lista para llevar:** `bun motor/tools/exporta.mjs carreras salida/`.

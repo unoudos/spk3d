@@ -1,5 +1,5 @@
 // Lógica de proyectos de Spk3d (crear, listar, leer, guardar, sincronizar). No toca el disco directamente: usa un "adaptador" de archivos,
-// así la misma lógica sirve con Bun/Node (fsNode, en editor.ts) y más adelante con vspk (PC y Android).
+// así la misma lógica sirve con Bun/Node (fsNode, en editor.ts) y más adelante con spkui (PC y Android).
 // Rutas siempre relativas a la raíz (la carpeta «nuevo») y con «/». Adaptador (todo async):
 //   leer(r) → texto · escribir(r, texto) · existe(r) → bool · lista(r) → [{ nombre, dir }] · crea(r) (mkdir -p) · copia(de, a) (archivo o carpeta, sobrescribe)
 // By @uno_u_dos · https://github.com/unoudos
@@ -92,6 +92,7 @@ export async function sincroniza(fs, id) {
   const modelos = new Set(cfg.modelos || []), soloCoches = mapas.length > 0 && mapas.every((m) => m.mundo && m.mundo.fisica === "coche");
   if (!soloCoches) { modelos.add("kenney_blocky"); modelos.add("quaternius_ual"); }
   if (mapas.some((m) => m.mundo && m.mundo.combate)) modelos.add("afps_weapons");
+  if (/"humano"/.test(txt)) modelos.add("makehuman");   // personajes humanos (en el mapa o creados desde el script)
   for (const [k, d] of Object.entries(KITS)) if (txt.includes(`"${k}:`) || (k === "coches" && mapas.some((m) => m.mundo && m.mundo.fisica === "coche"))) modelos.add(d);
   for (const d of modelos) { if (!(await fs.existe(`motor/modelos/${d}`))) continue; await fs.crea(A + "modelos"); await fs.copia(`motor/modelos/${d}`, `${A}modelos/${d}`); }
   for (const f of ["creditos.html", "creditos.json"]) await fs.copia("motor/" + f, A + f);

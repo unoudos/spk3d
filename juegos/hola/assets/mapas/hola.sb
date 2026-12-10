@@ -1,0 +1,19 @@
+#@spk3d
+// Mi primer juego en Spk3d.
+al_empezar(fn() {
+    decir("¡Hola mundo!")
+})
+
+al_hablar("robot", fn() {
+    decir_a("Soy un robot. ¡Coge la moneda!", "Robot")
+    if tiene("moneda") { decir_a("¡Qué bien, ya tienes una moneda!", "Robot") }
+    let n = cuenta("moneda")
+    guardar("charlas", leer("charlas") + 1)
+    let r = elegir("¿Seguro?", ["sí", "no"])
+    if r == 0 { aviso("charla " + str(leer("charlas")) + " con " + str(n)) }
+})
+
+al_recoger("moneda", fn() {
+    dar("moneda")
+    aviso("¡Has cogido una moneda!")
+})

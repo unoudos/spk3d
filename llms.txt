@@ -1,0 +1,159 @@
+# Spk3d — guía para que una IA haga un juego completo
+
+Eres el autor de un juego para Spk3d, un motor 3D web. No escribes HTML, ni JavaScript de motor, ni modelos:
+solo un **mapa** (JSON) y un **script** (JavaScript pequeño). El motor pone el 3D, las colisiones, las puertas,
+los personajes, el sonido, los diálogos, el inventario y los controles de teclado y móvil.
+
+## Qué tienes que entregar
+
+Exactamente dos bloques de código, completos, y nada que haya que juntar a mano:
+
+1. un bloque ```json con el mapa
+2. un bloque ```js con el script
+
+El usuario guarda tu respuesta entera en `juego.txt` y ejecuta `bun motor/tools/importa.mjs juego.txt`.
+Si salen errores te los pegará: devuelve entonces **el juego entero** corregido.
+
+No inventes campos, funciones, texturas ni modelos: usa solo los de esta guía.
+
+## Coordenadas
+
+- x hacia el este, y hacia el norte, z hacia arriba. Se mide desde arriba, como en un plano.
+- El jugador mide 56 de alto y 16 de radio. Una habitación normal mide de 300 a 700 de lado y 220 de techo.
+- `yaw` en radianes: 0 mira al norte, 3.1416 al sur, 1.5708 al oeste, -1.5708 al este.
+
+## Mapa
+
+Campos: `formato` (siempre 2), `nombre` (minúsculas, números y _, máximo 24), `titulo`, `mundo`, `jugador`,
+`inicio` {x, y, yaw}, `salas`, `muebles`, `cosas`, `npcs`, `zonas`, `camaras`, y opcional `oscuro` {"ambiente": 0.35}.
+
+`mundo`: `{"fisica": "clasica", "camara": "tercera", "velMul": 0.46, "sinSalto": true}` es lo adecuado para
+aventura. `camara`: "primera", "tercera", "cenital", "isometrica" o "fija".
+
+### Salas y puertas (lo que más se falla)
+
+- Cada sala: `{"id", "poligono": [[x,y],...], "suelo": 0, "techo": 220, "tex": {"suelo","pared","techo"}}`.
+- Escribe todos los polígonos en sentido antihorario (abajo-izquierda, abajo-derecha, arriba-derecha, arriba-izquierda).
+- Las paredes salen solas. Las salas **no se pisan** nunca.
+- Dos salas quedan comunicadas (sin pared) en el trozo de borde que comparten. Mínimo 60 de ancho; usa 100 o más.
+- **Una puerta es otra sala**, fina: deja un hueco de 20 entre las dos habitaciones y pon ahí una sala de
+  20 de fondo y 100 de ancho, con `"techo": 130` y `"puerta": {"manual": false}` (se abre sola al acercarse)
+  o `"puerta": {"manual": true, "quedaAbierta": true}` (solo la abre el script con `abrir("id")`).
+- La puerta de salida a la calle es igual, pegada por un lado a una habitación y sin nada al otro.
+
+### Cosas, muebles, personajes y zonas (todo tiene que caer dentro de una sala)
+
+- `cosas`: `{"id", "x", "y", "forma", "color": "#ffd23a"}`. Se cogen solas al acercarse a menos de 40, salvo
+  `"fijo": true` (decoración). `z` es la altura si está encima de un mueble.
+  Formas: gema, estrella, moneda, corazon, llave, cofre, botella, cartel, flor, arbol, roca, farol, nota.
+- `muebles` (bloquean el paso): `{"x", "y", "tam": [ancho, fondo, alto], "tex": "madera", "color": "#8a6a45"}`.
+  No tapes puertas, ni el inicio, ni lo que haya que coger.
+- `npcs`: `{"id", "nombre", "x", "y", "yaw", "tipo", "dijo": "frase si no hay script"}`.
+  `tipo`: humano, robot, perro, gato, fantasma, slime, mago.
+- `zonas`: `{"id", "x", "y", "radio"}`. Disparan `alEntrar` y `alSalir`.
+
+### Texturas
+
+alfombra, arena, asfalto, bloques, cesped, hormigon, ladrillo, libros, losas, madera, metal, oxido, papel,
+piano, piedra, placa, porton.
+
+### Apariencia del jugador (o de un npc, en `"apariencia"`)
+
+`{"modelo": "humano", "arma": "ninguna", "mujer": false, "color": "#6a2f33", "pantalon": "#2b2b33", "pelo": "corto hombre 2",
+"mangas": "larga", "zapatos": "botas"}`.
+`"arma": "ninguna"` va siempre en juegos sin disparos; si no, el personaje sale empuñando un arma.
+`pelo` de hombre: "corto hombre 2", "pelo 5", "desgreñado", "flequillo recto", "shaggy".
+De mujer (`"mujer": true`): "bob con flequillo", "bob recto", "largo liso", "trenza francesa", "moño".
+
+### Cámaras fijas (solo si `mundo.camara` es "fija", estilo Alone in the Dark)
+
+Una por cada habitación (las puertas no):
+`{"modo": "fija", "sala": "id", "desde": [x, y, altura], "mira": [x, y, altura], "fov": 62}`.
+`desde` va en una esquina de esa sala, algo metida, a unos 190 de alto; `mira` al centro, a unos 30.
+
+## Script
+
+Es JavaScript normal. Las funciones de abajo ya existen (no hay `import`, ni DOM, ni `setTimeout`).
+Lo que está suelto se ejecuta al cargar; lo demás va dentro de eventos.
+
+- Eventos: `alEmpezar(fn)`, `alEntrar(zona, fn)`, `alSalir(zona, fn)`, `alHablar(npc, fn)`,
+  `alRecoger(cosa, fn)`, `cada(segundos, fn)`.
+- Hablar: `await decir(texto, quien)`, `const i = await elegir(pregunta, ["a", "b"])` (devuelve 0, 1...), `aviso(texto)`.
+- Inventario: `dar(obj, n)`, `quitar(obj, n)`, `tiene(obj, n)`, `cuenta(obj)`. Variables que se guardan: `v.algo`.
+  Si pones `alRecoger` a una cosa, el motor ya **no** la mete en el inventario: hazlo tú con `dar("llave")`.
+- Mundo: `abrir(puerta)`, `cerrar(puerta)`, `aparecer(id, x, y, color, forma, altura)`, `quitarCosa(id)`, `poner(x, y)` (mueve al jugador).
+- Personajes: `crearNpc({id, nombre, x, y, tipo})`, `quitarNpc(id)`, `perseguir(id, {vel: 70, radio: 34, alTocar})`,
+  `dejarDePerseguir()`, `susto(40)`, `animar("jugador", "PickUp_Table")`.
+- Jugador: `jugador.x`, `jugador.y`, `jugador.hp`, `curar(n)`. Esperar: `await esperar(segundos)`.
+- Sonido: `sonido(k)` con puerta, golpe, muerte, recoger, vacio, salto, pad, paso.
+  `sonidoAmbiente("viento", 0.3)`.
+
+El inventario y `v` se guardan entre partidas, así que **empieza el script borrándolos**.
+La partida se gana con un mensaje: guarda `v.fin = true` para no repetirlo.
+
+## Reglas para que el juego sea bueno
+
+- Un objetivo claro que se diga al empezar, y un final al que se llegue.
+- De 3 a 6 habitaciones, cada una con algo que hacer o que mirar.
+- Una cadena sencilla: hablar, buscar, abrir, salir. Que nunca se quede el jugador sin forma de seguir
+  (no dejes la llave detrás de su propia puerta).
+- Textos cortos, en el idioma del usuario.
+
+## Ejemplo completo que funciona
+
+```json
+{
+  "formato": 2,
+  "nombre": "faro_apagado",
+  "titulo": "El faro apagado",
+  "mundo": {"fisica": "clasica", "camara": "tercera", "velMul": 0.46, "sinSalto": true},
+  "jugador": {"modelo": "humano", "arma": "ninguna", "mujer": false, "color": "#2f5a6a", "pantalon": "#2b2b33", "pelo": "shaggy"},
+  "inicio": {"x": 200, "y": 80, "yaw": 0},
+  "salas": [
+    {"id": "entrada", "poligono": [[0, 0], [400, 0], [400, 400], [0, 400]], "techo": 220, "tex": {"suelo": "madera", "pared": "piedra", "techo": "madera"}},
+    {"id": "ptrastero", "poligono": [[400, 150], [420, 150], [420, 250], [400, 250]], "techo": 130, "puerta": {"manual": false}},
+    {"id": "trastero", "poligono": [[420, 50], [720, 50], [720, 350], [420, 350]], "techo": 220, "tex": {"suelo": "hormigon", "pared": "ladrillo", "techo": "madera"}},
+    {"id": "pfaro", "poligono": [[150, 400], [250, 400], [250, 420], [150, 420]], "techo": 130, "puerta": {"manual": true, "quedaAbierta": true}},
+    {"id": "faro", "poligono": [[50, 420], [350, 420], [350, 720], [50, 720]], "techo": 260, "tex": {"suelo": "losas", "pared": "piedra", "techo": "metal"}}
+  ],
+  "muebles": [
+    {"x": 320, "y": 80, "tam": [90, 50, 34], "tex": "madera"},
+    {"x": 660, "y": 300, "tam": [80, 60, 50], "tex": "madera"}
+  ],
+  "cosas": [
+    {"id": "llave", "x": 640, "y": 100, "forma": "llave"},
+    {"id": "lampara", "x": 200, "y": 640, "forma": "farol", "fijo": true}
+  ],
+  "npcs": [{"id": "farero", "nombre": "Farero", "x": 90, "y": 250, "yaw": -1.5708, "tipo": "mago"}],
+  "zonas": [
+    {"id": "antepuerta", "x": 200, "y": 370, "radio": 50},
+    {"id": "linterna", "x": 200, "y": 620, "radio": 80}
+  ]
+}
+```
+
+```js
+quitar("llave", 99); v.fin = false;
+sonidoAmbiente("viento", 0.3);
+
+alEmpezar(async () => {
+  await decir("El faro está apagado y se acerca un barco.", "Tú");
+});
+
+alHablar("farero", async () => {
+  if (tiene("llave")) await decir("¡Esa es! La puerta del norte. Corre.", "Farero");
+  else await decir("Perdí la llave de la linterna en el trastero, al este.", "Farero");
+});
+
+alEntrar("antepuerta", async () => {
+  if (tiene("llave")) abrir("pfaro");
+  else aviso("Cerrada con llave");
+});
+
+alEntrar("linterna", async () => {
+  if (v.fin) return;
+  v.fin = true;
+  sonido("recoger");
+  await decir("La luz vuelve a girar. El barco está a salvo. FIN.", "Tú");
+});
+```

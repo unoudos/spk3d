@@ -20,7 +20,7 @@ Ya tienes uno hecho: `juegos/hola/assets/mapas/hola.json` y `.../hola.js`.
 
 **Cómo verlo**
 - En el PC: arranca el servidor (`bun servidor.ts`) y abre `http://localhost:8080/juegos/hola/`
-- En el móvil: lo mismo con la IP del PC, o ábrelo desde vspk.
+- En el móvil: lo mismo con la IP del PC, o ábrelo desde spkui.
 - Pulsa **Jugar**. Sale la caja "¡Hola mundo!". Haz clic (o toca) para cerrarla.
 
 El script entero es esto (`juegos/hola/assets/mapas/hola.js`):

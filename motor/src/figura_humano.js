@@ -6,7 +6,7 @@ import { ASSETS } from "./rutas.js";
 import { cargaHumano } from "./humano.js";
 import { GLTFLoader } from "../vendor/GLTFLoader.js";
 import { clone } from "../vendor/SkeletonUtils.js";
-import { Locomocion } from "./locomocion.js";
+import { Locomocion, VEL_ANIM } from "./locomocion.js";
 
 // Las piernas y el balanceo de caderas salen de las animaciones de captura de movimiento del maniquí de Quaternius (UAL, CC0):
 // se leen las direcciones de muslo/pierna/pie de ese esqueleto y se las damos al de MakeHuman (retargeting por direcciones).
@@ -28,8 +28,8 @@ export class FiguraHumano {
     const ap = this.ap, n = ap.semilla ?? Math.floor(Math.random() * 1000), mujer = ap.mujer ?? (n % 2 === 0);
     const H = await cargaHumano(ASSETS + "modelos/makehuman/"); this.H = H;
     H.macro = { genero: mujer ? 0 : 1, edad: 0.5, african: 0, asian: 0, caucasian: 1, peso: ap.peso ?? 0.5, musculo: ap.musculo ?? 0.5 }; H.mod = mujer ? { "breast/size:menos|mas": 0.5 } : {}; H.alto = this.alto;
-    if (ap.mangas) H.ropa.mangas = ap.mangas; if (ap.pantalonCorto) H.ropa.pantalon = "corto"; if (ap.zapatos) H.ropa.zapatos = ap.zapatos; H.colores.camiseta = this.color; H.colores.pantalon = "#2b303b"; H.colores.zapatos = "#1c1c1c"; H.colores.piel = ap.piel || TEZ[n % TEZ.length];
-    H.setMatcap(matcap()); H.ponOjo("#4a7ab0");
+    if (ap.mangas) H.ropa.mangas = ap.mangas; if (ap.pantalonCorto) H.ropa.pantalon = "corto"; if (ap.zapatos) H.ropa.zapatos = ap.zapatos; H.colores.camiseta = this.color; H.colores.pantalon = ap.pantalon || "#2b303b"; if (ap.tela) H.ropa.t.camiseta = ap.tela; H.colores.zapatos = "#1c1c1c"; H.colores.piel = ap.piel || TEZ[n % TEZ.length];
+    H.setMatcap(matcap()); H.ponOjo(ap.ojos || "#4a7ab0");
     const lista = mujer ? ESTILO_M : ESTILO_H; H.pelo = { e: ap.pelo && H.ESTILOS.includes(ap.pelo) ? ap.pelo : lista[Math.floor(n / 2) % lista.length], c: ap.pcolor || PELOS[(n >> 1) % PELOS.length] };
     H.aplica(); H.setArma(this.ap.arma || "escopeta"); if (ap.prendas) H.viste(ap.prendas); this.grupo.add(H.grupo); this.listo = true;
     try { await this.montaUAL(); } catch (e) { console.warn("animaciones UAL no cargadas:", e.message); }
@@ -47,7 +47,10 @@ export class FiguraHumano {
   }
   pon(n, ts = 1, una = false) {
     const nueva = this.act && this.act[n]; if (!nueva) return; if (this.actual === n) { nueva.timeScale = ts; return; }
-    const vieja = this.actual && this.act[this.actual]; this.actual = n; nueva.reset(); nueva.setLoop(una ? THREE.LoopOnce : THREE.LoopRepeat, Infinity); nueva.clampWhenFinished = una; nueva.play(); nueva.timeScale = ts; if (vieja) nueva.crossFadeFrom(vieja, una ? 0.08 : 0.25, false);
+    const vieja = this.actual && this.act[this.actual]; this.actual = n; nueva.reset(); nueva.setLoop(una ? THREE.LoopOnce : THREE.LoopRepeat, Infinity); nueva.clampWhenFinished = una; nueva.play(); nueva.timeScale = ts; if (vieja) nueva.crossFadeFrom(vieja, 0.22, false);   // fundido: sin saltos entre animaciones if (vieja) nueva.crossFadeFrom(vieja, una ? 0.08 : 0.25, false);
+  }
+  accion(clip, ts = 1) {                                                  // un gesto de una vez (recoger, golpe, puñetazo…): accion("PickUp_Table")
+    const a = this.act && this.act[clip]; if (!a) return; if (this.actual === clip) this.actual = null; this.acc = { clip, ts, t: a.getClip().duration / ts };
   }
   piernas(dt, st, vel) {                                                    // piernas y caderas (y cuerpo entero si muere) desde la animación de captura
     if (!this.rt || !this.rt.length) return false; const H = this.H, muerto = st === "muerto";
@@ -55,15 +58,19 @@ export class FiguraHumano {
     else if (this.actual === "Death01") { this.actual = null; this.pon("Idle_Loop"); }
     if (muerto) { /* nada más: la animación de muerte manda */ }
     else if (st !== "salta" && st !== "cae" && this.aire) { this.aire = false; this.tAter = 0.3; }
-    if (!muerto && this.tAter > 0) { this.tAter -= dt; this.pon("Jump_Land", 1.3, true); }
+    const A = this.ap.anim || {}, v = this.loc.v, ritmo = (n) => Math.max(0.6, Math.min(2.6, v / (/Walk/.test(n) ? VEL_ANIM.anda : VEL_ANIM.trota)));
+    if (this.acc && (this.acc.t <= 0 || muerto || (st !== "quieto" && !/Hit|Punch/.test(this.acc.clip)))) this.acc = null;
+    if (this.acc) { this.acc.t -= dt; this.pon(this.acc.clip, this.acc.ts, true); }
+    else if (!muerto && this.tAter > 0) { this.tAter -= dt; this.pon("Jump_Land", 1.3, true); }
     else if (muerto) { }
-    else if (st === "quieto") this.pon("Idle_Loop"); else if (st === "anda" || st === "corre") { const [n, ts] = this.loc.clip(); this.pon(n, ts); }
+    else if (st === "quieto") this.pon(A.quieto || "Idle_Loop"); else if (st === "anda" || st === "corre") { let [n, ts] = this.loc.clip(); if (A[st]) { n = A[st]; ts = ritmo(n); } this.pon(n, this.atras ? -ts : ts); if (this.act[n]) this.act[n].timeScale = this.atras ? -ts : ts; }
     else if (st === "salta" || st === "cae") { if (!this.aire) { this.aire = true; this.tAire = 0; } this.tAire += dt; if (st === "salta" && this.tAire < 0.25) this.pon("Jump_Start", 1, true); else this.pon("Jump_Loop"); }
     else if (st === "agacha") { const [n, ts] = this.loc.clip(true); this.pon(n, ts); }
     this.mixer.update(dt); this.ual.updateMatrixWorld(true);
     const pa = new V(), pb = new V(), d = new V(), wq = {}, R = H.bones.root, hb = this.ub["DEF-hips"];
     const qn = hb.getWorldQuaternion(new Q()), dq = muerto ? qn.multiply(this.qRef.clone().invert()) : new Q(); wq.root = dq;
-    for (const r of (muerto ? this.rtF : this.rt)) {
+    const entero = muerto || !H.arma;                                          // sin arma, brazos, espalda y cabeza también salen de la captura
+    for (const r of (entero ? this.rtF : this.rt)) {
       this.ub[r.a].getWorldPosition(pa); this.ub[r.b].getWorldPosition(pb); d.copy(pb).sub(pa).normalize();
       const w = new Q().setFromUnitVectors(r.rest, d); wq[r.A.name] = w;
       let pw = wq.root; for (let o = r.A.parent; o && o.isBone; o = o.parent) if (wq[o.name]) { pw = wq[o.name]; break; }
@@ -100,12 +107,13 @@ export class FiguraHumano {
     const lo = this.loc.actualiza(dt, vel);                              // velocidad suavizada + histéresis (sin parpadeos andar/correr)
     this.estado = this.muerto ? "muerto" : !suelo ? ((e.vz || 0) > 40 ? "salta" : "cae") : e.agacha ? "agacha" : lo;
     if (e.muerto && !this.muerto) { this.muerto = true; if (this.listo) this.suelta(); } else if (!e.muerto && this.muerto) { this.muerto = false; this.tmuerte = 0; if (this.listo) { this.libre = false; this.H.setArma(this.ap.arma || "escopeta"); } }
+    this.atras = !!e.atras;
     if (!this.listo) return this.estado;
     const fx = this.H.fx; if (fx) { if (this.muerto) { fx.retro = 0; fx.p = -1; fx.rl = -1; } else { fx.retro = Math.max(0, fx.retro - dt * 9); if (fx.p >= 0) { fx.p += dt / 0.45; if (fx.p > 1) fx.p = -1; } if (fx.rl >= 0) { fx.rl += dt / 1.6; if (fx.rl > 1) fx.rl = -1; } } }
     const fin = this.muerto ? 1 : 0; this.tmuerte += (fin - this.tmuerte) * Math.min(1, dt * 12);
     const g = this.H.grupo, real = this.rt && this.rt.length && this.act && this.act.Death01; if (!real) { g.rotation.x = -this.tmuerte * Math.PI / 2; g.position.y = this.tmuerte * 6; }        // cae de espaldas
     const ob = this.estado === "agacha" && !this.rt ? 0.72 : 1; this.agach += (ob - this.agach) * Math.min(1, dt * 12); g.scale.y = this.agach;
-    this.H.armaDespues = true; this.H.pose(dt, !this.muerto && this.loc.v > 18 ? 1 : 0, false); this.piernas(dt, this.estado, vel); if (!this.muerto) { const ag = this.H.ag; if (ag) { ag.bajaObj = this.estado === "anda" ? 0.35 : this.estado === "corre" ? 0.7 : 0; ag.bajaTick(dt); } this.H.aplicaArma(dt); } this.cae(dt);
+    this.H.armaDespues = true; this.H.pose(dt, !this.muerto && this.loc.v > 18 ? 1 : 0, false); this.piernas(dt, this.estado, vel); if (!this.muerto && this.H.arma) { const ag = this.H.ag; if (ag) { ag.bajaObj = this.estado === "anda" ? 0.35 : this.estado === "corre" ? 0.7 : 0; ag.bajaTick(dt); } this.H.aplicaArma(dt); } this.cae(dt);
     return this.estado;
   }
 }

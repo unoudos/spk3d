@@ -1,6 +1,7 @@
 // Capa de juego: eventos, estado guardado, inventario, diálogos y objetos. Sin DOM ni Three.js (se prueba en node).
 // Los scripts de un mapa (JS por ahora; Spork después) reciben la API de api() como funciones globales.
 import { grupoInicial } from "./batalla.js";
+import { persigue } from "./persigue.js";
 export class Juego {
   // host: { mundo, j, c (combate), decir(texto, quien)→Promise, elegir(pregunta, opciones)→Promise<indice>, aviso(t), irA(mapa, x, y, efecto), sonido(k), error(msg) }
   constructor(host, estado) {
@@ -54,6 +55,13 @@ export class Juego {
       suelo: (x, y) => h.mundo.suelo(x, y),
       quitarCosa: (id) => { J.cosas = J.cosas.filter((c) => c.id !== id); J.ver++; },
       npc: (id) => J.npcs.find((n) => n.id === id) || null,
+      // ─ personajes que se crean, se quitan y persiguen (el motor mueve a quien persigue)
+      crearNpc: (def) => { J.npcs = J.npcs.filter((n) => n.id !== def.id); J.npcs.push({ ...def, z: h.mundo.suelo(def.x, def.y) ?? 0 }); J.ver++; },
+      quitarNpc: (id) => { J.npcs = J.npcs.filter((n) => n.id !== id); if (J.perse && J.perse.id === id) J.perse = null; J.ver++; },
+      perseguir: (id, op = {}) => { const n = J.npcs.find((q) => q.id === id); if (!n) return; n.movil = true; J.perse = { id, vel: op.vel ?? 100, radio: op.radio ?? 34, pausa: op.pausa ?? 2.5, alTocar: op.alTocar, espera: op.espera ?? 0, t: 0, meta: null }; J.ver++; },
+      dejarDePerseguir: () => { J.perse = null; },
+      susto: (n = 40) => h.susto && h.susto(n),
+      animar: (quien, clip, ritmo = 1) => h.animar && h.animar(quien, clip, ritmo),     // animar("jugador", "PickUp_Table")
       // ─ jugador y combate
       jugador: new Proxy({}, { get: (_, k) => (k === "hp" ? h.c.hp : k === "armadura" ? h.c.armadura : h.j[k]) }),
       curar: (n) => { h.c.hp = Math.min(200, h.c.hp + n); },
@@ -78,14 +86,15 @@ export class Juego {
   dispara(lista, ...a) { for (const fn of lista || []) this.lanza(fn, ...a); }
   empezar() { this.dispara(this.man.empezar); }
   matar() { this.dispara(this.man.matar); }
-  cercano(j, r = 110) { let mejor = null, bd = r; for (const n of this.npcs) { const d = Math.hypot(n.x - j.x, n.y - j.y); if (d < bd && Math.abs(n.z - j.z) < 100) { bd = d; mejor = n; } } return mejor; }
+  cercano(j, r = 110) { let mejor = null, bd = r; for (const n of this.npcs) { if (n.movil) continue; const d = Math.hypot(n.x - j.x, n.y - j.y); if (d < bd && Math.abs(n.z - j.z) < 100) { bd = d; mejor = n; } } return mejor; }
   async hablar(j) {
     const n = this.cercano(j); if (!n || this.hablando) return false; this.hablando = true; this.quien = n.nombre || n.id;
     try { const hs = this.man.hablar[n.id]; if (hs && hs.length) for (const fn of hs) await fn(); else await this.api().decir(n.dijo || "…"); } catch (e) { this.error(e, "alHablar " + n.id); }
     this.hablando = false; this.quien = ""; return true;
   }
-  actualizar(dt, j) {
+  actualizar(dt, j, pausa = false) {
     this.t += dt;
+    if (!pausa && !this.hablando) persigue(this, dt, j);
     for (const z of this.zonas) {
       const dentro = Math.hypot(j.x - z.x, j.y - z.y) < z.radio, k = z.id;
       if (dentro && !this.dentro.has(k)) { this.dentro.add(k); this.dispara(this.man.entrar[k]); }

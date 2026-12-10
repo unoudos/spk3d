@@ -11,6 +11,7 @@ import { Juego } from "./juego.js";
 import { luchar } from "./batalla_ui.js";
 import { Carrera, OBJETOS } from "./carrera.js";
 import { Red } from "./red.js";
+import { punteria } from "./camara.js";
 
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search);
 const BASE = ASSETS, CFG = window.SPK3D || {};                         // todo el juego vive en su carpeta assets/ (mapas, scripts, tex, modelos y una copia del motor)
@@ -42,7 +43,7 @@ function muestra(texto, quien, opciones) {
     function fin(i) { cierraCartel(); res(i); }
   });
 }
-const host = { get mundo() { return mundo; }, get j() { return j; }, get c() { return c; }, decir: (t, q) => muestra(t, q), elegir: (p, o, q) => muestra(p, q, o), aviso: (t) => aviso(t), sonido: (k) => son.suena(k), sonido3d: (n, x, y, z, v) => s3.suena(n, x, y, z, v), sonidoAmbiente: (n, v) => s3.ambiente(n, v), irA: (m, x, y, ef) => irA({ destino: m, efecto: ef, llegada: x === undefined ? undefined : { x, y, yaw: 0 } }), error: (m) => aviso("⚠ " + m),
+const host = { get mundo() { return mundo; }, get j() { return j; }, get c() { return c; }, decir: (t, q) => muestra(t, q), elegir: (p, o, q) => muestra(p, q, o), aviso: (t) => aviso(t), susto: (n) => evento("dano", { n }), animar: (q, clip, ts) => vista.animar(q, clip, ts), sonido: (k) => son.suena(k), sonido3d: (n, x, y, z, v) => s3.suena(n, x, y, z, v), sonidoAmbiente: (n, v) => s3.ambiente(n, v), irA: (m, x, y, ef) => irA({ destino: m, efecto: ef, llegada: x === undefined ? undefined : { x, y, yaw: 0 } }), error: (m) => aviso("⚠ " + m),
   batalla: async (id) => { const def = typeof id === "string" ? (mapa.batallas || {})[id] : id; if (!def) throw new Error(`no existe la batalla "${id}" en este mapa`); luchando = true; try { const r = await luchar(def, estadoJuego.grupo, estadoJuego.inv, son); juego.sucio = true; return r.estado; } finally { luchando = false; } } };
 const mapaUrl = (n) => new URL(n.endsWith(".json") ? n : `mapas/${n}.json`, BASE).href;
 const pide = (n) => { if (n === "_editor") return Promise.resolve(JSON.parse(localStorage.getItem("spk3d_mapa_editor") || "{}")); const u = mapaUrl(n); if (!cache.has(u)) cache.set(u, fetch(u).then((r) => { if (!r.ok) throw new Error(`no se pudo cargar ${u}`); return r.json(); })); return cache.get(u); };
@@ -73,7 +74,7 @@ async function cargarMapa(nombre, llegada, previo) {
   copaDado = false;
   cargando = true; const m = await pide(nombre); mapa = m; nombreMapa = nombre;
   mundo = new Mundo(m); const ini = llegada || m.inicio || { x: 0, y: 0, yaw: 0 };
-  j = nuevoJugador(ini.x, ini.y, 0, ini.yaw || 0); j.z = mundo.suelo(ini.x, ini.y) ?? 0; j.suelo = true;
+  j = nuevoJugador(ini.x, ini.y, 0, ini.yaw || 0); j.z = mundo.suelo(ini.x, ini.y) ?? 0; j.suelo = true; if (camaraBase() === "fija") yaw = j.yaw;
   if (Q.has('x')) { j.x = +Q.get('x'); j.y = +Q.get('y'); j.yaw = +(Q.get('yaw') || 0); j.z = mundo.suelo(j.x, j.y) ?? 0; yaw = j.yaw; pitch = +(Q.get('pitch') || 0); }   // depuración: ?x=&y=&yaw=&pitch=
   c = new Combate(mundo, j, evento); if (mundo.cfg.combate) c.cargar(m.objetos || [], m.puntos || [], { modo: m.mundo?.modo, equipo: m.mundo?.equipo, banderas: m.banderas, ruta: m.ruta }); else c.puntos = [{ x: ini.x, y: ini.y }];
   if (previo) c.importar(previo);
@@ -95,9 +96,26 @@ async function irA(p) {                                               // cambio 
   cargando = false; fx.style.opacity = 0;
 }
 
+// ─ botón (y tecla V) para cambiar entre primera y tercera persona; se recuerda
+let camPref = null; try { if (!Q.get("camara")) camPref = localStorage.getItem("spk3d_camara"); } catch (e) {}
+let alHombro = false;                                     // en mapas de cámaras fijas, la V pasa a verlo al hombro
+const camaraBase = () => (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";
+function camaraFija() {                                   // la cámara de la sala donde está el jugador (en una puerta se mantiene la anterior)
+  const i = mundo.salaEn(j.x, j.y), id = i >= 0 ? mundo.salas[i].id : null, c2 = (mapa.camaras || []).find((q) => q.modo === "fija" && q.sala === id);
+  if (c2) vista.fija = c2; else if (!(mapa.camaras || []).includes(vista.fija)) vista.fija = (mapa.camaras || []).find((q) => q.modo === "fija") || null;
+  return vista.fija;
+}
+const bCam = document.createElement("button"); bCam.style.cssText = "position:fixed;left:10px;top:82px;z-index:5;display:none;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font:600 14px system-ui"; document.body.appendChild(bCam);
+function cambiaCamara() { if (!mundo) return; if (camaraBase() === "fija") { alHombro = !alHombro; bCam.blur(); return; } const m = camaraEn(); if (m !== "primera" && m !== "tercera") return; camPref = m === "primera" ? "tercera" : "primera"; try { localStorage.setItem("spk3d_camara", camPref); } catch (e) {} bCam.blur(); }
+bCam.onclick = cambiaCamara; addEventListener("keydown", (e) => { if (e.code === "KeyV" && !e.repeat) cambiaCamara(); });
+function rotuloCamara(m) { const on = empezado && !cr && (m === "primera" || m === "tercera" || m === "fija"), t = m === "primera" ? "👁 1ª persona" : m === "fija" ? "🎥 Cámara fija" : "🧍 3ª persona"; bCam.style.display = on ? "block" : "none"; if (on && bCam.textContent !== t) bCam.textContent = t; }
+
 function camaraEn() {
-  for (const z of mapa.camaras || []) if (Math.hypot(j.x - z.x, j.y - z.y) < z.radio) return z.modo;
-  return (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";   /* en carreras la cámara es siempre la del coche: forzar "tercera" dibujaba además el muñeco a pie */
+  if (camaraBase() === "fija") return !alHombro && camaraFija() ? "fija" : "tercera";
+  for (const z of mapa.camaras || []) if (z.radio && Math.hypot(j.x - z.x, j.y - z.y) < z.radio) return z.modo;
+  const base = (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";
+  if (camPref && (base === "primera" || base === "tercera")) return camPref;      // elegida con el botón o la V
+  return base;   /* en carreras la cámara es siempre la del coche: forzar "tercera" dibujaba además el muñeco a pie */
 }
 
 
@@ -111,11 +129,12 @@ function depura(ahora) {
 function frame(ahora) {
   depura(ahora);
   requestAnimationFrame(frame); let dt = Math.min(0.05, (ahora - previo) / 1000); previo = ahora; if (!mundo || cargando || luchando) { return; }
-  const I = ent.lee(), modo = camaraEn(); vista.modo = modo; const vivo = c.muerto <= 0, directa = modo === "primera" || modo === "tercera";
+  const I = ent.lee(), modo = camaraEn(); vista.modo = modo; rotuloCamara(modo); const vivo = c.muerto <= 0, directa = modo === "primera" || modo === "tercera";
   if (!empezado) { vista.actualiza(0, j, c); vista.dibuja(); return; }
   // ─ mirada / movimiento según la cámara
   let f = 0, s = 0, inpYaw;
   if (modo === "coche") { f = I.my; s = I.mx; inpYaw = yaw = j.yaw; pitch = 0; }                      // coche: izquierda = volante + acelerador; salto = freno de mano; usar = recolocar
+  else if (modo === "fija") { const gira = Math.max(-1, Math.min(1, I.mx + (ent.k.has("ArrowRight") ? 1 : 0) - (ent.k.has("ArrowLeft") ? 1 : 0))); yaw -= gira * 2.6 * dt + I.dx; inpYaw = aimYaw = yaw; pitch = 0; f = I.my < 0 ? I.my * 0.65 : I.my; s = 0; }   // controles de tanque: ← → giran, ↑ ↓ avanzan
   else if (directa) { yaw -= I.dx; pitch = Math.max(-1.45, Math.min(1.45, pitch - I.dy)); if ((ent.tactil || ent.gyro) && vivo && mundo.cfg.combate) { const r = c.ayuda(yaw, pitch, dt, I.fuego); yaw = r.yaw; pitch = r.pitch; } aimYaw = yaw; inpYaw = yaw; f = I.my; s = I.mx; }
   else {
     const ya = modo === "isometrica" ? vista.yawIso() : 0;       // "arriba" en pantalla = dirección de la vista sobre el suelo
@@ -132,16 +151,16 @@ function frame(ahora) {
   else if (I.usa && juego && juego.cercano(j)) juego.hablar(j);
   if (I.vuela && mundo.cfg.vuelo) { j.vuela = !j.vuela; j.suelo = false; }
   if (cr && red) { tEnvio -= dt; if (tEnvio <= 0) { tEnvio = 0.05; red.envia({ t: "est", ...cr.paquete() }); if (red.yo === anfitrion && cr.hayIA()) red.envia({ t: "ia", cs: cr.paqueteIA() }); } }
-  if (cr) { const fu = !!I.fuego || ent.k.has("KeyF"); cr.actualiza(dt, { f, s, salto: I.salto && !hablando, velMul: 1, item: fu && !fuPrev }); fuPrev = fu; } else paso(j, mundo, { f, s, yaw: inpYaw, pitch, salto: I.salto && vivo && !hablando, pulso: I.pulso && vivo && !hablando, pison: I.baja, subir: I.sube, esq: I.esq, velMul: c.pod.velocidad > 0 ? 1.4 : 1, cuerpo: modo === "tercera", apunta: !!I.fuego }, dt, (k, v) => { if (k === "salto" || k === "salto2") son.suena("salto"); else if (k === "esquiva") { son.suena("salto"); vista.esquiva?.(); } else if (k === "aterrizar" && v > 300) son.suena("aterrizar"); });
+  if (cr) { const fu = !!I.fuego || ent.k.has("KeyF"); cr.actualiza(dt, { f, s, salto: I.salto && !hablando, velMul: 1, item: fu && !fuPrev }); fuPrev = fu; } else paso(j, mundo, { f, s, yaw: inpYaw, pitch, salto: I.salto && vivo && !hablando && !mundo.cfg.sinSalto, pulso: I.pulso && vivo && !hablando && !mundo.cfg.sinSalto, pison: I.baja, subir: I.sube, esq: I.esq, velMul: (c.pod.velocidad > 0 ? 1.4 : 1) * (mundo.cfg.velMul || 1), cuerpo: modo === "tercera", apunta: !!I.fuego }, dt, (k, v) => { if (k === "salto" || k === "salto2") son.suena("salto"); else if (k === "esquiva") { son.suena("salto"); vista.esquiva?.(); } else if (k === "aterrizar" && v > 300) son.suena("aterrizar"); });
   j.agacha = !!I.baja && j.suelo;
   s3.actualiza(j, yaw);
-  if (mundo.actualizar(dt, [j])) son.suena("puerta"); juego.actualizar(dt, j);
+  if (mundo.actualizar(dt, [j])) son.suena("puerta"); juego.actualizar(dt, j, !!dlgAbierto);
   for (const d of mundo.puertas) if (!d.puerta.manual && d.estado === "cerrada" && j.x > d.minx - 90 && j.x < d.maxx + 90 && j.y > d.miny - 90 && j.y < d.maxy + 90 && Math.abs(j.z - d.suelo) < 80) { mundo.abrir(d.id); son.suena("puerta"); }
   if (j.tTele > 0) j.tTele -= dt;
   { const t = mundo.tele(j, mapa.teletransportes); if (t) { if (t.a.yaw !== undefined) yaw = t.a.yaw; son.suena("pad"); vista.fx("explosion", { x: t.x, y: t.y, z: (mundo.suelo(t.x, t.y) ?? 0) + 30, tam: 0.3 }); vista.fx("explosion", { x: t.a.x, y: t.a.y, z: j.z + 30, tam: 0.3 }); } }
   for (const p of mapa.impulsos || []) if (j.suelo && Math.hypot(j.x - p.x, j.y - p.y) < p.radio) { j.vx = p.v[0]; j.vy = p.v[1]; j.vz = p.v[2]; j.suelo = false; son.suena("pad"); }
   if (mundo.cfg.combate) {
-    if (I.fuego && vivo) { const cp = Math.cos(pitch), a = { dx: -Math.sin(inpYaw) * cp, dy: Math.cos(inpYaw) * cp, dz: Math.sin(pitch) }; c.disparar(c.t, a); }
+    if (I.fuego && vivo) { const cp = Math.cos(pitch), a = modo === "tercera" ? punteria(mundo, j, c.ojo(), inpYaw, pitch, c.bots) : { dx: -Math.sin(inpYaw) * cp, dy: Math.cos(inpYaw) * cp, dz: Math.sin(pitch) }; c.disparar(c.t, a); }
     c.actualizar(dt);
   } else c.t += dt;
   // ─ pasos entre zonas
