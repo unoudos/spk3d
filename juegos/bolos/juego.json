@@ -1,0 +1,10 @@
+{
+ "titulo": "Bolos de cajas",
+ "descripcion": "Mi juego hecho con Spk3d.",
+ "inicio": "bolos",
+ "mapas": [
+  "bolos"
+ ],
+ "tex": [],
+ "modelos": []
+}

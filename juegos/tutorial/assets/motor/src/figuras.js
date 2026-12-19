@@ -44,12 +44,17 @@ export function hazPersonaje(spec = {}) {
 
 // El objeto tiene su base en y=0 local; flota/gira según flota.
 export function hazObjeto(spec = {}) {
+  if (spec.fis) {                                                   // cuerpo rígido: centrado en el origen para que gire sobre sí mismo
+    const color = spec.color || "#c9985a", g = new THREE.Group();
+    g.add(spec.forma === "bola" ? esf(spec.radio, color, 0, 0, 0) : caja(spec.lado * 0.96, spec.lado * 0.96, spec.lado * 0.96, color, 0, 0, 0)); g.userData.flota = false; return g;
+  }
   if (esModelo(spec.forma)) return hazModelo(spec.forma, spec.escala || 1, { flota: spec.flota, giro: spec.giro });
   const c = spec.color || "#ffd23a", f = spec.forma || "gema", g = new THREE.Group(); let flota = false;
   if (f === "gema") { g.add(new THREE.Mesh(new THREE.OctahedronGeometry(10), mat(c))); g.children[0].position.y = 12; flota = true; }
   else if (f === "estrella") { const m = new THREE.Mesh(new THREE.OctahedronGeometry(11), mat(c)); m.scale.set(1, 1, 0.35); m.position.y = 14; const m2 = m.clone(); m2.rotation.z = Math.PI / 4; g.add(m, m2); flota = true; }
   else if (f === "moneda") { const m = cil(9, 9, 2.5, c, 0, 12, 0, 16); m.rotation.x = Math.PI / 2; g.add(m); flota = true; }
   else if (f === "corazon") { for (const s of [-1, 1]) g.add(esf(6, c, s * 5, 16, 0)); const p = cono(11, 14, c, 0, 8, 0); p.rotation.z = Math.PI; g.add(p); flota = true; }
+  else if (f === "nota") { const h = caja(18, 1, 22, "#f2e8c6", 0, 14, 0); g.add(h, caja(12, 0.4, 1.6, "#5a4a30", 0, 14.8, -5), caja(12, 0.4, 1.6, "#5a4a30", 0, 14.8, 0), caja(8, 0.4, 1.6, "#5a4a30", -2, 14.8, 5)); h.rotation.x = 0; flota = true; }
   else if (f === "llave") { const a = cil(5, 5, 2, c, 0, 20, 0, 12); a.rotation.x = Math.PI / 2; g.add(a, caja(2.5, 16, 2.5, c, 0, 10, 0), caja(6, 3, 2.5, c, 4, 4, 0), caja(5, 3, 2.5, c, 3.5, 9, 0)); flota = true; }
   else if (f === "globo") { g.add(esf(12, c, 0, 24, 0, 1, 1.18, 1), cil(0.35, 0.35, 12, "#dddddd", 0, 7, 0, 4)); flota = true; }
   else if (f === "cofre") g.add(caja(26, 14, 16, "#8b5a2b", 0, 7, 0), cil(8, 8, 26, "#a06a33", 0, 14, 0, 12), caja(4, 5, 2, c, 0, 11, -8.5)), g.children[1].rotation.z = Math.PI / 2;

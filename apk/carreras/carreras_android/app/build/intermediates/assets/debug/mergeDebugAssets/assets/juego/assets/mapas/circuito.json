@@ -1,0 +1,11804 @@
+{
+ "formato": 2,
+ "nombre": "circuito",
+ "titulo": "Circuito Óvalo",
+ "mundo": {
+  "fisica": "coche",
+  "combate": false,
+  "camara": "coche"
+ },
+ "exterior": {
+  "cielo": [
+   "#2a5db0",
+   "#cfe4f2"
+  ],
+  "niebla": {
+   "color": "#cfe4f2",
+   "cerca": 1500,
+   "lejos": 6500
+  },
+  "suelo": "cesped"
+ },
+ "salas": [
+  {
+   "id": "t0",
+   "poligono": [
+    [
+     9020,
+     3400
+    ],
+    [
+     9380,
+     3400
+    ],
+    [
+     9370,
+     3589
+    ],
+    [
+     9340,
+     3777
+    ],
+    [
+     8988,
+     3702
+    ],
+    [
+     9012,
+     3551
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k0_0i",
+   "poligono": [
+    [
+     8950,
+     3400
+    ],
+    [
+     9020,
+     3400
+    ],
+    [
+     9012,
+     3551
+    ],
+    [
+     8942,
+     3544
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k0_0o",
+   "poligono": [
+    [
+     9380,
+     3400
+    ],
+    [
+     9450,
+     3400
+    ],
+    [
+     9440,
+     3596
+    ],
+    [
+     9370,
+     3589
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k0_1i",
+   "poligono": [
+    [
+     8942,
+     3544
+    ],
+    [
+     9012,
+     3551
+    ],
+    [
+     8988,
+     3702
+    ],
+    [
+     8920,
+     3687
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k0_1o",
+   "poligono": [
+    [
+     9370,
+     3589
+    ],
+    [
+     9440,
+     3596
+    ],
+    [
+     9409,
+     3791
+    ],
+    [
+     9340,
+     3777
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h0o",
+   "poligono": [
+    [
+     9450,
+     3400
+    ],
+    [
+     9970,
+     3400
+    ],
+    [
+     9917,
+     3900
+    ],
+    [
+     9409,
+     3791
+    ],
+    [
+     9440,
+     3596
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h0i",
+   "poligono": [
+    [
+     8430,
+     3400
+    ],
+    [
+     8950,
+     3400
+    ],
+    [
+     8942,
+     3544
+    ],
+    [
+     8920,
+     3687
+    ],
+    [
+     8411,
+     3579
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t1",
+   "poligono": [
+    [
+     8988,
+     3702
+    ],
+    [
+     9340,
+     3777
+    ],
+    [
+     9291,
+     3962
+    ],
+    [
+     9222,
+     4144
+    ],
+    [
+     8892,
+     4001
+    ],
+    [
+     8948,
+     3852
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k1_0i",
+   "poligono": [
+    [
+     8920,
+     3687
+    ],
+    [
+     8988,
+     3702
+    ],
+    [
+     8948,
+     3852
+    ],
+    [
+     8881,
+     3831
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k1_0o",
+   "poligono": [
+    [
+     9340,
+     3777
+    ],
+    [
+     9409,
+     3791
+    ],
+    [
+     9357,
+     3984
+    ],
+    [
+     9291,
+     3962
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k1_1i",
+   "poligono": [
+    [
+     8881,
+     3831
+    ],
+    [
+     8948,
+     3852
+    ],
+    [
+     8892,
+     4001
+    ],
+    [
+     8827,
+     3974
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k1_1o",
+   "poligono": [
+    [
+     9291,
+     3962
+    ],
+    [
+     9357,
+     3984
+    ],
+    [
+     9286,
+     4172
+    ],
+    [
+     9222,
+     4144
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h1o",
+   "poligono": [
+    [
+     9409,
+     3791
+    ],
+    [
+     9917,
+     3900
+    ],
+    [
+     9764,
+     4379
+    ],
+    [
+     9286,
+     4172
+    ],
+    [
+     9357,
+     3984
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h1i",
+   "poligono": [
+    [
+     8411,
+     3579
+    ],
+    [
+     8920,
+     3687
+    ],
+    [
+     8881,
+     3831
+    ],
+    [
+     8827,
+     3974
+    ],
+    [
+     8350,
+     3767
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t2",
+   "poligono": [
+    [
+     8892,
+     4001
+    ],
+    [
+     9222,
+     4144
+    ],
+    [
+     9135,
+     4322
+    ],
+    [
+     9030,
+     4495
+    ],
+    [
+     8731,
+     4295
+    ],
+    [
+     8819,
+     4149
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k2_0i",
+   "poligono": [
+    [
+     8827,
+     3974
+    ],
+    [
+     8892,
+     4001
+    ],
+    [
+     8819,
+     4149
+    ],
+    [
+     8758,
+     4116
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k2_0o",
+   "poligono": [
+    [
+     9222,
+     4144
+    ],
+    [
+     9286,
+     4172
+    ],
+    [
+     9196,
+     4356
+    ],
+    [
+     9135,
+     4322
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k2_1i",
+   "poligono": [
+    [
+     8758,
+     4116
+    ],
+    [
+     8819,
+     4149
+    ],
+    [
+     8731,
+     4295
+    ],
+    [
+     8673,
+     4256
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k2_1o",
+   "poligono": [
+    [
+     9135,
+     4322
+    ],
+    [
+     9196,
+     4356
+    ],
+    [
+     9088,
+     4534
+    ],
+    [
+     9030,
+     4495
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h2o",
+   "poligono": [
+    [
+     9286,
+     4172
+    ],
+    [
+     9764,
+     4379
+    ],
+    [
+     9520,
+     4823
+    ],
+    [
+     9088,
+     4534
+    ],
+    [
+     9196,
+     4356
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h2i",
+   "poligono": [
+    [
+     8350,
+     3767
+    ],
+    [
+     8827,
+     3974
+    ],
+    [
+     8758,
+     4116
+    ],
+    [
+     8673,
+     4256
+    ],
+    [
+     8240,
+     3967
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t3",
+   "poligono": [
+    [
+     8731,
+     4295
+    ],
+    [
+     9030,
+     4495
+    ],
+    [
+     8908,
+     4662
+    ],
+    [
+     8769,
+     4823
+    ],
+    [
+     8506,
+     4577
+    ],
+    [
+     8626,
+     4438
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k3_0i",
+   "poligono": [
+    [
+     8673,
+     4256
+    ],
+    [
+     8731,
+     4295
+    ],
+    [
+     8626,
+     4438
+    ],
+    [
+     8571,
+     4394
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k3_0o",
+   "poligono": [
+    [
+     9030,
+     4495
+    ],
+    [
+     9088,
+     4534
+    ],
+    [
+     8962,
+     4706
+    ],
+    [
+     8908,
+     4662
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k3_1i",
+   "poligono": [
+    [
+     8571,
+     4394
+    ],
+    [
+     8626,
+     4438
+    ],
+    [
+     8506,
+     4577
+    ],
+    [
+     8454,
+     4529
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k3_1o",
+   "poligono": [
+    [
+     8908,
+     4662
+    ],
+    [
+     8962,
+     4706
+    ],
+    [
+     8820,
+     4871
+    ],
+    [
+     8769,
+     4823
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h3o",
+   "poligono": [
+    [
+     9088,
+     4534
+    ],
+    [
+     9520,
+     4823
+    ],
+    [
+     9200,
+     5225
+    ],
+    [
+     8820,
+     4871
+    ],
+    [
+     8962,
+     4706
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h3i",
+   "poligono": [
+    [
+     8240,
+     3967
+    ],
+    [
+     8673,
+     4256
+    ],
+    [
+     8571,
+     4394
+    ],
+    [
+     8454,
+     4529
+    ],
+    [
+     8074,
+     4175
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t4",
+   "poligono": [
+    [
+     8506,
+     4577
+    ],
+    [
+     8769,
+     4823
+    ],
+    [
+     8615,
+     4977
+    ],
+    [
+     8445,
+     5123
+    ],
+    [
+     8219,
+     4843
+    ],
+    [
+     8370,
+     4712
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k4_0i",
+   "poligono": [
+    [
+     8454,
+     4529
+    ],
+    [
+     8506,
+     4577
+    ],
+    [
+     8370,
+     4712
+    ],
+    [
+     8322,
+     4661
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k4_0o",
+   "poligono": [
+    [
+     8769,
+     4823
+    ],
+    [
+     8820,
+     4871
+    ],
+    [
+     8662,
+     5028
+    ],
+    [
+     8615,
+     4977
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k4_1i",
+   "poligono": [
+    [
+     8322,
+     4661
+    ],
+    [
+     8370,
+     4712
+    ],
+    [
+     8219,
+     4843
+    ],
+    [
+     8175,
+     4788
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k4_1o",
+   "poligono": [
+    [
+     8615,
+     4977
+    ],
+    [
+     8662,
+     5028
+    ],
+    [
+     8489,
+     5177
+    ],
+    [
+     8445,
+     5123
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h4o",
+   "poligono": [
+    [
+     8820,
+     4871
+    ],
+    [
+     9200,
+     5225
+    ],
+    [
+     8816,
+     5582
+    ],
+    [
+     8489,
+     5177
+    ],
+    [
+     8662,
+     5028
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h4i",
+   "poligono": [
+    [
+     8074,
+     4175
+    ],
+    [
+     8454,
+     4529
+    ],
+    [
+     8322,
+     4661
+    ],
+    [
+     8175,
+     4788
+    ],
+    [
+     7849,
+     4383
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t5",
+   "poligono": [
+    [
+     8219,
+     4843
+    ],
+    [
+     8445,
+     5123
+    ],
+    [
+     8262,
+     5261
+    ],
+    [
+     8065,
+     5392
+    ],
+    [
+     7875,
+     5085
+    ],
+    [
+     8054,
+     4967
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k5_0i",
+   "poligono": [
+    [
+     8175,
+     4788
+    ],
+    [
+     8219,
+     4843
+    ],
+    [
+     8054,
+     4967
+    ],
+    [
+     8014,
+     4910
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k5_0o",
+   "poligono": [
+    [
+     8445,
+     5123
+    ],
+    [
+     8489,
+     5177
+    ],
+    [
+     8302,
+     5319
+    ],
+    [
+     8262,
+     5261
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k5_1i",
+   "poligono": [
+    [
+     8014,
+     4910
+    ],
+    [
+     8054,
+     4967
+    ],
+    [
+     7875,
+     5085
+    ],
+    [
+     7838,
+     5026
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k5_1o",
+   "poligono": [
+    [
+     8262,
+     5261
+    ],
+    [
+     8302,
+     5319
+    ],
+    [
+     8101,
+     5451
+    ],
+    [
+     8065,
+     5392
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h5o",
+   "poligono": [
+    [
+     8489,
+     5177
+    ],
+    [
+     8816,
+     5582
+    ],
+    [
+     8375,
+     5893
+    ],
+    [
+     8101,
+     5451
+    ],
+    [
+     8302,
+     5319
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h5i",
+   "poligono": [
+    [
+     7849,
+     4383
+    ],
+    [
+     8175,
+     4788
+    ],
+    [
+     8014,
+     4910
+    ],
+    [
+     7838,
+     5026
+    ],
+    [
+     7565,
+     4584
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t6",
+   "poligono": [
+    [
+     7875,
+     5085
+    ],
+    [
+     8065,
+     5392
+    ],
+    [
+     7855,
+     5513
+    ],
+    [
+     7634,
+     5625
+    ],
+    [
+     7480,
+     5300
+    ],
+    [
+     7683,
+     5197
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k6_0i",
+   "poligono": [
+    [
+     7838,
+     5026
+    ],
+    [
+     7875,
+     5085
+    ],
+    [
+     7683,
+     5197
+    ],
+    [
+     7650,
+     5135
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k6_0o",
+   "poligono": [
+    [
+     8065,
+     5392
+    ],
+    [
+     8101,
+     5451
+    ],
+    [
+     7889,
+     5574
+    ],
+    [
+     7855,
+     5513
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k6_1i",
+   "poligono": [
+    [
+     7650,
+     5135
+    ],
+    [
+     7683,
+     5197
+    ],
+    [
+     7480,
+     5300
+    ],
+    [
+     7450,
+     5237
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k6_1o",
+   "poligono": [
+    [
+     7855,
+     5513
+    ],
+    [
+     7889,
+     5574
+    ],
+    [
+     7664,
+     5689
+    ],
+    [
+     7634,
+     5625
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h6o",
+   "poligono": [
+    [
+     8101,
+     5451
+    ],
+    [
+     8375,
+     5893
+    ],
+    [
+     7887,
+     6158
+    ],
+    [
+     7664,
+     5689
+    ],
+    [
+     7889,
+     5574
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h6i",
+   "poligono": [
+    [
+     7565,
+     4584
+    ],
+    [
+     7838,
+     5026
+    ],
+    [
+     7650,
+     5135
+    ],
+    [
+     7450,
+     5237
+    ],
+    [
+     7226,
+     4767
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t7",
+   "poligono": [
+    [
+     7480,
+     5300
+    ],
+    [
+     7634,
+     5625
+    ],
+    [
+     7402,
+     5728
+    ],
+    [
+     7161,
+     5821
+    ],
+    [
+     7039,
+     5482
+    ],
+    [
+     7265,
+     5395
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k7_0i",
+   "poligono": [
+    [
+     7450,
+     5237
+    ],
+    [
+     7480,
+     5300
+    ],
+    [
+     7265,
+     5395
+    ],
+    [
+     7238,
+     5331
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k7_0o",
+   "poligono": [
+    [
+     7634,
+     5625
+    ],
+    [
+     7664,
+     5689
+    ],
+    [
+     7429,
+     5793
+    ],
+    [
+     7402,
+     5728
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k7_1i",
+   "poligono": [
+    [
+     7238,
+     5331
+    ],
+    [
+     7265,
+     5395
+    ],
+    [
+     7039,
+     5482
+    ],
+    [
+     7016,
+     5416
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k7_1o",
+   "poligono": [
+    [
+     7402,
+     5728
+    ],
+    [
+     7429,
+     5793
+    ],
+    [
+     7184,
+     5887
+    ],
+    [
+     7161,
+     5821
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h7o",
+   "poligono": [
+    [
+     7664,
+     5689
+    ],
+    [
+     7887,
+     6158
+    ],
+    [
+     7359,
+     6377
+    ],
+    [
+     7184,
+     5887
+    ],
+    [
+     7429,
+     5793
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h7i",
+   "poligono": [
+    [
+     7226,
+     4767
+    ],
+    [
+     7450,
+     5237
+    ],
+    [
+     7238,
+     5331
+    ],
+    [
+     7016,
+     5416
+    ],
+    [
+     6841,
+     4927
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t8",
+   "poligono": [
+    [
+     7039,
+     5482
+    ],
+    [
+     7161,
+     5821
+    ],
+    [
+     6910,
+     5904
+    ],
+    [
+     6652,
+     5976
+    ],
+    [
+     6563,
+     5628
+    ],
+    [
+     6805,
+     5560
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k8_0i",
+   "poligono": [
+    [
+     7016,
+     5416
+    ],
+    [
+     7039,
+     5482
+    ],
+    [
+     6805,
+     5560
+    ],
+    [
+     6785,
+     5493
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k8_0o",
+   "poligono": [
+    [
+     7161,
+     5821
+    ],
+    [
+     7184,
+     5887
+    ],
+    [
+     6931,
+     5971
+    ],
+    [
+     6910,
+     5904
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k8_1i",
+   "poligono": [
+    [
+     6785,
+     5493
+    ],
+    [
+     6805,
+     5560
+    ],
+    [
+     6563,
+     5628
+    ],
+    [
+     6545,
+     5560
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k8_1o",
+   "poligono": [
+    [
+     6910,
+     5904
+    ],
+    [
+     6931,
+     5971
+    ],
+    [
+     6669,
+     6044
+    ],
+    [
+     6652,
+     5976
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h8o",
+   "poligono": [
+    [
+     7184,
+     5887
+    ],
+    [
+     7359,
+     6377
+    ],
+    [
+     6799,
+     6548
+    ],
+    [
+     6669,
+     6044
+    ],
+    [
+     6931,
+     5971
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h8i",
+   "poligono": [
+    [
+     6841,
+     4927
+    ],
+    [
+     7016,
+     5416
+    ],
+    [
+     6785,
+     5493
+    ],
+    [
+     6545,
+     5560
+    ],
+    [
+     6416,
+     5056
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t9",
+   "poligono": [
+    [
+     6563,
+     5628
+    ],
+    [
+     6652,
+     5976
+    ],
+    [
+     6387,
+     6038
+    ],
+    [
+     6116,
+     6089
+    ],
+    [
+     6058,
+     5734
+    ],
+    [
+     6313,
+     5686
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k9_0i",
+   "poligono": [
+    [
+     6545,
+     5560
+    ],
+    [
+     6563,
+     5628
+    ],
+    [
+     6313,
+     5686
+    ],
+    [
+     6299,
+     5617
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k9_0o",
+   "poligono": [
+    [
+     6652,
+     5976
+    ],
+    [
+     6669,
+     6044
+    ],
+    [
+     6401,
+     6107
+    ],
+    [
+     6387,
+     6038
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k9_1i",
+   "poligono": [
+    [
+     6299,
+     5617
+    ],
+    [
+     6313,
+     5686
+    ],
+    [
+     6058,
+     5734
+    ],
+    [
+     6046,
+     5665
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k9_1o",
+   "poligono": [
+    [
+     6387,
+     6038
+    ],
+    [
+     6401,
+     6107
+    ],
+    [
+     6128,
+     6158
+    ],
+    [
+     6116,
+     6089
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h9o",
+   "poligono": [
+    [
+     6669,
+     6044
+    ],
+    [
+     6799,
+     6548
+    ],
+    [
+     6213,
+     6671
+    ],
+    [
+     6128,
+     6158
+    ],
+    [
+     6401,
+     6107
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h9i",
+   "poligono": [
+    [
+     6416,
+     5056
+    ],
+    [
+     6545,
+     5560
+    ],
+    [
+     6299,
+     5617
+    ],
+    [
+     6046,
+     5665
+    ],
+    [
+     5961,
+     5152
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t10",
+   "poligono": [
+    [
+     6058,
+     5734
+    ],
+    [
+     6116,
+     6089
+    ],
+    [
+     5841,
+     6129
+    ],
+    [
+     5563,
+     6157
+    ],
+    [
+     5534,
+     5798
+    ],
+    [
+     5797,
+     5771
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k10_0i",
+   "poligono": [
+    [
+     6046,
+     5665
+    ],
+    [
+     6058,
+     5734
+    ],
+    [
+     5797,
+     5771
+    ],
+    [
+     5789,
+     5702
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k10_0o",
+   "poligono": [
+    [
+     6116,
+     6089
+    ],
+    [
+     6128,
+     6158
+    ],
+    [
+     5850,
+     6198
+    ],
+    [
+     5841,
+     6129
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k10_1i",
+   "poligono": [
+    [
+     5789,
+     5702
+    ],
+    [
+     5797,
+     5771
+    ],
+    [
+     5534,
+     5798
+    ],
+    [
+     5528,
+     5729
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k10_1o",
+   "poligono": [
+    [
+     5841,
+     6129
+    ],
+    [
+     5850,
+     6198
+    ],
+    [
+     5569,
+     6227
+    ],
+    [
+     5563,
+     6157
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h10o",
+   "poligono": [
+    [
+     6128,
+     6158
+    ],
+    [
+     6213,
+     6671
+    ],
+    [
+     5611,
+     6745
+    ],
+    [
+     5569,
+     6227
+    ],
+    [
+     5850,
+     6198
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h10i",
+   "poligono": [
+    [
+     5961,
+     5152
+    ],
+    [
+     6046,
+     5665
+    ],
+    [
+     5789,
+     5702
+    ],
+    [
+     5528,
+     5729
+    ],
+    [
+     5486,
+     5210
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t11",
+   "poligono": [
+    [
+     5534,
+     5798
+    ],
+    [
+     5563,
+     6157
+    ],
+    [
+     5282,
+     6174
+    ],
+    [
+     5000,
+     6180
+    ],
+    [
+     5000,
+     5820
+    ],
+    [
+     5267,
+     5815
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k11_0i",
+   "poligono": [
+    [
+     5528,
+     5729
+    ],
+    [
+     5534,
+     5798
+    ],
+    [
+     5267,
+     5815
+    ],
+    [
+     5265,
+     5745
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k11_0o",
+   "poligono": [
+    [
+     5563,
+     6157
+    ],
+    [
+     5569,
+     6227
+    ],
+    [
+     5285,
+     6244
+    ],
+    [
+     5282,
+     6174
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k11_1i",
+   "poligono": [
+    [
+     5265,
+     5745
+    ],
+    [
+     5267,
+     5815
+    ],
+    [
+     5000,
+     5820
+    ],
+    [
+     5000,
+     5750
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k11_1o",
+   "poligono": [
+    [
+     5282,
+     6174
+    ],
+    [
+     5285,
+     6244
+    ],
+    [
+     5000,
+     6250
+    ],
+    [
+     5000,
+     6180
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h11o",
+   "poligono": [
+    [
+     5569,
+     6227
+    ],
+    [
+     5611,
+     6745
+    ],
+    [
+     5000,
+     6770
+    ],
+    [
+     5000,
+     6250
+    ],
+    [
+     5285,
+     6244
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h11i",
+   "poligono": [
+    [
+     5486,
+     5210
+    ],
+    [
+     5528,
+     5729
+    ],
+    [
+     5265,
+     5745
+    ],
+    [
+     5000,
+     5750
+    ],
+    [
+     5000,
+     5230
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t12",
+   "poligono": [
+    [
+     5000,
+     5820
+    ],
+    [
+     5000,
+     6180
+    ],
+    [
+     4718,
+     6174
+    ],
+    [
+     4437,
+     6157
+    ],
+    [
+     4466,
+     5798
+    ],
+    [
+     4733,
+     5815
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k12_0i",
+   "poligono": [
+    [
+     5000,
+     5750
+    ],
+    [
+     5000,
+     5820
+    ],
+    [
+     4733,
+     5815
+    ],
+    [
+     4735,
+     5745
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k12_0o",
+   "poligono": [
+    [
+     5000,
+     6180
+    ],
+    [
+     5000,
+     6250
+    ],
+    [
+     4715,
+     6244
+    ],
+    [
+     4718,
+     6174
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k12_1i",
+   "poligono": [
+    [
+     4735,
+     5745
+    ],
+    [
+     4733,
+     5815
+    ],
+    [
+     4466,
+     5798
+    ],
+    [
+     4472,
+     5729
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k12_1o",
+   "poligono": [
+    [
+     4718,
+     6174
+    ],
+    [
+     4715,
+     6244
+    ],
+    [
+     4431,
+     6227
+    ],
+    [
+     4437,
+     6157
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h12o",
+   "poligono": [
+    [
+     5000,
+     6250
+    ],
+    [
+     5000,
+     6770
+    ],
+    [
+     4389,
+     6745
+    ],
+    [
+     4431,
+     6227
+    ],
+    [
+     4715,
+     6244
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h12i",
+   "poligono": [
+    [
+     5000,
+     5230
+    ],
+    [
+     5000,
+     5750
+    ],
+    [
+     4735,
+     5745
+    ],
+    [
+     4472,
+     5729
+    ],
+    [
+     4514,
+     5210
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t13",
+   "poligono": [
+    [
+     4466,
+     5798
+    ],
+    [
+     4437,
+     6157
+    ],
+    [
+     4159,
+     6129
+    ],
+    [
+     3884,
+     6089
+    ],
+    [
+     3942,
+     5734
+    ],
+    [
+     4203,
+     5771
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k13_0i",
+   "poligono": [
+    [
+     4472,
+     5729
+    ],
+    [
+     4466,
+     5798
+    ],
+    [
+     4203,
+     5771
+    ],
+    [
+     4211,
+     5702
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k13_0o",
+   "poligono": [
+    [
+     4437,
+     6157
+    ],
+    [
+     4431,
+     6227
+    ],
+    [
+     4150,
+     6198
+    ],
+    [
+     4159,
+     6129
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k13_1i",
+   "poligono": [
+    [
+     4211,
+     5702
+    ],
+    [
+     4203,
+     5771
+    ],
+    [
+     3942,
+     5734
+    ],
+    [
+     3954,
+     5665
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k13_1o",
+   "poligono": [
+    [
+     4159,
+     6129
+    ],
+    [
+     4150,
+     6198
+    ],
+    [
+     3872,
+     6158
+    ],
+    [
+     3884,
+     6089
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h13o",
+   "poligono": [
+    [
+     4431,
+     6227
+    ],
+    [
+     4389,
+     6745
+    ],
+    [
+     3787,
+     6671
+    ],
+    [
+     3872,
+     6158
+    ],
+    [
+     4150,
+     6198
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h13i",
+   "poligono": [
+    [
+     4514,
+     5210
+    ],
+    [
+     4472,
+     5729
+    ],
+    [
+     4211,
+     5702
+    ],
+    [
+     3954,
+     5665
+    ],
+    [
+     4039,
+     5152
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t14",
+   "poligono": [
+    [
+     3942,
+     5734
+    ],
+    [
+     3884,
+     6089
+    ],
+    [
+     3613,
+     6038
+    ],
+    [
+     3348,
+     5976
+    ],
+    [
+     3437,
+     5628
+    ],
+    [
+     3687,
+     5686
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k14_0i",
+   "poligono": [
+    [
+     3954,
+     5665
+    ],
+    [
+     3942,
+     5734
+    ],
+    [
+     3687,
+     5686
+    ],
+    [
+     3701,
+     5617
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k14_0o",
+   "poligono": [
+    [
+     3884,
+     6089
+    ],
+    [
+     3872,
+     6158
+    ],
+    [
+     3599,
+     6107
+    ],
+    [
+     3613,
+     6038
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k14_1i",
+   "poligono": [
+    [
+     3701,
+     5617
+    ],
+    [
+     3687,
+     5686
+    ],
+    [
+     3437,
+     5628
+    ],
+    [
+     3455,
+     5560
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k14_1o",
+   "poligono": [
+    [
+     3613,
+     6038
+    ],
+    [
+     3599,
+     6107
+    ],
+    [
+     3331,
+     6044
+    ],
+    [
+     3348,
+     5976
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h14o",
+   "poligono": [
+    [
+     3872,
+     6158
+    ],
+    [
+     3787,
+     6671
+    ],
+    [
+     3201,
+     6548
+    ],
+    [
+     3331,
+     6044
+    ],
+    [
+     3599,
+     6107
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h14i",
+   "poligono": [
+    [
+     4039,
+     5152
+    ],
+    [
+     3954,
+     5665
+    ],
+    [
+     3701,
+     5617
+    ],
+    [
+     3455,
+     5560
+    ],
+    [
+     3584,
+     5056
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t15",
+   "poligono": [
+    [
+     3437,
+     5628
+    ],
+    [
+     3348,
+     5976
+    ],
+    [
+     3090,
+     5904
+    ],
+    [
+     2839,
+     5821
+    ],
+    [
+     2961,
+     5482
+    ],
+    [
+     3195,
+     5560
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k15_0i",
+   "poligono": [
+    [
+     3455,
+     5560
+    ],
+    [
+     3437,
+     5628
+    ],
+    [
+     3195,
+     5560
+    ],
+    [
+     3215,
+     5493
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k15_0o",
+   "poligono": [
+    [
+     3348,
+     5976
+    ],
+    [
+     3331,
+     6044
+    ],
+    [
+     3069,
+     5971
+    ],
+    [
+     3090,
+     5904
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k15_1i",
+   "poligono": [
+    [
+     3215,
+     5493
+    ],
+    [
+     3195,
+     5560
+    ],
+    [
+     2961,
+     5482
+    ],
+    [
+     2984,
+     5416
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k15_1o",
+   "poligono": [
+    [
+     3090,
+     5904
+    ],
+    [
+     3069,
+     5971
+    ],
+    [
+     2816,
+     5887
+    ],
+    [
+     2839,
+     5821
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h15o",
+   "poligono": [
+    [
+     3331,
+     6044
+    ],
+    [
+     3201,
+     6548
+    ],
+    [
+     2641,
+     6377
+    ],
+    [
+     2816,
+     5887
+    ],
+    [
+     3069,
+     5971
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h15i",
+   "poligono": [
+    [
+     3584,
+     5056
+    ],
+    [
+     3455,
+     5560
+    ],
+    [
+     3215,
+     5493
+    ],
+    [
+     2984,
+     5416
+    ],
+    [
+     3159,
+     4927
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t16",
+   "poligono": [
+    [
+     2961,
+     5482
+    ],
+    [
+     2839,
+     5821
+    ],
+    [
+     2598,
+     5728
+    ],
+    [
+     2366,
+     5625
+    ],
+    [
+     2520,
+     5300
+    ],
+    [
+     2735,
+     5395
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k16_0i",
+   "poligono": [
+    [
+     2984,
+     5416
+    ],
+    [
+     2961,
+     5482
+    ],
+    [
+     2735,
+     5395
+    ],
+    [
+     2762,
+     5331
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k16_0o",
+   "poligono": [
+    [
+     2839,
+     5821
+    ],
+    [
+     2816,
+     5887
+    ],
+    [
+     2571,
+     5793
+    ],
+    [
+     2598,
+     5728
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k16_1i",
+   "poligono": [
+    [
+     2762,
+     5331
+    ],
+    [
+     2735,
+     5395
+    ],
+    [
+     2520,
+     5300
+    ],
+    [
+     2550,
+     5237
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k16_1o",
+   "poligono": [
+    [
+     2598,
+     5728
+    ],
+    [
+     2571,
+     5793
+    ],
+    [
+     2336,
+     5689
+    ],
+    [
+     2366,
+     5625
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h16o",
+   "poligono": [
+    [
+     2816,
+     5887
+    ],
+    [
+     2641,
+     6377
+    ],
+    [
+     2113,
+     6158
+    ],
+    [
+     2336,
+     5689
+    ],
+    [
+     2571,
+     5793
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h16i",
+   "poligono": [
+    [
+     3159,
+     4927
+    ],
+    [
+     2984,
+     5416
+    ],
+    [
+     2762,
+     5331
+    ],
+    [
+     2550,
+     5237
+    ],
+    [
+     2774,
+     4767
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t17",
+   "poligono": [
+    [
+     2520,
+     5300
+    ],
+    [
+     2366,
+     5625
+    ],
+    [
+     2145,
+     5513
+    ],
+    [
+     1935,
+     5392
+    ],
+    [
+     2125,
+     5085
+    ],
+    [
+     2317,
+     5197
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k17_0i",
+   "poligono": [
+    [
+     2550,
+     5237
+    ],
+    [
+     2520,
+     5300
+    ],
+    [
+     2317,
+     5197
+    ],
+    [
+     2350,
+     5135
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k17_0o",
+   "poligono": [
+    [
+     2366,
+     5625
+    ],
+    [
+     2336,
+     5689
+    ],
+    [
+     2111,
+     5574
+    ],
+    [
+     2145,
+     5513
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k17_1i",
+   "poligono": [
+    [
+     2350,
+     5135
+    ],
+    [
+     2317,
+     5197
+    ],
+    [
+     2125,
+     5085
+    ],
+    [
+     2162,
+     5026
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k17_1o",
+   "poligono": [
+    [
+     2145,
+     5513
+    ],
+    [
+     2111,
+     5574
+    ],
+    [
+     1899,
+     5451
+    ],
+    [
+     1935,
+     5392
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h17o",
+   "poligono": [
+    [
+     2336,
+     5689
+    ],
+    [
+     2113,
+     6158
+    ],
+    [
+     1625,
+     5893
+    ],
+    [
+     1899,
+     5451
+    ],
+    [
+     2111,
+     5574
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h17i",
+   "poligono": [
+    [
+     2774,
+     4767
+    ],
+    [
+     2550,
+     5237
+    ],
+    [
+     2350,
+     5135
+    ],
+    [
+     2162,
+     5026
+    ],
+    [
+     2435,
+     4584
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t18",
+   "poligono": [
+    [
+     2125,
+     5085
+    ],
+    [
+     1935,
+     5392
+    ],
+    [
+     1738,
+     5261
+    ],
+    [
+     1555,
+     5123
+    ],
+    [
+     1781,
+     4843
+    ],
+    [
+     1946,
+     4967
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k18_0i",
+   "poligono": [
+    [
+     2162,
+     5026
+    ],
+    [
+     2125,
+     5085
+    ],
+    [
+     1946,
+     4967
+    ],
+    [
+     1986,
+     4910
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k18_0o",
+   "poligono": [
+    [
+     1935,
+     5392
+    ],
+    [
+     1899,
+     5451
+    ],
+    [
+     1698,
+     5319
+    ],
+    [
+     1738,
+     5261
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k18_1i",
+   "poligono": [
+    [
+     1986,
+     4910
+    ],
+    [
+     1946,
+     4967
+    ],
+    [
+     1781,
+     4843
+    ],
+    [
+     1825,
+     4788
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k18_1o",
+   "poligono": [
+    [
+     1738,
+     5261
+    ],
+    [
+     1698,
+     5319
+    ],
+    [
+     1511,
+     5177
+    ],
+    [
+     1555,
+     5123
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h18o",
+   "poligono": [
+    [
+     1899,
+     5451
+    ],
+    [
+     1625,
+     5893
+    ],
+    [
+     1184,
+     5582
+    ],
+    [
+     1511,
+     5177
+    ],
+    [
+     1698,
+     5319
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h18i",
+   "poligono": [
+    [
+     2435,
+     4584
+    ],
+    [
+     2162,
+     5026
+    ],
+    [
+     1986,
+     4910
+    ],
+    [
+     1825,
+     4788
+    ],
+    [
+     2151,
+     4383
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t19",
+   "poligono": [
+    [
+     1781,
+     4843
+    ],
+    [
+     1555,
+     5123
+    ],
+    [
+     1385,
+     4977
+    ],
+    [
+     1231,
+     4823
+    ],
+    [
+     1494,
+     4577
+    ],
+    [
+     1630,
+     4712
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k19_0i",
+   "poligono": [
+    [
+     1825,
+     4788
+    ],
+    [
+     1781,
+     4843
+    ],
+    [
+     1630,
+     4712
+    ],
+    [
+     1678,
+     4661
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k19_0o",
+   "poligono": [
+    [
+     1555,
+     5123
+    ],
+    [
+     1511,
+     5177
+    ],
+    [
+     1338,
+     5028
+    ],
+    [
+     1385,
+     4977
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k19_1i",
+   "poligono": [
+    [
+     1678,
+     4661
+    ],
+    [
+     1630,
+     4712
+    ],
+    [
+     1494,
+     4577
+    ],
+    [
+     1546,
+     4529
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k19_1o",
+   "poligono": [
+    [
+     1385,
+     4977
+    ],
+    [
+     1338,
+     5028
+    ],
+    [
+     1180,
+     4871
+    ],
+    [
+     1231,
+     4823
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h19o",
+   "poligono": [
+    [
+     1511,
+     5177
+    ],
+    [
+     1184,
+     5582
+    ],
+    [
+     800,
+     5225
+    ],
+    [
+     1180,
+     4871
+    ],
+    [
+     1338,
+     5028
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h19i",
+   "poligono": [
+    [
+     2151,
+     4383
+    ],
+    [
+     1825,
+     4788
+    ],
+    [
+     1678,
+     4661
+    ],
+    [
+     1546,
+     4529
+    ],
+    [
+     1926,
+     4175
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t20",
+   "poligono": [
+    [
+     1494,
+     4577
+    ],
+    [
+     1231,
+     4823
+    ],
+    [
+     1092,
+     4662
+    ],
+    [
+     970,
+     4495
+    ],
+    [
+     1269,
+     4295
+    ],
+    [
+     1374,
+     4438
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k20_0i",
+   "poligono": [
+    [
+     1546,
+     4529
+    ],
+    [
+     1494,
+     4577
+    ],
+    [
+     1374,
+     4438
+    ],
+    [
+     1429,
+     4394
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k20_0o",
+   "poligono": [
+    [
+     1231,
+     4823
+    ],
+    [
+     1180,
+     4871
+    ],
+    [
+     1038,
+     4706
+    ],
+    [
+     1092,
+     4662
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k20_1i",
+   "poligono": [
+    [
+     1429,
+     4394
+    ],
+    [
+     1374,
+     4438
+    ],
+    [
+     1269,
+     4295
+    ],
+    [
+     1327,
+     4256
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k20_1o",
+   "poligono": [
+    [
+     1092,
+     4662
+    ],
+    [
+     1038,
+     4706
+    ],
+    [
+     912,
+     4534
+    ],
+    [
+     970,
+     4495
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h20o",
+   "poligono": [
+    [
+     1180,
+     4871
+    ],
+    [
+     800,
+     5225
+    ],
+    [
+     480,
+     4823
+    ],
+    [
+     912,
+     4534
+    ],
+    [
+     1038,
+     4706
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h20i",
+   "poligono": [
+    [
+     1926,
+     4175
+    ],
+    [
+     1546,
+     4529
+    ],
+    [
+     1429,
+     4394
+    ],
+    [
+     1327,
+     4256
+    ],
+    [
+     1760,
+     3967
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t21",
+   "poligono": [
+    [
+     1269,
+     4295
+    ],
+    [
+     970,
+     4495
+    ],
+    [
+     865,
+     4322
+    ],
+    [
+     778,
+     4144
+    ],
+    [
+     1108,
+     4001
+    ],
+    [
+     1181,
+     4149
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k21_0i",
+   "poligono": [
+    [
+     1327,
+     4256
+    ],
+    [
+     1269,
+     4295
+    ],
+    [
+     1181,
+     4149
+    ],
+    [
+     1242,
+     4116
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k21_0o",
+   "poligono": [
+    [
+     970,
+     4495
+    ],
+    [
+     912,
+     4534
+    ],
+    [
+     804,
+     4356
+    ],
+    [
+     865,
+     4322
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k21_1i",
+   "poligono": [
+    [
+     1242,
+     4116
+    ],
+    [
+     1181,
+     4149
+    ],
+    [
+     1108,
+     4001
+    ],
+    [
+     1173,
+     3974
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k21_1o",
+   "poligono": [
+    [
+     865,
+     4322
+    ],
+    [
+     804,
+     4356
+    ],
+    [
+     714,
+     4172
+    ],
+    [
+     778,
+     4144
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h21o",
+   "poligono": [
+    [
+     912,
+     4534
+    ],
+    [
+     480,
+     4823
+    ],
+    [
+     236,
+     4379
+    ],
+    [
+     714,
+     4172
+    ],
+    [
+     804,
+     4356
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h21i",
+   "poligono": [
+    [
+     1760,
+     3967
+    ],
+    [
+     1327,
+     4256
+    ],
+    [
+     1242,
+     4116
+    ],
+    [
+     1173,
+     3974
+    ],
+    [
+     1650,
+     3767
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t22",
+   "poligono": [
+    [
+     1108,
+     4001
+    ],
+    [
+     778,
+     4144
+    ],
+    [
+     709,
+     3962
+    ],
+    [
+     660,
+     3777
+    ],
+    [
+     1012,
+     3702
+    ],
+    [
+     1052,
+     3852
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k22_0i",
+   "poligono": [
+    [
+     1173,
+     3974
+    ],
+    [
+     1108,
+     4001
+    ],
+    [
+     1052,
+     3852
+    ],
+    [
+     1119,
+     3831
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k22_0o",
+   "poligono": [
+    [
+     778,
+     4144
+    ],
+    [
+     714,
+     4172
+    ],
+    [
+     643,
+     3984
+    ],
+    [
+     709,
+     3962
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k22_1i",
+   "poligono": [
+    [
+     1119,
+     3831
+    ],
+    [
+     1052,
+     3852
+    ],
+    [
+     1012,
+     3702
+    ],
+    [
+     1080,
+     3687
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k22_1o",
+   "poligono": [
+    [
+     709,
+     3962
+    ],
+    [
+     643,
+     3984
+    ],
+    [
+     591,
+     3791
+    ],
+    [
+     660,
+     3777
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h22o",
+   "poligono": [
+    [
+     714,
+     4172
+    ],
+    [
+     236,
+     4379
+    ],
+    [
+     83,
+     3900
+    ],
+    [
+     591,
+     3791
+    ],
+    [
+     643,
+     3984
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h22i",
+   "poligono": [
+    [
+     1650,
+     3767
+    ],
+    [
+     1173,
+     3974
+    ],
+    [
+     1119,
+     3831
+    ],
+    [
+     1080,
+     3687
+    ],
+    [
+     1589,
+     3579
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t23",
+   "poligono": [
+    [
+     1012,
+     3702
+    ],
+    [
+     660,
+     3777
+    ],
+    [
+     630,
+     3589
+    ],
+    [
+     620,
+     3400
+    ],
+    [
+     980,
+     3400
+    ],
+    [
+     988,
+     3551
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k23_0i",
+   "poligono": [
+    [
+     1080,
+     3687
+    ],
+    [
+     1012,
+     3702
+    ],
+    [
+     988,
+     3551
+    ],
+    [
+     1058,
+     3544
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k23_0o",
+   "poligono": [
+    [
+     660,
+     3777
+    ],
+    [
+     591,
+     3791
+    ],
+    [
+     560,
+     3596
+    ],
+    [
+     630,
+     3589
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k23_1i",
+   "poligono": [
+    [
+     1058,
+     3544
+    ],
+    [
+     988,
+     3551
+    ],
+    [
+     980,
+     3400
+    ],
+    [
+     1050,
+     3400
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k23_1o",
+   "poligono": [
+    [
+     630,
+     3589
+    ],
+    [
+     560,
+     3596
+    ],
+    [
+     550,
+     3400
+    ],
+    [
+     620,
+     3400
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h23o",
+   "poligono": [
+    [
+     591,
+     3791
+    ],
+    [
+     83,
+     3900
+    ],
+    [
+     30,
+     3400
+    ],
+    [
+     550,
+     3400
+    ],
+    [
+     560,
+     3596
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h23i",
+   "poligono": [
+    [
+     1589,
+     3579
+    ],
+    [
+     1080,
+     3687
+    ],
+    [
+     1058,
+     3544
+    ],
+    [
+     1050,
+     3400
+    ],
+    [
+     1570,
+     3400
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t24",
+   "poligono": [
+    [
+     980,
+     3400
+    ],
+    [
+     620,
+     3400
+    ],
+    [
+     630,
+     3211
+    ],
+    [
+     660,
+     3023
+    ],
+    [
+     1012,
+     3098
+    ],
+    [
+     988,
+     3249
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k24_0i",
+   "poligono": [
+    [
+     1050,
+     3400
+    ],
+    [
+     980,
+     3400
+    ],
+    [
+     988,
+     3249
+    ],
+    [
+     1058,
+     3256
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k24_0o",
+   "poligono": [
+    [
+     620,
+     3400
+    ],
+    [
+     550,
+     3400
+    ],
+    [
+     560,
+     3204
+    ],
+    [
+     630,
+     3211
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k24_1i",
+   "poligono": [
+    [
+     1058,
+     3256
+    ],
+    [
+     988,
+     3249
+    ],
+    [
+     1012,
+     3098
+    ],
+    [
+     1080,
+     3113
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k24_1o",
+   "poligono": [
+    [
+     630,
+     3211
+    ],
+    [
+     560,
+     3204
+    ],
+    [
+     591,
+     3009
+    ],
+    [
+     660,
+     3023
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h24o",
+   "poligono": [
+    [
+     550,
+     3400
+    ],
+    [
+     30,
+     3400
+    ],
+    [
+     83,
+     2900
+    ],
+    [
+     591,
+     3009
+    ],
+    [
+     560,
+     3204
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h24i",
+   "poligono": [
+    [
+     1570,
+     3400
+    ],
+    [
+     1050,
+     3400
+    ],
+    [
+     1058,
+     3256
+    ],
+    [
+     1080,
+     3113
+    ],
+    [
+     1589,
+     3221
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t25",
+   "poligono": [
+    [
+     1012,
+     3098
+    ],
+    [
+     660,
+     3023
+    ],
+    [
+     709,
+     2838
+    ],
+    [
+     778,
+     2656
+    ],
+    [
+     1108,
+     2799
+    ],
+    [
+     1052,
+     2948
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k25_0i",
+   "poligono": [
+    [
+     1080,
+     3113
+    ],
+    [
+     1012,
+     3098
+    ],
+    [
+     1052,
+     2948
+    ],
+    [
+     1119,
+     2969
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k25_0o",
+   "poligono": [
+    [
+     660,
+     3023
+    ],
+    [
+     591,
+     3009
+    ],
+    [
+     643,
+     2816
+    ],
+    [
+     709,
+     2838
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k25_1i",
+   "poligono": [
+    [
+     1119,
+     2969
+    ],
+    [
+     1052,
+     2948
+    ],
+    [
+     1108,
+     2799
+    ],
+    [
+     1173,
+     2826
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k25_1o",
+   "poligono": [
+    [
+     709,
+     2838
+    ],
+    [
+     643,
+     2816
+    ],
+    [
+     714,
+     2628
+    ],
+    [
+     778,
+     2656
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h25o",
+   "poligono": [
+    [
+     591,
+     3009
+    ],
+    [
+     83,
+     2900
+    ],
+    [
+     236,
+     2421
+    ],
+    [
+     714,
+     2628
+    ],
+    [
+     643,
+     2816
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h25i",
+   "poligono": [
+    [
+     1589,
+     3221
+    ],
+    [
+     1080,
+     3113
+    ],
+    [
+     1119,
+     2969
+    ],
+    [
+     1173,
+     2826
+    ],
+    [
+     1650,
+     3033
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t26",
+   "poligono": [
+    [
+     1108,
+     2799
+    ],
+    [
+     778,
+     2656
+    ],
+    [
+     865,
+     2478
+    ],
+    [
+     970,
+     2305
+    ],
+    [
+     1269,
+     2505
+    ],
+    [
+     1181,
+     2651
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k26_0i",
+   "poligono": [
+    [
+     1173,
+     2826
+    ],
+    [
+     1108,
+     2799
+    ],
+    [
+     1181,
+     2651
+    ],
+    [
+     1242,
+     2684
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k26_0o",
+   "poligono": [
+    [
+     778,
+     2656
+    ],
+    [
+     714,
+     2628
+    ],
+    [
+     804,
+     2444
+    ],
+    [
+     865,
+     2478
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k26_1i",
+   "poligono": [
+    [
+     1242,
+     2684
+    ],
+    [
+     1181,
+     2651
+    ],
+    [
+     1269,
+     2505
+    ],
+    [
+     1327,
+     2544
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k26_1o",
+   "poligono": [
+    [
+     865,
+     2478
+    ],
+    [
+     804,
+     2444
+    ],
+    [
+     912,
+     2266
+    ],
+    [
+     970,
+     2305
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h26o",
+   "poligono": [
+    [
+     714,
+     2628
+    ],
+    [
+     236,
+     2421
+    ],
+    [
+     480,
+     1977
+    ],
+    [
+     912,
+     2266
+    ],
+    [
+     804,
+     2444
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h26i",
+   "poligono": [
+    [
+     1650,
+     3033
+    ],
+    [
+     1173,
+     2826
+    ],
+    [
+     1242,
+     2684
+    ],
+    [
+     1327,
+     2544
+    ],
+    [
+     1760,
+     2833
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t27",
+   "poligono": [
+    [
+     1269,
+     2505
+    ],
+    [
+     970,
+     2305
+    ],
+    [
+     1092,
+     2138
+    ],
+    [
+     1231,
+     1977
+    ],
+    [
+     1494,
+     2223
+    ],
+    [
+     1374,
+     2362
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k27_0i",
+   "poligono": [
+    [
+     1327,
+     2544
+    ],
+    [
+     1269,
+     2505
+    ],
+    [
+     1374,
+     2362
+    ],
+    [
+     1429,
+     2406
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k27_0o",
+   "poligono": [
+    [
+     970,
+     2305
+    ],
+    [
+     912,
+     2266
+    ],
+    [
+     1038,
+     2094
+    ],
+    [
+     1092,
+     2138
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k27_1i",
+   "poligono": [
+    [
+     1429,
+     2406
+    ],
+    [
+     1374,
+     2362
+    ],
+    [
+     1494,
+     2223
+    ],
+    [
+     1546,
+     2271
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k27_1o",
+   "poligono": [
+    [
+     1092,
+     2138
+    ],
+    [
+     1038,
+     2094
+    ],
+    [
+     1180,
+     1929
+    ],
+    [
+     1231,
+     1977
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h27o",
+   "poligono": [
+    [
+     912,
+     2266
+    ],
+    [
+     480,
+     1977
+    ],
+    [
+     800,
+     1575
+    ],
+    [
+     1180,
+     1929
+    ],
+    [
+     1038,
+     2094
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h27i",
+   "poligono": [
+    [
+     1760,
+     2833
+    ],
+    [
+     1327,
+     2544
+    ],
+    [
+     1429,
+     2406
+    ],
+    [
+     1546,
+     2271
+    ],
+    [
+     1926,
+     2625
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t28",
+   "poligono": [
+    [
+     1494,
+     2223
+    ],
+    [
+     1231,
+     1977
+    ],
+    [
+     1385,
+     1823
+    ],
+    [
+     1555,
+     1677
+    ],
+    [
+     1781,
+     1957
+    ],
+    [
+     1630,
+     2088
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k28_0i",
+   "poligono": [
+    [
+     1546,
+     2271
+    ],
+    [
+     1494,
+     2223
+    ],
+    [
+     1630,
+     2088
+    ],
+    [
+     1678,
+     2139
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k28_0o",
+   "poligono": [
+    [
+     1231,
+     1977
+    ],
+    [
+     1180,
+     1929
+    ],
+    [
+     1338,
+     1772
+    ],
+    [
+     1385,
+     1823
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k28_1i",
+   "poligono": [
+    [
+     1678,
+     2139
+    ],
+    [
+     1630,
+     2088
+    ],
+    [
+     1781,
+     1957
+    ],
+    [
+     1825,
+     2012
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k28_1o",
+   "poligono": [
+    [
+     1385,
+     1823
+    ],
+    [
+     1338,
+     1772
+    ],
+    [
+     1511,
+     1623
+    ],
+    [
+     1555,
+     1677
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h28o",
+   "poligono": [
+    [
+     1180,
+     1929
+    ],
+    [
+     800,
+     1575
+    ],
+    [
+     1184,
+     1218
+    ],
+    [
+     1511,
+     1623
+    ],
+    [
+     1338,
+     1772
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h28i",
+   "poligono": [
+    [
+     1926,
+     2625
+    ],
+    [
+     1546,
+     2271
+    ],
+    [
+     1678,
+     2139
+    ],
+    [
+     1825,
+     2012
+    ],
+    [
+     2151,
+     2417
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t29",
+   "poligono": [
+    [
+     1781,
+     1957
+    ],
+    [
+     1555,
+     1677
+    ],
+    [
+     1738,
+     1539
+    ],
+    [
+     1935,
+     1408
+    ],
+    [
+     2125,
+     1715
+    ],
+    [
+     1946,
+     1833
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k29_0i",
+   "poligono": [
+    [
+     1825,
+     2012
+    ],
+    [
+     1781,
+     1957
+    ],
+    [
+     1946,
+     1833
+    ],
+    [
+     1986,
+     1890
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k29_0o",
+   "poligono": [
+    [
+     1555,
+     1677
+    ],
+    [
+     1511,
+     1623
+    ],
+    [
+     1698,
+     1481
+    ],
+    [
+     1738,
+     1539
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k29_1i",
+   "poligono": [
+    [
+     1986,
+     1890
+    ],
+    [
+     1946,
+     1833
+    ],
+    [
+     2125,
+     1715
+    ],
+    [
+     2162,
+     1774
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k29_1o",
+   "poligono": [
+    [
+     1738,
+     1539
+    ],
+    [
+     1698,
+     1481
+    ],
+    [
+     1899,
+     1349
+    ],
+    [
+     1935,
+     1408
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h29o",
+   "poligono": [
+    [
+     1511,
+     1623
+    ],
+    [
+     1184,
+     1218
+    ],
+    [
+     1625,
+     907
+    ],
+    [
+     1899,
+     1349
+    ],
+    [
+     1698,
+     1481
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h29i",
+   "poligono": [
+    [
+     2151,
+     2417
+    ],
+    [
+     1825,
+     2012
+    ],
+    [
+     1986,
+     1890
+    ],
+    [
+     2162,
+     1774
+    ],
+    [
+     2435,
+     2216
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t30",
+   "poligono": [
+    [
+     2125,
+     1715
+    ],
+    [
+     1935,
+     1408
+    ],
+    [
+     2145,
+     1287
+    ],
+    [
+     2366,
+     1175
+    ],
+    [
+     2520,
+     1500
+    ],
+    [
+     2317,
+     1603
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k30_0i",
+   "poligono": [
+    [
+     2162,
+     1774
+    ],
+    [
+     2125,
+     1715
+    ],
+    [
+     2317,
+     1603
+    ],
+    [
+     2350,
+     1665
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k30_0o",
+   "poligono": [
+    [
+     1935,
+     1408
+    ],
+    [
+     1899,
+     1349
+    ],
+    [
+     2111,
+     1226
+    ],
+    [
+     2145,
+     1287
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k30_1i",
+   "poligono": [
+    [
+     2350,
+     1665
+    ],
+    [
+     2317,
+     1603
+    ],
+    [
+     2520,
+     1500
+    ],
+    [
+     2550,
+     1563
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k30_1o",
+   "poligono": [
+    [
+     2145,
+     1287
+    ],
+    [
+     2111,
+     1226
+    ],
+    [
+     2336,
+     1111
+    ],
+    [
+     2366,
+     1175
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h30o",
+   "poligono": [
+    [
+     1899,
+     1349
+    ],
+    [
+     1625,
+     907
+    ],
+    [
+     2113,
+     642
+    ],
+    [
+     2336,
+     1111
+    ],
+    [
+     2111,
+     1226
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h30i",
+   "poligono": [
+    [
+     2435,
+     2216
+    ],
+    [
+     2162,
+     1774
+    ],
+    [
+     2350,
+     1665
+    ],
+    [
+     2550,
+     1563
+    ],
+    [
+     2774,
+     2033
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t31",
+   "poligono": [
+    [
+     2520,
+     1500
+    ],
+    [
+     2366,
+     1175
+    ],
+    [
+     2598,
+     1072
+    ],
+    [
+     2839,
+     979
+    ],
+    [
+     2961,
+     1318
+    ],
+    [
+     2735,
+     1405
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k31_0i",
+   "poligono": [
+    [
+     2550,
+     1563
+    ],
+    [
+     2520,
+     1500
+    ],
+    [
+     2735,
+     1405
+    ],
+    [
+     2762,
+     1469
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k31_0o",
+   "poligono": [
+    [
+     2366,
+     1175
+    ],
+    [
+     2336,
+     1111
+    ],
+    [
+     2571,
+     1007
+    ],
+    [
+     2598,
+     1072
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k31_1i",
+   "poligono": [
+    [
+     2762,
+     1469
+    ],
+    [
+     2735,
+     1405
+    ],
+    [
+     2961,
+     1318
+    ],
+    [
+     2984,
+     1384
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k31_1o",
+   "poligono": [
+    [
+     2598,
+     1072
+    ],
+    [
+     2571,
+     1007
+    ],
+    [
+     2816,
+     913
+    ],
+    [
+     2839,
+     979
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h31o",
+   "poligono": [
+    [
+     2336,
+     1111
+    ],
+    [
+     2113,
+     642
+    ],
+    [
+     2641,
+     423
+    ],
+    [
+     2816,
+     913
+    ],
+    [
+     2571,
+     1007
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h31i",
+   "poligono": [
+    [
+     2774,
+     2033
+    ],
+    [
+     2550,
+     1563
+    ],
+    [
+     2762,
+     1469
+    ],
+    [
+     2984,
+     1384
+    ],
+    [
+     3159,
+     1873
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t32",
+   "poligono": [
+    [
+     2961,
+     1318
+    ],
+    [
+     2839,
+     979
+    ],
+    [
+     3090,
+     896
+    ],
+    [
+     3348,
+     824
+    ],
+    [
+     3437,
+     1172
+    ],
+    [
+     3195,
+     1240
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k32_0i",
+   "poligono": [
+    [
+     2984,
+     1384
+    ],
+    [
+     2961,
+     1318
+    ],
+    [
+     3195,
+     1240
+    ],
+    [
+     3215,
+     1307
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k32_0o",
+   "poligono": [
+    [
+     2839,
+     979
+    ],
+    [
+     2816,
+     913
+    ],
+    [
+     3069,
+     829
+    ],
+    [
+     3090,
+     896
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k32_1i",
+   "poligono": [
+    [
+     3215,
+     1307
+    ],
+    [
+     3195,
+     1240
+    ],
+    [
+     3437,
+     1172
+    ],
+    [
+     3455,
+     1240
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k32_1o",
+   "poligono": [
+    [
+     3090,
+     896
+    ],
+    [
+     3069,
+     829
+    ],
+    [
+     3331,
+     756
+    ],
+    [
+     3348,
+     824
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h32o",
+   "poligono": [
+    [
+     2816,
+     913
+    ],
+    [
+     2641,
+     423
+    ],
+    [
+     3201,
+     252
+    ],
+    [
+     3331,
+     756
+    ],
+    [
+     3069,
+     829
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h32i",
+   "poligono": [
+    [
+     3159,
+     1873
+    ],
+    [
+     2984,
+     1384
+    ],
+    [
+     3215,
+     1307
+    ],
+    [
+     3455,
+     1240
+    ],
+    [
+     3584,
+     1744
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t33",
+   "poligono": [
+    [
+     3437,
+     1172
+    ],
+    [
+     3348,
+     824
+    ],
+    [
+     3613,
+     762
+    ],
+    [
+     3884,
+     711
+    ],
+    [
+     3942,
+     1066
+    ],
+    [
+     3687,
+     1114
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k33_0i",
+   "poligono": [
+    [
+     3455,
+     1240
+    ],
+    [
+     3437,
+     1172
+    ],
+    [
+     3687,
+     1114
+    ],
+    [
+     3701,
+     1183
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k33_0o",
+   "poligono": [
+    [
+     3348,
+     824
+    ],
+    [
+     3331,
+     756
+    ],
+    [
+     3599,
+     693
+    ],
+    [
+     3613,
+     762
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k33_1i",
+   "poligono": [
+    [
+     3701,
+     1183
+    ],
+    [
+     3687,
+     1114
+    ],
+    [
+     3942,
+     1066
+    ],
+    [
+     3954,
+     1135
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k33_1o",
+   "poligono": [
+    [
+     3613,
+     762
+    ],
+    [
+     3599,
+     693
+    ],
+    [
+     3872,
+     642
+    ],
+    [
+     3884,
+     711
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h33o",
+   "poligono": [
+    [
+     3331,
+     756
+    ],
+    [
+     3201,
+     252
+    ],
+    [
+     3787,
+     129
+    ],
+    [
+     3872,
+     642
+    ],
+    [
+     3599,
+     693
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h33i",
+   "poligono": [
+    [
+     3584,
+     1744
+    ],
+    [
+     3455,
+     1240
+    ],
+    [
+     3701,
+     1183
+    ],
+    [
+     3954,
+     1135
+    ],
+    [
+     4039,
+     1648
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t34",
+   "poligono": [
+    [
+     3942,
+     1066
+    ],
+    [
+     3884,
+     711
+    ],
+    [
+     4159,
+     671
+    ],
+    [
+     4437,
+     643
+    ],
+    [
+     4466,
+     1002
+    ],
+    [
+     4203,
+     1029
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k34_0i",
+   "poligono": [
+    [
+     3954,
+     1135
+    ],
+    [
+     3942,
+     1066
+    ],
+    [
+     4203,
+     1029
+    ],
+    [
+     4211,
+     1098
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k34_0o",
+   "poligono": [
+    [
+     3884,
+     711
+    ],
+    [
+     3872,
+     642
+    ],
+    [
+     4150,
+     602
+    ],
+    [
+     4159,
+     671
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k34_1i",
+   "poligono": [
+    [
+     4211,
+     1098
+    ],
+    [
+     4203,
+     1029
+    ],
+    [
+     4466,
+     1002
+    ],
+    [
+     4472,
+     1071
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k34_1o",
+   "poligono": [
+    [
+     4159,
+     671
+    ],
+    [
+     4150,
+     602
+    ],
+    [
+     4431,
+     573
+    ],
+    [
+     4437,
+     643
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h34o",
+   "poligono": [
+    [
+     3872,
+     642
+    ],
+    [
+     3787,
+     129
+    ],
+    [
+     4389,
+     55
+    ],
+    [
+     4431,
+     573
+    ],
+    [
+     4150,
+     602
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h34i",
+   "poligono": [
+    [
+     4039,
+     1648
+    ],
+    [
+     3954,
+     1135
+    ],
+    [
+     4211,
+     1098
+    ],
+    [
+     4472,
+     1071
+    ],
+    [
+     4514,
+     1590
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t35",
+   "poligono": [
+    [
+     4466,
+     1002
+    ],
+    [
+     4437,
+     643
+    ],
+    [
+     4718,
+     626
+    ],
+    [
+     5000,
+     620
+    ],
+    [
+     5000,
+     980
+    ],
+    [
+     4733,
+     985
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k35_0i",
+   "poligono": [
+    [
+     4472,
+     1071
+    ],
+    [
+     4466,
+     1002
+    ],
+    [
+     4733,
+     985
+    ],
+    [
+     4735,
+     1055
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k35_0o",
+   "poligono": [
+    [
+     4437,
+     643
+    ],
+    [
+     4431,
+     573
+    ],
+    [
+     4715,
+     556
+    ],
+    [
+     4718,
+     626
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k35_1i",
+   "poligono": [
+    [
+     4735,
+     1055
+    ],
+    [
+     4733,
+     985
+    ],
+    [
+     5000,
+     980
+    ],
+    [
+     5000,
+     1050
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k35_1o",
+   "poligono": [
+    [
+     4718,
+     626
+    ],
+    [
+     4715,
+     556
+    ],
+    [
+     5000,
+     550
+    ],
+    [
+     5000,
+     620
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h35o",
+   "poligono": [
+    [
+     4431,
+     573
+    ],
+    [
+     4389,
+     55
+    ],
+    [
+     5000,
+     30
+    ],
+    [
+     5000,
+     550
+    ],
+    [
+     4715,
+     556
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h35i",
+   "poligono": [
+    [
+     4514,
+     1590
+    ],
+    [
+     4472,
+     1071
+    ],
+    [
+     4735,
+     1055
+    ],
+    [
+     5000,
+     1050
+    ],
+    [
+     5000,
+     1570
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t36",
+   "poligono": [
+    [
+     5000,
+     980
+    ],
+    [
+     5000,
+     620
+    ],
+    [
+     5282,
+     626
+    ],
+    [
+     5563,
+     643
+    ],
+    [
+     5534,
+     1002
+    ],
+    [
+     5267,
+     985
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k36_0i",
+   "poligono": [
+    [
+     5000,
+     1050
+    ],
+    [
+     5000,
+     980
+    ],
+    [
+     5267,
+     985
+    ],
+    [
+     5265,
+     1055
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k36_0o",
+   "poligono": [
+    [
+     5000,
+     620
+    ],
+    [
+     5000,
+     550
+    ],
+    [
+     5285,
+     556
+    ],
+    [
+     5282,
+     626
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k36_1i",
+   "poligono": [
+    [
+     5265,
+     1055
+    ],
+    [
+     5267,
+     985
+    ],
+    [
+     5534,
+     1002
+    ],
+    [
+     5528,
+     1071
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k36_1o",
+   "poligono": [
+    [
+     5282,
+     626
+    ],
+    [
+     5285,
+     556
+    ],
+    [
+     5569,
+     573
+    ],
+    [
+     5563,
+     643
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h36o",
+   "poligono": [
+    [
+     5000,
+     550
+    ],
+    [
+     5000,
+     30
+    ],
+    [
+     5611,
+     55
+    ],
+    [
+     5569,
+     573
+    ],
+    [
+     5285,
+     556
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h36i",
+   "poligono": [
+    [
+     5000,
+     1570
+    ],
+    [
+     5000,
+     1050
+    ],
+    [
+     5265,
+     1055
+    ],
+    [
+     5528,
+     1071
+    ],
+    [
+     5486,
+     1590
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t37",
+   "poligono": [
+    [
+     5534,
+     1002
+    ],
+    [
+     5563,
+     643
+    ],
+    [
+     5841,
+     671
+    ],
+    [
+     6116,
+     711
+    ],
+    [
+     6058,
+     1066
+    ],
+    [
+     5797,
+     1029
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k37_0i",
+   "poligono": [
+    [
+     5528,
+     1071
+    ],
+    [
+     5534,
+     1002
+    ],
+    [
+     5797,
+     1029
+    ],
+    [
+     5789,
+     1098
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k37_0o",
+   "poligono": [
+    [
+     5563,
+     643
+    ],
+    [
+     5569,
+     573
+    ],
+    [
+     5850,
+     602
+    ],
+    [
+     5841,
+     671
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k37_1i",
+   "poligono": [
+    [
+     5789,
+     1098
+    ],
+    [
+     5797,
+     1029
+    ],
+    [
+     6058,
+     1066
+    ],
+    [
+     6046,
+     1135
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k37_1o",
+   "poligono": [
+    [
+     5841,
+     671
+    ],
+    [
+     5850,
+     602
+    ],
+    [
+     6128,
+     642
+    ],
+    [
+     6116,
+     711
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h37o",
+   "poligono": [
+    [
+     5569,
+     573
+    ],
+    [
+     5611,
+     55
+    ],
+    [
+     6213,
+     129
+    ],
+    [
+     6128,
+     642
+    ],
+    [
+     5850,
+     602
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h37i",
+   "poligono": [
+    [
+     5486,
+     1590
+    ],
+    [
+     5528,
+     1071
+    ],
+    [
+     5789,
+     1098
+    ],
+    [
+     6046,
+     1135
+    ],
+    [
+     5961,
+     1648
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t38",
+   "poligono": [
+    [
+     6058,
+     1066
+    ],
+    [
+     6116,
+     711
+    ],
+    [
+     6387,
+     762
+    ],
+    [
+     6652,
+     824
+    ],
+    [
+     6563,
+     1172
+    ],
+    [
+     6313,
+     1114
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k38_0i",
+   "poligono": [
+    [
+     6046,
+     1135
+    ],
+    [
+     6058,
+     1066
+    ],
+    [
+     6313,
+     1114
+    ],
+    [
+     6299,
+     1183
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k38_0o",
+   "poligono": [
+    [
+     6116,
+     711
+    ],
+    [
+     6128,
+     642
+    ],
+    [
+     6401,
+     693
+    ],
+    [
+     6387,
+     762
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k38_1i",
+   "poligono": [
+    [
+     6299,
+     1183
+    ],
+    [
+     6313,
+     1114
+    ],
+    [
+     6563,
+     1172
+    ],
+    [
+     6545,
+     1240
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k38_1o",
+   "poligono": [
+    [
+     6387,
+     762
+    ],
+    [
+     6401,
+     693
+    ],
+    [
+     6669,
+     756
+    ],
+    [
+     6652,
+     824
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h38o",
+   "poligono": [
+    [
+     6128,
+     642
+    ],
+    [
+     6213,
+     129
+    ],
+    [
+     6799,
+     252
+    ],
+    [
+     6669,
+     756
+    ],
+    [
+     6401,
+     693
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h38i",
+   "poligono": [
+    [
+     5961,
+     1648
+    ],
+    [
+     6046,
+     1135
+    ],
+    [
+     6299,
+     1183
+    ],
+    [
+     6545,
+     1240
+    ],
+    [
+     6416,
+     1744
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t39",
+   "poligono": [
+    [
+     6563,
+     1172
+    ],
+    [
+     6652,
+     824
+    ],
+    [
+     6910,
+     896
+    ],
+    [
+     7161,
+     979
+    ],
+    [
+     7039,
+     1318
+    ],
+    [
+     6805,
+     1240
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k39_0i",
+   "poligono": [
+    [
+     6545,
+     1240
+    ],
+    [
+     6563,
+     1172
+    ],
+    [
+     6805,
+     1240
+    ],
+    [
+     6785,
+     1307
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k39_0o",
+   "poligono": [
+    [
+     6652,
+     824
+    ],
+    [
+     6669,
+     756
+    ],
+    [
+     6931,
+     829
+    ],
+    [
+     6910,
+     896
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k39_1i",
+   "poligono": [
+    [
+     6785,
+     1307
+    ],
+    [
+     6805,
+     1240
+    ],
+    [
+     7039,
+     1318
+    ],
+    [
+     7016,
+     1384
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k39_1o",
+   "poligono": [
+    [
+     6910,
+     896
+    ],
+    [
+     6931,
+     829
+    ],
+    [
+     7184,
+     913
+    ],
+    [
+     7161,
+     979
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h39o",
+   "poligono": [
+    [
+     6669,
+     756
+    ],
+    [
+     6799,
+     252
+    ],
+    [
+     7359,
+     423
+    ],
+    [
+     7184,
+     913
+    ],
+    [
+     6931,
+     829
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h39i",
+   "poligono": [
+    [
+     6416,
+     1744
+    ],
+    [
+     6545,
+     1240
+    ],
+    [
+     6785,
+     1307
+    ],
+    [
+     7016,
+     1384
+    ],
+    [
+     6841,
+     1873
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t40",
+   "poligono": [
+    [
+     7039,
+     1318
+    ],
+    [
+     7161,
+     979
+    ],
+    [
+     7402,
+     1072
+    ],
+    [
+     7634,
+     1175
+    ],
+    [
+     7480,
+     1500
+    ],
+    [
+     7265,
+     1405
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k40_0i",
+   "poligono": [
+    [
+     7016,
+     1384
+    ],
+    [
+     7039,
+     1318
+    ],
+    [
+     7265,
+     1405
+    ],
+    [
+     7238,
+     1469
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k40_0o",
+   "poligono": [
+    [
+     7161,
+     979
+    ],
+    [
+     7184,
+     913
+    ],
+    [
+     7429,
+     1007
+    ],
+    [
+     7402,
+     1072
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k40_1i",
+   "poligono": [
+    [
+     7238,
+     1469
+    ],
+    [
+     7265,
+     1405
+    ],
+    [
+     7480,
+     1500
+    ],
+    [
+     7450,
+     1563
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k40_1o",
+   "poligono": [
+    [
+     7402,
+     1072
+    ],
+    [
+     7429,
+     1007
+    ],
+    [
+     7664,
+     1111
+    ],
+    [
+     7634,
+     1175
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h40o",
+   "poligono": [
+    [
+     7184,
+     913
+    ],
+    [
+     7359,
+     423
+    ],
+    [
+     7887,
+     642
+    ],
+    [
+     7664,
+     1111
+    ],
+    [
+     7429,
+     1007
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h40i",
+   "poligono": [
+    [
+     6841,
+     1873
+    ],
+    [
+     7016,
+     1384
+    ],
+    [
+     7238,
+     1469
+    ],
+    [
+     7450,
+     1563
+    ],
+    [
+     7226,
+     2033
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t41",
+   "poligono": [
+    [
+     7480,
+     1500
+    ],
+    [
+     7634,
+     1175
+    ],
+    [
+     7855,
+     1287
+    ],
+    [
+     8065,
+     1408
+    ],
+    [
+     7875,
+     1715
+    ],
+    [
+     7683,
+     1603
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k41_0i",
+   "poligono": [
+    [
+     7450,
+     1563
+    ],
+    [
+     7480,
+     1500
+    ],
+    [
+     7683,
+     1603
+    ],
+    [
+     7650,
+     1665
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k41_0o",
+   "poligono": [
+    [
+     7634,
+     1175
+    ],
+    [
+     7664,
+     1111
+    ],
+    [
+     7889,
+     1226
+    ],
+    [
+     7855,
+     1287
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k41_1i",
+   "poligono": [
+    [
+     7650,
+     1665
+    ],
+    [
+     7683,
+     1603
+    ],
+    [
+     7875,
+     1715
+    ],
+    [
+     7838,
+     1774
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k41_1o",
+   "poligono": [
+    [
+     7855,
+     1287
+    ],
+    [
+     7889,
+     1226
+    ],
+    [
+     8101,
+     1349
+    ],
+    [
+     8065,
+     1408
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h41o",
+   "poligono": [
+    [
+     7664,
+     1111
+    ],
+    [
+     7887,
+     642
+    ],
+    [
+     8375,
+     907
+    ],
+    [
+     8101,
+     1349
+    ],
+    [
+     7889,
+     1226
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h41i",
+   "poligono": [
+    [
+     7226,
+     2033
+    ],
+    [
+     7450,
+     1563
+    ],
+    [
+     7650,
+     1665
+    ],
+    [
+     7838,
+     1774
+    ],
+    [
+     7565,
+     2216
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t42",
+   "poligono": [
+    [
+     7875,
+     1715
+    ],
+    [
+     8065,
+     1408
+    ],
+    [
+     8262,
+     1539
+    ],
+    [
+     8445,
+     1677
+    ],
+    [
+     8219,
+     1957
+    ],
+    [
+     8054,
+     1833
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k42_0i",
+   "poligono": [
+    [
+     7838,
+     1774
+    ],
+    [
+     7875,
+     1715
+    ],
+    [
+     8054,
+     1833
+    ],
+    [
+     8014,
+     1890
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k42_0o",
+   "poligono": [
+    [
+     8065,
+     1408
+    ],
+    [
+     8101,
+     1349
+    ],
+    [
+     8302,
+     1481
+    ],
+    [
+     8262,
+     1539
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k42_1i",
+   "poligono": [
+    [
+     8014,
+     1890
+    ],
+    [
+     8054,
+     1833
+    ],
+    [
+     8219,
+     1957
+    ],
+    [
+     8175,
+     2012
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k42_1o",
+   "poligono": [
+    [
+     8262,
+     1539
+    ],
+    [
+     8302,
+     1481
+    ],
+    [
+     8489,
+     1623
+    ],
+    [
+     8445,
+     1677
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h42o",
+   "poligono": [
+    [
+     8101,
+     1349
+    ],
+    [
+     8375,
+     907
+    ],
+    [
+     8816,
+     1218
+    ],
+    [
+     8489,
+     1623
+    ],
+    [
+     8302,
+     1481
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h42i",
+   "poligono": [
+    [
+     7565,
+     2216
+    ],
+    [
+     7838,
+     1774
+    ],
+    [
+     8014,
+     1890
+    ],
+    [
+     8175,
+     2012
+    ],
+    [
+     7849,
+     2417
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t43",
+   "poligono": [
+    [
+     8219,
+     1957
+    ],
+    [
+     8445,
+     1677
+    ],
+    [
+     8615,
+     1823
+    ],
+    [
+     8769,
+     1977
+    ],
+    [
+     8506,
+     2223
+    ],
+    [
+     8370,
+     2088
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k43_0i",
+   "poligono": [
+    [
+     8175,
+     2012
+    ],
+    [
+     8219,
+     1957
+    ],
+    [
+     8370,
+     2088
+    ],
+    [
+     8322,
+     2139
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k43_0o",
+   "poligono": [
+    [
+     8445,
+     1677
+    ],
+    [
+     8489,
+     1623
+    ],
+    [
+     8662,
+     1772
+    ],
+    [
+     8615,
+     1823
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k43_1i",
+   "poligono": [
+    [
+     8322,
+     2139
+    ],
+    [
+     8370,
+     2088
+    ],
+    [
+     8506,
+     2223
+    ],
+    [
+     8454,
+     2271
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k43_1o",
+   "poligono": [
+    [
+     8615,
+     1823
+    ],
+    [
+     8662,
+     1772
+    ],
+    [
+     8820,
+     1929
+    ],
+    [
+     8769,
+     1977
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h43o",
+   "poligono": [
+    [
+     8489,
+     1623
+    ],
+    [
+     8816,
+     1218
+    ],
+    [
+     9200,
+     1575
+    ],
+    [
+     8820,
+     1929
+    ],
+    [
+     8662,
+     1772
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h43i",
+   "poligono": [
+    [
+     7849,
+     2417
+    ],
+    [
+     8175,
+     2012
+    ],
+    [
+     8322,
+     2139
+    ],
+    [
+     8454,
+     2271
+    ],
+    [
+     8074,
+     2625
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t44",
+   "poligono": [
+    [
+     8506,
+     2223
+    ],
+    [
+     8769,
+     1977
+    ],
+    [
+     8908,
+     2138
+    ],
+    [
+     9030,
+     2305
+    ],
+    [
+     8731,
+     2505
+    ],
+    [
+     8626,
+     2362
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k44_0i",
+   "poligono": [
+    [
+     8454,
+     2271
+    ],
+    [
+     8506,
+     2223
+    ],
+    [
+     8626,
+     2362
+    ],
+    [
+     8571,
+     2406
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k44_0o",
+   "poligono": [
+    [
+     8769,
+     1977
+    ],
+    [
+     8820,
+     1929
+    ],
+    [
+     8962,
+     2094
+    ],
+    [
+     8908,
+     2138
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k44_1i",
+   "poligono": [
+    [
+     8571,
+     2406
+    ],
+    [
+     8626,
+     2362
+    ],
+    [
+     8731,
+     2505
+    ],
+    [
+     8673,
+     2544
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k44_1o",
+   "poligono": [
+    [
+     8908,
+     2138
+    ],
+    [
+     8962,
+     2094
+    ],
+    [
+     9088,
+     2266
+    ],
+    [
+     9030,
+     2305
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h44o",
+   "poligono": [
+    [
+     8820,
+     1929
+    ],
+    [
+     9200,
+     1575
+    ],
+    [
+     9520,
+     1977
+    ],
+    [
+     9088,
+     2266
+    ],
+    [
+     8962,
+     2094
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h44i",
+   "poligono": [
+    [
+     8074,
+     2625
+    ],
+    [
+     8454,
+     2271
+    ],
+    [
+     8571,
+     2406
+    ],
+    [
+     8673,
+     2544
+    ],
+    [
+     8240,
+     2833
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t45",
+   "poligono": [
+    [
+     8731,
+     2505
+    ],
+    [
+     9030,
+     2305
+    ],
+    [
+     9135,
+     2478
+    ],
+    [
+     9222,
+     2656
+    ],
+    [
+     8892,
+     2799
+    ],
+    [
+     8819,
+     2651
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k45_0i",
+   "poligono": [
+    [
+     8673,
+     2544
+    ],
+    [
+     8731,
+     2505
+    ],
+    [
+     8819,
+     2651
+    ],
+    [
+     8758,
+     2684
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k45_0o",
+   "poligono": [
+    [
+     9030,
+     2305
+    ],
+    [
+     9088,
+     2266
+    ],
+    [
+     9196,
+     2444
+    ],
+    [
+     9135,
+     2478
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k45_1i",
+   "poligono": [
+    [
+     8758,
+     2684
+    ],
+    [
+     8819,
+     2651
+    ],
+    [
+     8892,
+     2799
+    ],
+    [
+     8827,
+     2826
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k45_1o",
+   "poligono": [
+    [
+     9135,
+     2478
+    ],
+    [
+     9196,
+     2444
+    ],
+    [
+     9286,
+     2628
+    ],
+    [
+     9222,
+     2656
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h45o",
+   "poligono": [
+    [
+     9088,
+     2266
+    ],
+    [
+     9520,
+     1977
+    ],
+    [
+     9764,
+     2421
+    ],
+    [
+     9286,
+     2628
+    ],
+    [
+     9196,
+     2444
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h45i",
+   "poligono": [
+    [
+     8240,
+     2833
+    ],
+    [
+     8673,
+     2544
+    ],
+    [
+     8758,
+     2684
+    ],
+    [
+     8827,
+     2826
+    ],
+    [
+     8350,
+     3033
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t46",
+   "poligono": [
+    [
+     8892,
+     2799
+    ],
+    [
+     9222,
+     2656
+    ],
+    [
+     9291,
+     2838
+    ],
+    [
+     9340,
+     3023
+    ],
+    [
+     8988,
+     3098
+    ],
+    [
+     8948,
+     2948
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8b8b8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k46_0i",
+   "poligono": [
+    [
+     8827,
+     2826
+    ],
+    [
+     8892,
+     2799
+    ],
+    [
+     8948,
+     2948
+    ],
+    [
+     8881,
+     2969
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k46_0o",
+   "poligono": [
+    [
+     9222,
+     2656
+    ],
+    [
+     9286,
+     2628
+    ],
+    [
+     9357,
+     2816
+    ],
+    [
+     9291,
+     2838
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k46_1i",
+   "poligono": [
+    [
+     8881,
+     2969
+    ],
+    [
+     8948,
+     2948
+    ],
+    [
+     8988,
+     3098
+    ],
+    [
+     8920,
+     3113
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k46_1o",
+   "poligono": [
+    [
+     9291,
+     2838
+    ],
+    [
+     9357,
+     2816
+    ],
+    [
+     9409,
+     3009
+    ],
+    [
+     9340,
+     3023
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h46o",
+   "poligono": [
+    [
+     9286,
+     2628
+    ],
+    [
+     9764,
+     2421
+    ],
+    [
+     9917,
+     2900
+    ],
+    [
+     9409,
+     3009
+    ],
+    [
+     9357,
+     2816
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h46i",
+   "poligono": [
+    [
+     8350,
+     3033
+    ],
+    [
+     8827,
+     2826
+    ],
+    [
+     8881,
+     2969
+    ],
+    [
+     8920,
+     3113
+    ],
+    [
+     8411,
+     3221
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "t47",
+   "poligono": [
+    [
+     8988,
+     3098
+    ],
+    [
+     9340,
+     3023
+    ],
+    [
+     9370,
+     3211
+    ],
+    [
+     9380,
+     3400
+    ],
+    [
+     9020,
+     3400
+    ],
+    [
+     9012,
+     3249
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#a8a8a8",
+   "tex": {
+    "suelo": "asfalto",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k47_0i",
+   "poligono": [
+    [
+     8920,
+     3113
+    ],
+    [
+     8988,
+     3098
+    ],
+    [
+     9012,
+     3249
+    ],
+    [
+     8942,
+     3256
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k47_0o",
+   "poligono": [
+    [
+     9340,
+     3023
+    ],
+    [
+     9409,
+     3009
+    ],
+    [
+     9440,
+     3204
+    ],
+    [
+     9370,
+     3211
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#d01010",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k47_1i",
+   "poligono": [
+    [
+     8942,
+     3256
+    ],
+    [
+     9012,
+     3249
+    ],
+    [
+     9020,
+     3400
+    ],
+    [
+     8950,
+     3400
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "k47_1o",
+   "poligono": [
+    [
+     9370,
+     3211
+    ],
+    [
+     9440,
+     3204
+    ],
+    [
+     9450,
+     3400
+    ],
+    [
+     9380,
+     3400
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#ffffff",
+   "tex": {
+    "suelo": "piano",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h47o",
+   "poligono": [
+    [
+     9409,
+     3009
+    ],
+    [
+     9917,
+     2900
+    ],
+    [
+     9970,
+     3400
+    ],
+    [
+     9450,
+     3400
+    ],
+    [
+     9440,
+     3204
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  },
+  {
+   "id": "h47i",
+   "poligono": [
+    [
+     8411,
+     3221
+    ],
+    [
+     8920,
+     3113
+    ],
+    [
+     8942,
+     3256
+    ],
+    [
+     8950,
+     3400
+    ],
+    [
+     8430,
+     3400
+    ]
+   ],
+   "suelo": 0,
+   "abierta": true,
+   "luz": 255,
+   "techo": 60,
+   "tinte": "#b8c8a8",
+   "tex": {
+    "suelo": "cesped",
+    "pared": "hormigon",
+    "techo": "metal"
+   }
+  }
+ ],
+ "inicio": {
+  "x": 9258,
+  "y": 3100,
+  "yaw": -0.464
+ },
+ "carrera": {
+  "vueltas": 3,
+  "puntos": [
+   {
+    "x": 9200,
+    "y": 3400,
+    "r": 420
+   },
+   {
+    "x": 8637,
+    "y": 4700,
+    "r": 420
+   },
+   {
+    "x": 7100,
+    "y": 5652,
+    "r": 420
+   },
+   {
+    "x": 5000,
+    "y": 6000,
+    "r": 420
+   },
+   {
+    "x": 2900,
+    "y": 5652,
+    "r": 420
+   },
+   {
+    "x": 1363,
+    "y": 4700,
+    "r": 420
+   },
+   {
+    "x": 800,
+    "y": 3400,
+    "r": 420
+   },
+   {
+    "x": 1363,
+    "y": 2100,
+    "r": 420
+   },
+   {
+    "x": 2900,
+    "y": 1148,
+    "r": 420
+   },
+   {
+    "x": 5000,
+    "y": 800,
+    "r": 420
+   },
+   {
+    "x": 7100,
+    "y": 1148,
+    "r": 420
+   },
+   {
+    "x": 8637,
+    "y": 2100,
+    "r": 420
+   }
+  ],
+  "ruta": [
+   [
+    9200,
+    3400
+   ],
+   [
+    9191,
+    3570
+   ],
+   [
+    9164,
+    3739
+   ],
+   [
+    9119,
+    3907
+   ],
+   [
+    9057,
+    4073
+   ],
+   [
+    8977,
+    4236
+   ],
+   [
+    8880,
+    4395
+   ],
+   [
+    8767,
+    4550
+   ],
+   [
+    8637,
+    4700
+   ],
+   [
+    8492,
+    4844
+   ],
+   [
+    8332,
+    4983
+   ],
+   [
+    8158,
+    5114
+   ],
+   [
+    7970,
+    5238
+   ],
+   [
+    7769,
+    5355
+   ],
+   [
+    7557,
+    5463
+   ],
+   [
+    7333,
+    5562
+   ],
+   [
+    7100,
+    5652
+   ],
+   [
+    6858,
+    5732
+   ],
+   [
+    6607,
+    5802
+   ],
+   [
+    6350,
+    5862
+   ],
+   [
+    6087,
+    5911
+   ],
+   [
+    5819,
+    5950
+   ],
+   [
+    5548,
+    5978
+   ],
+   [
+    5275,
+    5994
+   ],
+   [
+    5000,
+    6000
+   ],
+   [
+    4725,
+    5994
+   ],
+   [
+    4452,
+    5978
+   ],
+   [
+    4181,
+    5950
+   ],
+   [
+    3913,
+    5911
+   ],
+   [
+    3650,
+    5862
+   ],
+   [
+    3393,
+    5802
+   ],
+   [
+    3142,
+    5732
+   ],
+   [
+    2900,
+    5652
+   ],
+   [
+    2667,
+    5562
+   ],
+   [
+    2443,
+    5463
+   ],
+   [
+    2231,
+    5355
+   ],
+   [
+    2030,
+    5238
+   ],
+   [
+    1842,
+    5114
+   ],
+   [
+    1668,
+    4983
+   ],
+   [
+    1508,
+    4844
+   ],
+   [
+    1363,
+    4700
+   ],
+   [
+    1233,
+    4550
+   ],
+   [
+    1120,
+    4395
+   ],
+   [
+    1023,
+    4236
+   ],
+   [
+    943,
+    4073
+   ],
+   [
+    881,
+    3907
+   ],
+   [
+    836,
+    3739
+   ],
+   [
+    809,
+    3570
+   ],
+   [
+    800,
+    3400
+   ],
+   [
+    809,
+    3230
+   ],
+   [
+    836,
+    3061
+   ],
+   [
+    881,
+    2893
+   ],
+   [
+    943,
+    2727
+   ],
+   [
+    1023,
+    2564
+   ],
+   [
+    1120,
+    2405
+   ],
+   [
+    1233,
+    2250
+   ],
+   [
+    1363,
+    2100
+   ],
+   [
+    1508,
+    1956
+   ],
+   [
+    1668,
+    1817
+   ],
+   [
+    1842,
+    1686
+   ],
+   [
+    2030,
+    1562
+   ],
+   [
+    2231,
+    1445
+   ],
+   [
+    2443,
+    1337
+   ],
+   [
+    2667,
+    1238
+   ],
+   [
+    2900,
+    1148
+   ],
+   [
+    3142,
+    1068
+   ],
+   [
+    3393,
+    998
+   ],
+   [
+    3650,
+    938
+   ],
+   [
+    3913,
+    889
+   ],
+   [
+    4181,
+    850
+   ],
+   [
+    4452,
+    822
+   ],
+   [
+    4725,
+    806
+   ],
+   [
+    5000,
+    800
+   ],
+   [
+    5275,
+    806
+   ],
+   [
+    5548,
+    822
+   ],
+   [
+    5819,
+    850
+   ],
+   [
+    6087,
+    889
+   ],
+   [
+    6350,
+    938
+   ],
+   [
+    6607,
+    998
+   ],
+   [
+    6858,
+    1068
+   ],
+   [
+    7100,
+    1148
+   ],
+   [
+    7333,
+    1238
+   ],
+   [
+    7557,
+    1337
+   ],
+   [
+    7769,
+    1445
+   ],
+   [
+    7970,
+    1562
+   ],
+   [
+    8158,
+    1686
+   ],
+   [
+    8332,
+    1817
+   ],
+   [
+    8492,
+    1956
+   ],
+   [
+    8637,
+    2100
+   ],
+   [
+    8767,
+    2250
+   ],
+   [
+    8880,
+    2405
+   ],
+   [
+    8977,
+    2564
+   ],
+   [
+    9057,
+    2727
+   ],
+   [
+    9119,
+    2893
+   ],
+   [
+    9164,
+    3061
+   ],
+   [
+    9191,
+    3230
+   ]
+  ],
+  "parrilla": [
+   {
+    "x": 9110,
+    "y": 3277,
+    "yaw": 0
+   },
+   {
+    "x": 9279,
+    "y": 3263,
+    "yaw": -0.322
+   },
+   {
+    "x": 9091,
+    "y": 3130,
+    "yaw": 0
+   },
+   {
+    "x": 9258,
+    "y": 3100,
+    "yaw": -0.464
+   },
+   {
+    "x": 9058,
+    "y": 2983,
+    "yaw": 0
+   },
+   {
+    "x": 9221,
+    "y": 2937,
+    "yaw": -0.322
+   }
+  ],
+  "cajas": [
+   {
+    "x": 8396,
+    "y": 4757
+   },
+   {
+    "x": 8484,
+    "y": 4852
+   },
+   {
+    "x": 8572,
+    "y": 4948
+   },
+   {
+    "x": 5789,
+    "y": 5823
+   },
+   {
+    "x": 5804,
+    "y": 5952
+   },
+   {
+    "x": 5820,
+    "y": 6081
+   },
+   {
+    "x": 2704,
+    "y": 5437
+   },
+   {
+    "x": 2654,
+    "y": 5557
+   },
+   {
+    "x": 2604,
+    "y": 5677
+   },
+   {
+    "x": 1002,
+    "y": 3859
+   },
+   {
+    "x": 878,
+    "y": 3898
+   },
+   {
+    "x": 754,
+    "y": 3937
+   },
+   {
+    "x": 1604,
+    "y": 2043
+   },
+   {
+    "x": 1516,
+    "y": 1948
+   },
+   {
+    "x": 1428,
+    "y": 1852
+   },
+   {
+    "x": 4211,
+    "y": 977
+   },
+   {
+    "x": 4196,
+    "y": 848
+   },
+   {
+    "x": 4180,
+    "y": 719
+   },
+   {
+    "x": 7296,
+    "y": 1363
+   },
+   {
+    "x": 7346,
+    "y": 1243
+   },
+   {
+    "x": 7396,
+    "y": 1123
+   },
+   {
+    "x": 8998,
+    "y": 2941
+   },
+   {
+    "x": 9122,
+    "y": 2902
+   },
+   {
+    "x": 9246,
+    "y": 2863
+   }
+  ],
+  "jugador": 3,
+  "rivales": 5,
+  "modelos": [
+   "race",
+   "race-future",
+   "hatchback-sports",
+   "sedan-sports",
+   "taxi",
+   "police"
+  ]
+ }
+}

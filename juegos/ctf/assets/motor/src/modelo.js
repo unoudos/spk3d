@@ -17,13 +17,14 @@ const carga = (letra) => { if (!cache.has(letra)) cache.set(letra, cargador.load
 const ESCALA = 27;                                              // el modelo mide ~2.3 unidades; el juego usa ~60
 
 export class ModeloGLB {
-  constructor(letra = "a", escala = 1) {
+  constructor(letra = "a", escala = 1, color = null) {
+    this.color = color;
     this.loc = new Locomocion(); this.grupo = new THREE.Group(); this.estado = "quieto"; this.listo = false; this.escala = escala; this.t = 0; this.act = {}; this.actual = null;
     carga(letra).then((gltf) => this.monta(gltf)).catch((e) => console.warn("modelo no cargado:", e.message));
   }
   monta(gltf) {
     const m = clone(gltf.scene); m.scale.setScalar(ESCALA * this.escala); m.rotation.y = Math.PI;       // el modelo mira a +z; el juego a -z
-    m.traverse((o) => { if (o.isMesh) { const t = o.material.map; if (t) { t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; } o.material = new THREE.MeshBasicMaterial({ map: t, color: 0xffffff }); } });
+    m.traverse((o) => { if (o.isMesh) { const t = o.material.map; if (t) { t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; } o.material = new THREE.MeshBasicMaterial({ map: t, color: this.color || 0xffffff }); } });
     this.modelo = m; this.grupo.add(m);
     this.parte = {}; m.traverse((o) => { if (["leg-left", "leg-right", "arm-left", "arm-right", "torso", "head", "root"].includes(o.name)) this.parte[o.name] = o; });
     this.mixer = new THREE.AnimationMixer(m);
@@ -64,5 +65,5 @@ export function creaFigura(ap = {}) {
   if (ap && ap.modelo === "humano") return new FiguraHumano(ap);
   if (ap && ap.modelo === "soldado") return new Soldado(ap.color || "#c24b3a", ap.escala || 1, ap);
   const m = ap && typeof ap.modelo === "string" && ap.modelo.match(/^kenney:([a-r])$/);
-  return m ? new ModeloGLB(m[1], ap.escala || 1) : new Muneco(ap);
+  return m ? new ModeloGLB(m[1], ap.escala || 1, ap.color) : new Muneco(ap);
 }

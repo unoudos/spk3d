@@ -11,16 +11,17 @@ import { Juego } from "./juego.js";
 import { luchar } from "./batalla_ui.js";
 import { Carrera, OBJETOS } from "./carrera.js";
 import { Red } from "./red.js";
+import { PartidaCtf } from "./red_ctf.js";
 import { punteria } from "./camara.js";
 
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search);
 const BASE = ASSETS, CFG = window.SPK3D || {};                         // todo el juego vive en su carpeta assets/ (mapas, scripts, tex, modelos y una copia del motor)
-const vista = new Vista($("c"), BASE), ent = new Entrada($("c")), son = new Sonido(), s3 = new Sonido3D(son); globalThis.__spk = { son, s3, get j() { return j; }, get juego() { return juego; }, get mundo() { return mundo; }, get estado() { return estadoJuego; } };   // __spk: para depurar y probar desde la consola o un test
+const vista = new Vista($("c"), BASE), ent = new Entrada($("c")), son = new Sonido(), s3 = new Sonido3D(son); globalThis.__spk = { son, s3, get j() { return j; }, get juego() { return juego; }, get mundo() { return mundo; }, get estado() { return estadoJuego; }, get partida() { return partida; }, get c() { return c; } };   // __spk: para depurar y probar desde la consola o un test
 let yaw = 0, pitch = 0, aimYaw = 0, previo = performance.now();
 const cache = new Map();                                              // url → Promise<mapa json> (precarga)
 const COPA = ["circuito", "circuito2", "circuito3", "circuito4"], PTS = [10, 8, 6, 5, 4, 3];   // copa: los circuitos van uno tras otro y se suman puntos por posición
 let copa = {}, copaDado = false;
-let luchando = false, juego = null, dlgAbierto = null, mundo, mapa, j, c, estado = null, cr = null, red = null, iaOn = true, sala = Q.get("sala"), jugadoresSala = [], anfitrion = 0, tEnvio = 0, errRed = "", fuPrev = false, fovCr = 0, cargando = false, nombreMapa = "", toast = 0, podTxt = "", pasoActivo = null, ultimoPaso = 0, empezado = false;
+let luchando = false, juego = null, dlgAbierto = null, mundo, mapa, j, c, estado = null, cr = null, red = null, iaOn = true, sala = Q.get("sala"), jugadoresSala = [], partida = null, anfitrion = 0, tEnvio = 0, errRed = "", fuPrev = false, fovCr = 0, cargando = false, nombreMapa = "", toast = 0, podTxt = "", pasoActivo = null, ultimoPaso = 0, empezado = false;
 
 // ─ estado del juego (variables e inventario): persiste entre mapas y sesiones
 const CLAVE = "spk3d_nuevo_estado"; let estadoJuego = {}; try { if (!Q.get("borrar")) estadoJuego = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {}
@@ -31,19 +32,19 @@ setInterval(() => { if (juego && juego.sucio) { juego.sucio = false; guarda(); }
 $("c").tabIndex = -1; $("dialogo").tabIndex = -1;
 function recuperaFoco() { try { window.focus(); const d = $("dialogo"); (d.style.display !== "none" ? d : $("c")).focus({ preventScroll: true }); ent.reiniciaGiro(); } catch (e) {} }
 addEventListener("blur", () => setTimeout(recuperaFoco, 60)); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(recuperaFoco, 60); });
-let tuvoBloqueo = false;   // el ratón estaba capturado cuando salió el cartel → se vuelve a capturar al cerrarlo
-function cierraCartel() { dlgAbierto = null; caja.style.display = "none"; ent.reiniciaGiro(); try { window.focus(); $("c").focus({ preventScroll: true }); if (tuvoBloqueo && ent.bloquea && !document.pointerLockElement) { const p = $("c").requestPointerLock && $("c").requestPointerLock(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} tuvoBloqueo = false; }
+// Un cartel no quita el ratón ni el foco al juego: se sigue jugando y se cierra solo (o antes, con E o tocándolo). Las preguntas esperan una tecla 1-4.
+function cierraCartel() { clearTimeout(dlgAbierto?.reloj); dlgAbierto = null; caja.style.display = "none"; ent.reiniciaGiro(); }
 const caja = $("dialogo"), avanza = () => { if (dlgAbierto && !dlgAbierto.opciones) { const r = dlgAbierto.res; cierraCartel(); r(); } };
 caja.addEventListener("click", avanza);
 function muestra(texto, quien, opciones) {
   return new Promise((res) => {
-    if (document.pointerLockElement) { tuvoBloqueo = true; document.exitPointerLock(); } $("dq").textContent = quien || ""; $("dt").textContent = texto; const box = $("dop"); box.innerHTML = ""; let h = $("dh"); if (!h) { h = document.createElement("div"); h.id = "dh"; h.style.cssText = "text-align:right;font-size:14px;color:#8cc8ff;opacity:.85;margin-top:6px"; caja.appendChild(h); } h.textContent = opciones ? `1-${Math.min(opciones.length, 4)} · elegir` : "E · salir"; h.style.display = "block"; caja.style.display = "block"; recuperaFoco();
+    $("dq").textContent = quien || ""; $("dt").textContent = texto; const box = $("dop"); box.innerHTML = ""; let h = $("dh"); if (!h) { h = document.createElement("div"); h.id = "dh"; h.style.cssText = "text-align:right;font-size:14px;color:#8cc8ff;opacity:.85;margin-top:6px"; caja.appendChild(h); } h.textContent = opciones ? `1-${Math.min(opciones.length, 4)} · elegir` : "E · salir"; h.style.display = "block"; caja.style.display = "block";
     if (opciones) { dlgAbierto = { opciones: true, res }; opciones.forEach((o, i) => { const b = document.createElement("button"); b.textContent = `${i + 1}. ${o}`; b.className = "s"; b.onclick = (ev) => { ev.stopPropagation(); fin(i); }; box.appendChild(b); }); dlgAbierto.fin = fin; }
-    else dlgAbierto = { res };
+    else dlgAbierto = { res, reloj: setTimeout(avanza, Math.min(12000, 3000 + String(texto).length * 55)) };
     function fin(i) { cierraCartel(); res(i); }
   });
 }
-const host = { get mundo() { return mundo; }, get j() { return j; }, get c() { return c; }, decir: (t, q) => muestra(t, q), elegir: (p, o, q) => muestra(p, q, o), aviso: (t) => aviso(t), sonido: (k) => son.suena(k), sonido3d: (n, x, y, z, v) => s3.suena(n, x, y, z, v), sonidoAmbiente: (n, v) => s3.ambiente(n, v), irA: (m, x, y, ef) => irA({ destino: m, efecto: ef, llegada: x === undefined ? undefined : { x, y, yaw: 0 } }), error: (m) => aviso("⚠ " + m),
+const host = { get mundo() { return mundo; }, get j() { return j; }, get c() { return c; }, decir: (t, q) => muestra(t, q), elegir: (p, o, q) => muestra(p, q, o), aviso: (t) => aviso(t), susto: (n) => evento("dano", { n }), animar: (q, clip, ts) => vista.animar(q, clip, ts), sonido: (k) => son.suena(k), sonido3d: (n, x, y, z, v) => s3.suena(n, x, y, z, v), sonidoAmbiente: (n, v) => s3.ambiente(n, v), irA: (m, x, y, ef) => irA({ destino: m, efecto: ef, llegada: x === undefined ? undefined : { x, y, yaw: 0 } }), error: (m) => aviso("⚠ " + m),
   batalla: async (id) => { const def = typeof id === "string" ? (mapa.batallas || {})[id] : id; if (!def) throw new Error(`no existe la batalla "${id}" en este mapa`); luchando = true; try { const r = await luchar(def, estadoJuego.grupo, estadoJuego.inv, son); juego.sucio = true; return r.estado; } finally { luchando = false; } } };
 const mapaUrl = (n) => new URL(n.endsWith(".json") ? n : `mapas/${n}.json`, BASE).href;
 const pide = (n) => { if (n === "_editor") return Promise.resolve(JSON.parse(localStorage.getItem("spk3d_mapa_editor") || "{}")); const u = mapaUrl(n); if (!cache.has(u)) cache.set(u, fetch(u).then((r) => { if (!r.ok) throw new Error(`no se pudo cargar ${u}`); return r.json(); })); return cache.get(u); };
@@ -74,9 +75,9 @@ async function cargarMapa(nombre, llegada, previo) {
   copaDado = false;
   cargando = true; const m = await pide(nombre); mapa = m; nombreMapa = nombre;
   mundo = new Mundo(m); const ini = llegada || m.inicio || { x: 0, y: 0, yaw: 0 };
-  j = nuevoJugador(ini.x, ini.y, 0, ini.yaw || 0); j.z = mundo.suelo(ini.x, ini.y) ?? 0; j.suelo = true;
+  j = nuevoJugador(ini.x, ini.y, 0, ini.yaw || 0); j.z = mundo.suelo(ini.x, ini.y) ?? 0; j.suelo = true; if (camaraBase() === "fija") yaw = j.yaw;
   if (Q.has('x')) { j.x = +Q.get('x'); j.y = +Q.get('y'); j.yaw = +(Q.get('yaw') || 0); j.z = mundo.suelo(j.x, j.y) ?? 0; yaw = j.yaw; pitch = +(Q.get('pitch') || 0); }   // depuración: ?x=&y=&yaw=&pitch=
-  c = new Combate(mundo, j, evento); if (mundo.cfg.combate) c.cargar(m.objetos || [], m.puntos || [], { modo: m.mundo?.modo, equipo: m.mundo?.equipo, banderas: m.banderas, ruta: m.ruta }); else c.puntos = [{ x: ini.x, y: ini.y }];
+  c = new Combate(mundo, j, evento); c.cuerpos = () => juego?.rig; if (mundo.cfg.combate) c.cargar(m.objetos || [], m.puntos || [], { modo: m.mundo?.modo, equipo: m.mundo?.equipo, banderas: m.banderas, ruta: m.ruta }); else c.puntos = [{ x: ini.x, y: ini.y }];
   if (previo) c.importar(previo);
   juego = new Juego(host, estadoJuego); estadoJuego = juego.e; juego.cargarMapa(m);
   for (const s of m.scripts || []) { try { const r = await fetch(new URL(`mapas/${s}`, BASE).href); if (!r.ok) throw new Error("no se encuentra " + s); juego.ejecuta(await r.text(), s); } catch (e) { aviso("⚠ " + e.message); } }
@@ -98,13 +99,21 @@ async function irA(p) {                                               // cambio 
 
 // ─ botón (y tecla V) para cambiar entre primera y tercera persona; se recuerda
 let camPref = null; try { if (!Q.get("camara")) camPref = localStorage.getItem("spk3d_camara"); } catch (e) {}
+let alHombro = false;                                     // en mapas de cámaras fijas, la V pasa a verlo al hombro
+const camaraBase = () => (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";
+function camaraFija() {                                   // la cámara de la sala donde está el jugador (en una puerta se mantiene la anterior)
+  const i = mundo.salaEn(j.x, j.y), id = i >= 0 ? mundo.salas[i].id : null, c2 = (mapa.camaras || []).find((q) => q.modo === "fija" && q.sala === id);
+  if (c2) vista.fija = c2; else if (!(mapa.camaras || []).includes(vista.fija)) vista.fija = (mapa.camaras || []).find((q) => q.modo === "fija") || null;
+  return vista.fija;
+}
 const bCam = document.createElement("button"); bCam.style.cssText = "position:fixed;left:10px;top:82px;z-index:5;display:none;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font:600 14px system-ui"; document.body.appendChild(bCam);
-function cambiaCamara() { if (!mundo) return; const m = camaraEn(); if (m !== "primera" && m !== "tercera") return; camPref = m === "primera" ? "tercera" : "primera"; try { localStorage.setItem("spk3d_camara", camPref); } catch (e) {} bCam.blur(); }
+function cambiaCamara() { if (!mundo) return; if (camaraBase() === "fija") { alHombro = !alHombro; bCam.blur(); return; } const m = camaraEn(); if (m !== "primera" && m !== "tercera") return; camPref = m === "primera" ? "tercera" : "primera"; try { localStorage.setItem("spk3d_camara", camPref); } catch (e) {} bCam.blur(); }
 bCam.onclick = cambiaCamara; addEventListener("keydown", (e) => { if (e.code === "KeyV" && !e.repeat) cambiaCamara(); });
-function rotuloCamara(m) { const on = empezado && !cr && (m === "primera" || m === "tercera"), t = m === "primera" ? "👁 1ª persona" : "🧍 3ª persona"; bCam.style.display = on ? "block" : "none"; if (on && bCam.textContent !== t) bCam.textContent = t; }
+function rotuloCamara(m) { const on = empezado && !cr && !partida?.mirando && (m === "primera" || m === "tercera" || m === "fija"), t = m === "primera" ? "👁 1ª persona" : m === "fija" ? "🎥 Cámara fija" : "🧍 3ª persona"; bCam.style.display = on ? "block" : "none"; if (on && bCam.textContent !== t) bCam.textContent = t; }
 
 function camaraEn() {
-  for (const z of mapa.camaras || []) if (Math.hypot(j.x - z.x, j.y - z.y) < z.radio) return z.modo;
+  if (camaraBase() === "fija") return !alHombro && camaraFija() ? "fija" : "tercera";
+  for (const z of mapa.camaras || []) if (z.radio && Math.hypot(j.x - z.x, j.y - z.y) < z.radio) return z.modo;
   const base = (mundo.cfg.camara === "coche" ? null : Q.get("camara")) || mundo.cfg.camara || "primera";
   if (camPref && (base === "primera" || base === "tercera")) return camPref;      // elegida con el botón o la V
   return base;   /* en carreras la cámara es siempre la del coche: forzar "tercera" dibujaba además el muñeco a pie */
@@ -123,9 +132,11 @@ function frame(ahora) {
   requestAnimationFrame(frame); let dt = Math.min(0.05, (ahora - previo) / 1000); previo = ahora; if (!mundo || cargando || luchando) { return; }
   const I = ent.lee(), modo = camaraEn(); vista.modo = modo; rotuloCamara(modo); const vivo = c.muerto <= 0, directa = modo === "primera" || modo === "tercera";
   if (!empezado) { vista.actualiza(0, j, c); vista.dibuja(); return; }
+  if (partida && (!partida.listo || partida.mirando)) { partida.espera(dt, I); vista.actualiza(dt, j, c); vista.dibuja(); hud(dt); return; }
   // ─ mirada / movimiento según la cámara
   let f = 0, s = 0, inpYaw;
   if (modo === "coche") { f = I.my; s = I.mx; inpYaw = yaw = j.yaw; pitch = 0; }                      // coche: izquierda = volante + acelerador; salto = freno de mano; usar = recolocar
+  else if (modo === "fija") { const gira = Math.max(-1, Math.min(1, I.mx + (ent.k.has("ArrowRight") ? 1 : 0) - (ent.k.has("ArrowLeft") ? 1 : 0))); yaw -= gira * 2.6 * dt + I.dx; inpYaw = aimYaw = yaw; pitch = 0; f = I.my < 0 ? I.my * 0.65 : I.my; s = 0; }   // controles de tanque: ← → giran, ↑ ↓ avanzan
   else if (directa) { yaw -= I.dx; pitch = Math.max(-1.45, Math.min(1.45, pitch - I.dy)); if ((ent.tactil || ent.gyro) && vivo && mundo.cfg.combate) { const r = c.ayuda(yaw, pitch, dt, I.fuego); yaw = r.yaw; pitch = r.pitch; } aimYaw = yaw; inpYaw = yaw; f = I.my; s = I.mx; }
   else {
     const ya = modo === "isometrica" ? vista.yawIso() : 0;       // "arriba" en pantalla = dirección de la vista sobre el suelo
@@ -135,24 +146,26 @@ function frame(ahora) {
     else { const pt = vista.apunta(I.ptr.x, I.ptr.y, j.z + 28); if (pt) { const dx = pt.x - j.x, dy = pt.y - j.y; if (Math.hypot(dx, dy) > 20) aimYaw = Math.atan2(-dx, dy); } else if (wx || wy) aimYaw = Math.atan2(-wx, wy); }
     inpYaw = aimYaw; pitch = 0; f = wx * -Math.sin(inpYaw) + wy * Math.cos(inpYaw); s = wx * Math.cos(inpYaw) + wy * Math.sin(inpYaw);
   }
-  const hablando = !!dlgAbierto || (juego && juego.hablando); if (!vivo || hablando) { f = s = 0; }
-  if (!dlgAbierto && I.tecla !== null && ORDEN[I.tecla]) c.elige(ORDEN[I.tecla]); if (I.arma) c.cicla(I.arma > 0 ? 1 : -1);
-  if (dlgAbierto) { if (I.usa || I.pulso) { if (dlgAbierto.opciones) {} else avanza(); } if (dlgAbierto && dlgAbierto.opciones && I.tecla !== null && I.tecla < 4) dlgAbierto.fin(I.tecla); I.fuego = false; I.pulso = false; I.salto = false; I.tecla = null; }
+  const preguntando = !!dlgAbierto?.opciones, hablando = preguntando || (juego && juego.hablando); if (!vivo || hablando) { f = s = 0; }
+  if (!preguntando && I.tecla !== null && ORDEN[I.tecla]) c.elige(ORDEN[I.tecla]); if (I.arma) c.cicla(I.arma > 0 ? 1 : -1);
+  if (preguntando) { if (I.tecla !== null && I.tecla < 4) dlgAbierto.fin(I.tecla); I.fuego = false; I.pulso = false; I.salto = false; I.tecla = null; }
+  else if (dlgAbierto && (I.usa || (juego?.hablando && I.pulso))) { avanza(); I.fuego = false; I.pulso = false; I.salto = false; }
   else if (I.usa && cr) { if (cr.estado === "fin") { const sig = siguiente(); if (!red) { aviso(sig.aviso); cargarMapa(sig.mapa); } else if (red.yo === anfitrion) { aviso(sig.aviso); red.envia({ t: "lobby", mapa: sig.mapa }); } else aviso("Espera al anfitrión para otra carrera"); } else cr.reaparece(cr.jugador); }
   else if (I.usa && juego && juego.cercano(j)) juego.hablar(j);
   if (I.vuela && mundo.cfg.vuelo) { j.vuela = !j.vuela; j.suelo = false; }
   if (cr && red) { tEnvio -= dt; if (tEnvio <= 0) { tEnvio = 0.05; red.envia({ t: "est", ...cr.paquete() }); if (red.yo === anfitrion && cr.hayIA()) red.envia({ t: "ia", cs: cr.paqueteIA() }); } }
-  if (cr) { const fu = !!I.fuego || ent.k.has("KeyF"); cr.actualiza(dt, { f, s, salto: I.salto && !hablando, velMul: 1, item: fu && !fuPrev }); fuPrev = fu; } else paso(j, mundo, { f, s, yaw: inpYaw, pitch, salto: I.salto && vivo && !hablando, pulso: I.pulso && vivo && !hablando, pison: I.baja, subir: I.sube, esq: I.esq, velMul: c.pod.velocidad > 0 ? 1.4 : 1, cuerpo: modo === "tercera", apunta: !!I.fuego }, dt, (k, v) => { if (k === "salto" || k === "salto2") son.suena("salto"); else if (k === "esquiva") { son.suena("salto"); vista.esquiva?.(); } else if (k === "aterrizar" && v > 300) son.suena("aterrizar"); });
+  if (cr) { const fu = !!I.fuego || ent.k.has("KeyF"); cr.actualiza(dt, { f, s, salto: I.salto && !hablando, velMul: 1, item: fu && !fuPrev }); fuPrev = fu; } else paso(j, mundo, { f, s, yaw: inpYaw, pitch, salto: I.salto && vivo && !hablando && !mundo.cfg.sinSalto, pulso: I.pulso && vivo && !hablando && !mundo.cfg.sinSalto, pison: I.baja, subir: I.sube, esq: I.esq, velMul: (c.pod.velocidad > 0 ? 1.4 : 1) * (mundo.cfg.velMul || 1), cuerpo: modo === "tercera", apunta: !!I.fuego }, dt, (k, v) => { if (k === "salto" || k === "salto2") son.suena("salto"); else if (k === "esquiva") { son.suena("salto"); vista.esquiva?.(); } else if (k === "aterrizar" && v > 300) son.suena("aterrizar"); });
   j.agacha = !!I.baja && j.suelo;
   s3.actualiza(j, yaw);
-  if (mundo.actualizar(dt, [j])) son.suena("puerta"); juego.actualizar(dt, j);
+  if (mundo.actualizar(dt, [j])) son.suena("puerta"); juego.actualizar(dt, j, !!dlgAbierto?.opciones);
   for (const d of mundo.puertas) if (!d.puerta.manual && d.estado === "cerrada" && j.x > d.minx - 90 && j.x < d.maxx + 90 && j.y > d.miny - 90 && j.y < d.maxy + 90 && Math.abs(j.z - d.suelo) < 80) { mundo.abrir(d.id); son.suena("puerta"); }
   if (j.tTele > 0) j.tTele -= dt;
   { const t = mundo.tele(j, mapa.teletransportes); if (t) { if (t.a.yaw !== undefined) yaw = t.a.yaw; son.suena("pad"); vista.fx("explosion", { x: t.x, y: t.y, z: (mundo.suelo(t.x, t.y) ?? 0) + 30, tam: 0.3 }); vista.fx("explosion", { x: t.a.x, y: t.a.y, z: j.z + 30, tam: 0.3 }); } }
   for (const p of mapa.impulsos || []) if (j.suelo && Math.hypot(j.x - p.x, j.y - p.y) < p.radio) { j.vx = p.v[0]; j.vy = p.v[1]; j.vz = p.v[2]; j.suelo = false; son.suena("pad"); }
   if (mundo.cfg.combate) {
-    if (I.fuego && vivo) { const cp = Math.cos(pitch), a = modo === "tercera" ? punteria(mundo, j, c.ojo(), inpYaw, pitch, c.bots) : { dx: -Math.sin(inpYaw) * cp, dy: Math.cos(inpYaw) * cp, dz: Math.sin(pitch) }; c.disparar(c.t, a); }
-    c.actualizar(dt);
+    if (I.fuego && vivo) { const cp = Math.cos(pitch), a = modo === "tercera" ? punteria(mundo, j, c.ojo(), inpYaw, pitch, juego?.rig ? c.bots.concat(juego.rig.blancos()) : c.bots) : { dx: -Math.sin(inpYaw) * cp, dy: Math.cos(inpYaw) * cp, dz: Math.sin(pitch) }; c.disparar(c.t, a); }
+    if (partida && !partida.soyHost) partida.clientePaso(dt); else c.actualizar(dt);
+    if (partida) partida.envia(dt, yaw);
   } else c.t += dt;
   // ─ pasos entre zonas
   if (performance.now() - ultimoPaso > 1500) for (const p of mapa.pasos || []) if (Math.hypot(j.x - p.x, j.y - p.y) < p.radio && Math.abs(j.z - (p.z ?? j.z)) < 200) {
@@ -239,10 +252,16 @@ function conectaRed() {
 
 async function arranca() {
   const n = Q.get("mapa") || CFG.inicio || "isla"; try { await cargarMapa(n); } catch (e) { $("inicio").querySelector("h1").textContent = "Error: " + e.message; return; }
-  $("boton").disabled = false; $("boton").textContent = sala ? "Entrar en la sala " + sala.toUpperCase() : "Jugar"; requestAnimationFrame(frame); if (sala) conectaRed();
+  $("boton").disabled = false; $("boton").textContent = sala ? "Entrar en la sala " + sala.toUpperCase() : "Jugar"; requestAnimationFrame(frame); if (sala && !enCtf()) conectaRed();
   if (Q.get("auto") === "1") empieza();
 }
-function empieza() { if (empezado) return; empezado = true; const tact = matchMedia("(pointer:coarse)").matches; if (tact) ent.pantallaCompleta(); son.inicia(); s3.carga(); $("inicio").style.display = "none"; if (vista.modo === "primera" || vista.modo === "tercera") !tact && $("c").requestPointerLock && $("c").requestPointerLock(); }
+const enCtf = () => mapa?.mundo?.modo === "ctf";
+function conectaCtf() {
+  partida = new PartidaCtf({ get j() { return j; }, get c() { return c; }, get mapa() { return mapa; }, get mundo() { return mundo; }, vista, ent, evento, aviso, anuncio, son,
+    nuevoCombate() { c = new Combate(mundo, j, evento); c.cargar(mapa.objetos || [], mapa.puntos || [], { modo: "ctf", equipo: mundo.cfg.equipo, banderas: mapa.banderas, ruta: mapa.ruta }); return c; },
+    mira(a) { yaw = a; pitch = 0; } }, { sala, nombre: Q.get("nombre"), srv: Q.get("srv"), mirar: Q.get("mirar") === "1" });
+}
+function empieza() { if (empezado) return; empezado = true; if (sala && enCtf()) conectaCtf(); const tact = matchMedia("(pointer:coarse)").matches; if (tact) ent.pantallaCompleta(); son.inicia(); s3.carga(); $("inicio").style.display = "none"; if (vista.modo === "primera" || vista.modo === "tercera") !tact && $("c").requestPointerLock && $("c").requestPointerLock(); }
 $("boton").onclick = empieza; $("giro").onclick = async () => {
   if (ent.gyro) { ent.desactivaGiro(); $("giro").textContent = "Activar giroscopio (móvil)"; return; }                // segundo toque: lo apaga
   ent.pantallaCompleta(); const ok = await ent.activaGiro(); $("giro").textContent = ok ? "Giroscopio activado (toca para desactivar)" : "Giroscopio no disponible";

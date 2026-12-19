@@ -1,0 +1,16 @@
+#@kt-and
+// Captura la bandera como APK: el juego entero va en assets/juego (copia de juegos/ctf; refrescar con actualizar.cmd).
+// El móvil hace además de servidor: otros en la misma wifi abren http://IP:8080 en el navegador y juegan sin instalar nada.
+import ui
+import time
+
+ui.web("assets/juego/index.html", "Captura la bandera", 800, 450)
+let dir = ui.web_serve("assets/juego", 8080)
+if dir != "" {
+    ui.js("window.spkServidor = '" + dir + "'")
+}
+
+while true {
+    ui.web_next()
+    ui.wait(200)
+}

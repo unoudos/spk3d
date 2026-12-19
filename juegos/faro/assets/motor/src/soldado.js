@@ -115,7 +115,7 @@ export class Soldado {
     }
     this.mixer.update(dt);
     if (this.kit) this.ajustaKit();
-    if (this.armaTipo && !this.muerto) { this.ag.bajaObj = this.estado === "anda" ? 0.35 : this.estado === "corre" ? 0.7 : 0; this.ag.aplica(dt); }   // el arma manda sobre los brazos de la animación
+    if (this.armaTipo && !this.muerto) { this.ag.apunta = e.pitch || 0; this.ag.bajaObj = this.estado === "anda" ? 0.35 : this.estado === "corre" ? 0.7 : 0; this.ag.aplica(dt); }   // el arma manda sobre los brazos de la animación
     this.cae(dt); return this.estado;
   }
 }

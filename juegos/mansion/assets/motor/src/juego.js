@@ -2,11 +2,12 @@
 // Los scripts de un mapa (JS por ahora; Spork después) reciben la API de api() como funciones globales.
 import { grupoInicial } from "./batalla.js";
 import { persigue } from "./persigue.js";
+import { Rigidos } from "./rigidos.js";
 export class Juego {
   // host: { mundo, j, c (combate), decir(texto, quien)→Promise, elegir(pregunta, opciones)→Promise<indice>, aviso(t), irA(mapa, x, y, efecto), sonido(k), error(msg) }
   constructor(host, estado) {
     this.h = host; this.e = estado || {}; this.e.vars ||= {}; this.e.inv ||= {}; this.e.grupo ||= grupoInicial();
-    this.man = { empezar: [], entrar: {}, salir: {}, hablar: {}, recoger: {}, matar: [] }; this.timers = []; this.npcs = []; this.cosas = []; this.zonas = []; this.dentro = new Set();
+    this.man = { empezar: [], entrar: {}, salir: {}, hablar: {}, recoger: {}, matar: [], fotograma: [] }; this.rig = null; this.timers = []; this.npcs = []; this.cosas = []; this.zonas = []; this.dentro = new Set();
     this.ver = 0; this.hablando = false; this.dlg = Promise.resolve(); this.quien = ""; this.sucio = false; this.t = 0;
   }
   cargarMapa(mapa) {
@@ -62,6 +63,15 @@ export class Juego {
       dejarDePerseguir: () => { J.perse = null; },
       susto: (n = 40) => h.susto && h.susto(n),
       animar: (quien, clip, ritmo = 1) => h.animar && h.animar(quien, clip, ritmo),     // animar("jugador", "PickUp_Table")
+      // ─ mover objetos a mano y física (cajas y bolas que caen y se empujan)
+      mover: (id, x, y, alto = 0) => { for (const c of J.cosas) if (c.id === id) { c.x = x; c.y = y; c.z = (h.mundo.suelo(x, y) ?? 0) + alto; c.fijo = c.movil = true; } },
+      cajaFisica: (id, x, y, lado = 40, color = "#c9985a", alto = 0) => J.cuerpo({ id, x, y, lado, color, forma: "caja" }, lado / 2 + alto),
+      bolaFisica: (id, x, y, radio = 20, color = "#e8e8f0", alto = 0) => J.cuerpo({ id, x, y, radio, color, forma: "bola" }, radio + alto),
+      empujar: (id, vx, vy, vz = 0) => { if (J.rig) for (const c of J.cosas) if (c.id === id && c.fis) J.rig.empuja(c, vx, vy, vz); },
+      cosaX: (id) => J.cosas.find((c) => c.id === id)?.x ?? 0,
+      cosaY: (id) => J.cosas.find((c) => c.id === id)?.y ?? 0,
+      cosaAlto: (id) => { const c = J.cosas.find((q) => q.id === id); return c ? c.z - (h.mundo.suelo(c.x, c.y) ?? 0) : 0; },
+      jugadorX: () => h.j.x, jugadorY: () => h.j.y, jugadorZ: () => h.j.z,
       // ─ jugador y combate
       jugador: new Proxy({}, { get: (_, k) => (k === "hp" ? h.c.hp : k === "armadura" ? h.c.armadura : h.j[k]) }),
       curar: (n) => { h.c.hp = Math.min(200, h.c.hp + n); },
@@ -75,8 +85,13 @@ export class Juego {
       alEntrar: reg(J.man.entrar), alSalir: reg(J.man.salir), alHablar: reg(J.man.hablar), alRecoger: reg(J.man.recoger),
       alMatar: (fn) => J.man.matar.push(fn),
       cada: (seg, fn) => J.timers.push({ seg, t: 0, fn }),
+      alFotograma: (fn) => J.man.fotograma.push({ fn, ocupado: false }),
     };
     return api;
+  }
+  cuerpo(c, sobre) {
+    const suelo = this.h.mundo.suelo(c.x, c.y) ?? 0, cosa = { ...c, z: suelo + sobre, fijo: true, movil: true, fis: true };
+    this.rig ||= new Rigidos(suelo, this.h.mundo); this.rig.crea(cosa); this.cosas.push(cosa); this.ver++;
   }
   ejecuta(codigo, nombre = "script") {
     const api = this.api();
@@ -100,6 +115,8 @@ export class Juego {
       if (dentro && !this.dentro.has(k)) { this.dentro.add(k); this.dispara(this.man.entrar[k]); }
       else if (!dentro && this.dentro.has(k)) { this.dentro.delete(k); this.dispara(this.man.salir[k]); }
     }
+    if (!pausa && !this.hablando) for (const f of this.man.fotograma) if (!f.ocupado) { f.ocupado = true; this.lanza(f.fn, dt).then(() => (f.ocupado = false)); }
+    if (this.rig && !pausa) this.rig.paso(dt, this.cosas, j);
     for (const t of this.timers) { t.t += dt; if (t.t >= t.seg) { t.t -= t.seg; this.lanza(t.fn); } }
     for (const c of [...this.cosas]) if (!c.fijo && Math.hypot(j.x - c.x, j.y - c.y) < 40 && Math.abs(j.z - c.z) < 100) {
       this.cosas = this.cosas.filter((q) => q !== c); this.ver++; const hs = this.man.recoger[c.id];

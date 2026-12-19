@@ -1,0 +1,54 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="app.spork.carreras"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="26"
+8-->INJECTED
+9        android:targetSdkVersion="35" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:3:5-67
+11-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:3:22-64
+12
+13    <application
+13-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:4:5-11:19
+14        android:allowBackup="false"
+14-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:4:43-70
+15        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+15-->[androidx.core:core:1.1.0] C:\Users\uno_u\.gradle\caches\9.8.0\transforms\c4ffbef5568fa735b1c1680c57e574a8\transformed\core-1.1.0\AndroidManifest.xml:24:18-86
+16        android:debuggable="true"
+17        android:extractNativeLibs="false"
+17-->INJECTED
+18        android:label="carreras"
+18-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:4:18-42
+19        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+19-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:4:107-170
+20        android:usesCleartextTraffic="true" >
+20-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:4:71-106
+21        <activity
+21-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:5:9-10:20
+22            android:name="app.spork.MainActivity"
+22-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:5:19-56
+23            android:configChanges="orientation|screenSize|keyboardHidden"
+23-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:5:81-142
+24            android:exported="true" >
+24-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:5:57-80
+25            <intent-filter>
+25-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:6:13-9:29
+26                <action android:name="android.intent.action.MAIN" />
+26-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:7:17-69
+26-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:7:25-66
+27
+28                <category android:name="android.intent.category.LAUNCHER" />
+28-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:8:17-77
+28-->C:\00\spork\spk3d\apk\carreras\carreras_android\app\src\main\AndroidManifest.xml:8:27-74
+29            </intent-filter>
+30        </activity>
+31    </application>
+32
+33</manifest>

@@ -1,0 +1,101 @@
+// Capa de juego: eventos, estado guardado, inventario, diálogos y objetos. Sin DOM ni Three.js (se prueba en node).
+// Los scripts de un mapa (JS por ahora; Spork después) reciben la API de api() como funciones globales.
+import { grupoInicial } from "./batalla.js";
+export class Juego {
+  // host: { mundo, j, c (combate), decir(texto, quien)→Promise, elegir(pregunta, opciones)→Promise<indice>, aviso(t), irA(mapa, x, y, efecto), sonido(k), error(msg) }
+  constructor(host, estado) {
+    this.h = host; this.e = estado || {}; this.e.vars ||= {}; this.e.inv ||= {}; this.e.grupo ||= grupoInicial();
+    this.man = { empezar: [], entrar: {}, salir: {}, hablar: {}, recoger: {}, matar: [] }; this.timers = []; this.npcs = []; this.cosas = []; this.zonas = []; this.dentro = new Set();
+    this.ver = 0; this.hablando = false; this.dlg = Promise.resolve(); this.quien = ""; this.sucio = false; this.t = 0;
+  }
+  cargarMapa(mapa) {
+    const m = this.h.mundo, z = (o) => ({ ...o, z: o.z ?? m.suelo(o.x, o.y) ?? 0 });
+    this.npcs = (mapa.npcs || []).map(z); this.cosas = (mapa.cosas || []).map(z); this.zonas = (mapa.zonas || []).map((o) => ({ ...o })); this.ver++;
+  }
+  error(e, donde) { const msg = `${donde ? donde + ": " : ""}${e && e.message ? e.message : e}`; console.error("[script]", e); this.h.error && this.h.error(msg); }
+  api() {
+    const J = this, h = this.h, e = this.e, dialogo = (f) => (J.dlg = J.dlg.then(f, f));
+    const reg = (tabla) => (id, fn) => { (tabla[id] ||= []).push(fn); };
+    const api = {
+      // ─ hablar y avisar
+      decir: (texto, quien) => dialogo(() => h.decir(String(texto), quien ?? J.quien)),
+      elegir: (pregunta, opciones) => dialogo(() => h.elegir(String(pregunta), opciones, J.quien)),
+      aviso: (t) => h.aviso(String(t)),
+      sonido: (k) => h.sonido(k), sonido3d: (n, x, y, z, v) => h.sonido3d && h.sonido3d(n, x, y, z, v), sonidoAmbiente: (n, v) => h.sonidoAmbiente && h.sonidoAmbiente(n, v),
+      esperar: (seg) => new Promise((r) => setTimeout(r, seg * 1000)),
+      azar: (n) => Math.floor(Math.random() * n),
+      // ─ variables (se guardan solas) e inventario
+      v: e.vars,
+      dar: (obj, n = 1) => { e.inv[obj] = (e.inv[obj] || 0) + n; J.sucio = true; h.aviso(`+ ${obj}${n > 1 ? " x" + n : ""}`); h.sonido("recoger"); },
+      quitar: (obj, n = 1) => { if ((e.inv[obj] || 0) < n) return false; e.inv[obj] -= n; if (e.inv[obj] <= 0) delete e.inv[obj]; J.sucio = true; return true; },
+      tiene: (obj, n = 1) => (e.inv[obj] || 0) >= n,
+      cuenta: (obj) => e.inv[obj] || 0,
+      // ─ tienda: tienda("Vendedor", [{ id, nombre, precio, arma?, cura? }], "moneda")
+      tienda: async (vendedor, articulos, moneda = "moneda") => {
+        const dec = (t) => dialogo(() => h.decir(String(t), vendedor));
+        for (;;) {
+          const r = await dialogo(() => h.elegir(`Tienes ${e.inv[moneda] || 0} ${moneda}(s). ¿Qué quieres?`, [...articulos.map((a) => `${a.nombre} — ${a.precio}`), "Nada, gracias"], vendedor));
+          if (r === undefined || r < 0 || r >= articulos.length) return;
+          const a = articulos[r];
+          if ((e.inv[moneda] || 0) < a.precio) { await dec("Te faltan monedas para eso."); continue; }
+          e.inv[moneda] -= a.precio; if (e.inv[moneda] <= 0) delete e.inv[moneda]; J.sucio = true;
+          if (a.arma) { const c = h.c; c.tiene[a.arma] = true; c.mun[a.arma] = (c.mun[a.arma] || 0) + (a.municion || 20); c.elige(a.arma); }
+          else if (a.cura) h.c.hp = Math.min(200, h.c.hp + a.cura);
+          else e.inv[a.id] = (e.inv[a.id] || 0) + 1;
+          h.sonido("recoger"); await dec(`¡Gracias por la compra! (${a.nombre})`);
+        }
+      },
+      // ─ mundo
+      abrir: (id) => { const s = h.mundo.salas.find((q) => q.id === id); if (s && s.puerta) { s.estado = "abriendo"; h.sonido("puerta"); } },
+      cerrar: (id) => { const s = h.mundo.salas.find((q) => q.id === id); if (s && s.puerta && (s.estado === "abierta" || s.estado === "abriendo")) s.estado = "cerrando"; },
+      ir: (mapa, x, y, efecto) => h.irA(mapa, x, y, efecto),
+      poner: (x, y) => { const j = h.j, m = h.mundo; j.x = x; j.y = y; j.z = m.suelo(x, y) ?? j.z; j.vx = j.vy = j.vz = 0; },
+      aparecer: (id, x, y, color = "#ffd23a", forma = "gema", alto = 0) => { J.cosas.push({ id, x, y, color, forma, z: (h.mundo.suelo(x, y) ?? 0) + alto }); J.ver++; },
+      suelo: (x, y) => h.mundo.suelo(x, y),
+      quitarCosa: (id) => { J.cosas = J.cosas.filter((c) => c.id !== id); J.ver++; },
+      npc: (id) => J.npcs.find((n) => n.id === id) || null,
+      // ─ jugador y combate
+      jugador: new Proxy({}, { get: (_, k) => (k === "hp" ? h.c.hp : k === "armadura" ? h.c.armadura : h.j[k]) }),
+      curar: (n) => { h.c.hp = Math.min(200, h.c.hp + n); },
+      darArma: (arma, municion = 20) => { const c = h.c; c.tiene[arma] = true; c.mun[arma] = (c.mun[arma] || 0) + municion; c.elige(arma); h.aviso(`Arma: ${arma}`); },
+      // ─ combate por turnos
+      batalla: (id) => h.batalla(id),
+      grupo: e.grupo,
+      descansar: () => { for (const m of e.grupo) { m.hp = m.hpMax; m.mp = m.mpMax; } J.sucio = true; h.aviso("Grupo descansado"); },
+      // ─ eventos: lo que reacciona a lo que pasa
+      alEmpezar: (fn) => J.man.empezar.push(fn),
+      alEntrar: reg(J.man.entrar), alSalir: reg(J.man.salir), alHablar: reg(J.man.hablar), alRecoger: reg(J.man.recoger),
+      alMatar: (fn) => J.man.matar.push(fn),
+      cada: (seg, fn) => J.timers.push({ seg, t: 0, fn }),
+    };
+    return api;
+  }
+  ejecuta(codigo, nombre = "script") {
+    const api = this.api();
+    try { new Function(...Object.keys(api), '"use strict";\n' + codigo)(...Object.values(api)); } catch (e) { this.error(e, nombre); }
+  }
+  async lanza(fn, ...a) { try { await fn(...a); } catch (e) { this.error(e); } }
+  dispara(lista, ...a) { for (const fn of lista || []) this.lanza(fn, ...a); }
+  empezar() { this.dispara(this.man.empezar); }
+  matar() { this.dispara(this.man.matar); }
+  cercano(j, r = 110) { let mejor = null, bd = r; for (const n of this.npcs) { const d = Math.hypot(n.x - j.x, n.y - j.y); if (d < bd && Math.abs(n.z - j.z) < 100) { bd = d; mejor = n; } } return mejor; }
+  async hablar(j) {
+    const n = this.cercano(j); if (!n || this.hablando) return false; this.hablando = true; this.quien = n.nombre || n.id;
+    try { const hs = this.man.hablar[n.id]; if (hs && hs.length) for (const fn of hs) await fn(); else await this.api().decir(n.dijo || "…"); } catch (e) { this.error(e, "alHablar " + n.id); }
+    this.hablando = false; this.quien = ""; return true;
+  }
+  actualizar(dt, j) {
+    this.t += dt;
+    for (const z of this.zonas) {
+      const dentro = Math.hypot(j.x - z.x, j.y - z.y) < z.radio, k = z.id;
+      if (dentro && !this.dentro.has(k)) { this.dentro.add(k); this.dispara(this.man.entrar[k]); }
+      else if (!dentro && this.dentro.has(k)) { this.dentro.delete(k); this.dispara(this.man.salir[k]); }
+    }
+    for (const t of this.timers) { t.t += dt; if (t.t >= t.seg) { t.t -= t.seg; this.lanza(t.fn); } }
+    for (const c of [...this.cosas]) if (!c.fijo && Math.hypot(j.x - c.x, j.y - c.y) < 40 && Math.abs(j.z - c.z) < 100) {
+      this.cosas = this.cosas.filter((q) => q !== c); this.ver++; const hs = this.man.recoger[c.id];
+      if (hs && hs.length) this.dispara(hs); else { this.api().dar(c.id); }
+    }
+  }
+  guardable() { return this.e; }
+}

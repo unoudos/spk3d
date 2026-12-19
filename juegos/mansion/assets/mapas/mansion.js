@@ -48,7 +48,7 @@ async function despierta() {
   if (v.despierto) return; v.despierto = true;
   sonido("muerte");
   abrir("pcapilla");
-  crearNpc({ id: "benito", nombre: " ", x: 300, y: 1230, yaw: 3.1416, apariencia: { modelo: "humano", arma: "ninguna", mujer: false, semilla: 5, escala: 1.12, peso: 0.3, color: "#1b1b20", pantalon: "#121216", mangas: "larga", zapatos: "botas", pelo: "desgreñado", pcolor: "#8d8d90", piel: "#aab8a4", ojos: "#dfe8d0", anim: { anda: "Walk_Formal_Loop", corre: "Walk_Formal_Loop" } } });
+  crearNpc({ id: "benito", nombre: " ", x: 300, y: 1230, yaw: 3.1416, apariencia: { modelo: "humano", arma: "ninguna", mujer: false, semilla: 5, escala: 1.9, peso: 0.3, color: "#1b1b20", pantalon: "#121216", mangas: "larga", zapatos: "botas", pelo: "desgreñado", pcolor: "#8d8d90", piel: "#aab8a4", ojos: "#dfe8d0", anim: { anda: "Walk_Formal_Loop", corre: "Walk_Formal_Loop" } } });
   perseguir("benito", { vel: 108, espera: 2.5, alTocar: atrapado });
   await decir("Al fondo del pasillo se abre la capilla. Algo viene hacia aquí. ¡Corre a la puerta!", "");
 }

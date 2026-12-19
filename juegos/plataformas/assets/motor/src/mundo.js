@@ -38,6 +38,7 @@ export class Mundo {
     this.nombre = mapa.nombre || "mapa";
     this.cfg = Object.assign({ fisica: "q3", vuelo: false, combate: false, gravedad: 800, techoVuelo: 1500, abismo: -2500 }, mapa.mundo || {});
     this.salas = []; this.aristas = []; this.puertas = []; this.ascensores = [];
+    this.muebles = mapa.muebles || [];                              // cajas que estorban: { x, y, tam: [ancho, fondo, alto], tex?, color? }
     (mapa.salas || []).forEach((r, i) => this._sala(r, i));
     this._unir();
     this.terreno = mapa.terreno ? Terreno.desdeMapa(mapa.terreno, this.salas) : null;
@@ -123,6 +124,7 @@ export class Mundo {
   // ¿puede un cuerpo con los pies en z pasar de (x0,y0) a (x1,y1)? → null o la normal de lo que choca (apunta hacia donde se debe apartar)
   bloqueaPaso(x0, y0, x1, y1, z) {
     const mx = x1 - x0, my = y1 - y0, ml = Math.hypot(mx, my) || 1, fb = { nx: -mx / ml, ny: -my / ml };
+    for (const q of this.muebles) { const hw = q.tam[0] / 2 + RADIO, hd = q.tam[1] / 2 + RADIO, dx = x1 - q.x, dy = y1 - q.y; if (Math.abs(dx) < hw && Math.abs(dy) < hd && z < q.tam[2] - 1) return hw - Math.abs(dx) < hd - Math.abs(dy) ? { nx: Math.sign(dx) || 1, ny: 0 } : { nx: 0, ny: Math.sign(dy) || 1 }; }
     const h1 = this.suelo(x1, y1, z);
     if (h1 === null) return this.cfg.vacio === "cae" ? null : fb;                                 // vacío: bloquea, o se cae en plataformas
     const T = this.terreno, enSala = this.salaEn(x1, y1) >= 0;

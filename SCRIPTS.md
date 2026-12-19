@@ -28,7 +28,7 @@ Las funciones que esperan (`decir`, `elegir`, `esperar`) se usan con `await`, y 
 ## Acciones
 | Función | Qué hace |
 |---|---|
-| `decir("texto")`, `decir("texto", "Quién")` | cuadro de diálogo (espera a que se avance) |
+| `decir("texto")`, `decir("texto", "Quién")` | cuadro de diálogo (no quita el ratón ni para al jugador; se cierra solo, o antes con E; el script sigue al cerrarse) |
 | `elegir("pregunta", ["a","b"])` | devuelve 0, 1… según lo elegido |
 | `aviso("texto")` | mensaje corto en pantalla |
 | `dar("objeto", n)`, `quitar("objeto", n)`, `tiene("objeto", n)`, `cuenta("objeto")` | inventario |
@@ -47,7 +47,18 @@ Las funciones que esperan (`decir`, `elegir`, `esperar`) se usan con `await`, y 
 | `grupo` | lista de personajes del grupo (`grupo.push({...})` para añadir uno) |
 | `descansar()` | recupera vida y MP de todo el grupo |
 
-## En el mapa (JSON)
+## Cada fotograma, mover y física
+| Función | Qué hace |
+|---|---|
+| `alFotograma((dt) => …)` | en cada fotograma; `dt` en segundos. No corre mientras hay un diálogo |
+| `mover("id", x, y, alto)` | mueve un objeto; deja de recogerse al tocarlo |
+| `cajaFisica("id", x, y, lado, "#color", alto)` · `bolaFisica("id", x, y, radio, "#color", alto)` | caja o bola que cae, rueda y choca; el jugador la empuja |
+| `empujar("id", vx, vy, vz)` | le da velocidad (unidades por segundo) |
+| `cosaX("id")`, `cosaY("id")`, `cosaAlto("id")` · `jugadorX()`, `jugadorY()`, `jugadorZ()` | posiciones |
+
+La física usa cannon-es y choca con los suelos (escalones, rampas y ascensores), los techos, el terreno, las paredes (con sus ventanas y puertas) y los muebles. Lo que se cae del mapa vuelve a su sitio. Límite: con objetos muy rápidos puede haber un pequeño hundimiento al chocar. Con `"combate": true` en el mapa, las balas y las explosiones los mueven.
+
+
 ```json
 "npcs":  [{ "id": "marta", "nombre": "Marta", "x": 2000, "y": 1800, "color": "#d9467a", "dijo": "texto si no hay script" }],
 "cosas": [{ "id": "llave", "x": 2048, "y": 680, "color": "#ffd23a" }],

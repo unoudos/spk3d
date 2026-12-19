@@ -44,6 +44,10 @@ export function hazPersonaje(spec = {}) {
 
 // El objeto tiene su base en y=0 local; flota/gira según flota.
 export function hazObjeto(spec = {}) {
+  if (spec.fis) {                                                   // cuerpo rígido: centrado en el origen para que gire sobre sí mismo
+    const color = spec.color || "#c9985a", g = new THREE.Group();
+    g.add(spec.forma === "bola" ? esf(spec.radio, color, 0, 0, 0) : caja(spec.lado * 0.96, spec.lado * 0.96, spec.lado * 0.96, color, 0, 0, 0)); g.userData.flota = false; return g;
+  }
   if (esModelo(spec.forma)) return hazModelo(spec.forma, spec.escala || 1, { flota: spec.flota, giro: spec.giro });
   const c = spec.color || "#ffd23a", f = spec.forma || "gema", g = new THREE.Group(); let flota = false;
   if (f === "gema") { g.add(new THREE.Mesh(new THREE.OctahedronGeometry(10), mat(c))); g.children[0].position.y = 12; flota = true; }

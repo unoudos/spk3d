@@ -25,6 +25,9 @@ export class Graficos {
     const s = this.sol.shadow; s.mapSize.set(this.mapaSombra, this.mapaSombra); s.bias = -0.0004; s.normalBias = 2;
     Object.assign(s.camera, { left: -RADIO, right: RADIO, top: RADIO, bottom: -RADIO, near: 100, far: 5000 }); s.camera.updateProjectionMatrix();
     vista.escena.add(this.cielo, this.sol, this.sol.target);
+    this.linterna = new THREE.SpotLight(0xffe4b8, 4.2, 820, 0.6, 0.55, 0); this.linterna.visible = false;
+    const ls = this.linterna.shadow; ls.mapSize.set(1024, 1024); ls.bias = -0.0008; ls.normalBias = 1.5; ls.camera.near = 12; ls.camera.far = 820;
+    vista.escena.add(this.linterna, this.linterna.target);
     this.boton();
   }
   boton() {
@@ -38,13 +41,16 @@ export class Graficos {
 
   cargar() {                                                           // tras construir un mapa
     const exterior = !!this.v.mapa.exterior; this.exterior = exterior;
-    this.cielo.intensity = exterior ? 3 : 2.8; this.sol.intensity = exterior ? 1.4 : 0.8;
+    this.oscuro = this.v.mapa.oscuro || null;                          // "oscuro": true o { ambiente } en el mapa
+    this.cielo.intensity = this.oscuro ? this.oscuro.ambiente ?? 0.9 : exterior ? 3 : 2.8; this.sol.intensity = exterior ? 1.4 : 0.8;
+    this.cielo.color.set(this.oscuro ? 0x8fa3d8 : 0xffffff); this.cielo.groundColor.set(this.oscuro ? 0x6a6478 : 0xf0ece4);
     this.aplica();
   }
   aplica() {
     const r = this.v.r;
-    this.cielo.visible = this.sol.visible = this.on;
-    this.sol.castShadow = r.shadowMap.enabled = this.on && this.exterior;   // en mapas interiores los techos taparían el sol
+    this.cielo.visible = this.on; this.sol.visible = this.on && !this.oscuro;
+    this.linterna.visible = this.linterna.castShadow = this.on && !!this.oscuro;
+    this.sol.castShadow = this.on && this.exterior && !this.oscuro; r.shadowMap.enabled = this.on && (this.exterior || !!this.oscuro);   // en mapas interiores los techos taparían el sol
     // sin tone mapping: probado, y con estos colores planos solo apagaba el asfalto y los muros
     this.repasa();
     for (const m of this.cache.values()) m.needsUpdate = true;
@@ -68,6 +74,8 @@ export class Graficos {
     if (!o.isMesh || Array.isArray(o.material)) return;
     const m = o.material, agua = o === this.v.agua;
     if (this.on) {
+      // a oscuras, los personajes humanos (matcap, brillarían solos) pasan a recibir la linterna
+      if (this.oscuro && m.isMeshMatcapMaterial) o.material = this.conLuz(m, false);
       // se quedan sin luz: brillos, cielo pintado, cosas translúcidas (menos el agua) y lo que ya usa otro material
       const apto = m.isMeshBasicMaterial && m.blending === THREE.NormalBlending && m.side !== THREE.BackSide && (!m.transparent || agua);
       if (apto) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = this.conLuz(m, agua); }
@@ -80,12 +88,13 @@ export class Graficos {
     const baja = (o) => { if (fuera.has(o)) return; this.cambia(o); for (const h of o.children) baja(h); };
     if (v.grupo) baja(v.grupo);
   }
-  actualiza(foco, dt) {                                                // cada fotograma
+  actualiza(foco, dt, j) {                                                // cada fotograma
     this.cuadros++; const ahora = performance.now(); if (ahora - this.desde > 1000) { this.rotulo(Math.round(this.cuadros * 1000 / (ahora - this.desde))); this.cuadros = 0; this.desde = ahora; }
     if (!this.on) return;
-    if (++this.n % 20 === 0) this.repasa();                            // modelos que terminan de cargar y objetos nuevos
+    if (++this.n % (this.oscuro ? 2 : 20) === 0) this.repasa();          // a oscuras, un objeto nuevo sin repasar brillaría                            // modelos que terminan de cargar y objetos nuevos
     for (const me of this.v.puertas) if (!me.geometry.attributes.normal && me.geometry.attributes.position) me.geometry.computeVertexNormals();
     const paso = (2 * RADIO) / this.mapaSombra, q = (x) => Math.round(x / paso) * paso;   // a saltos de un texel para que la sombra no tiemble
+    if (this.oscuro && j) { const sx = -Math.sin(j.yaw), sz = -Math.cos(j.yaw); this.linterna.position.set(foco[0] + sx * 16, foco[1] + 40, foco[2] + sz * 16); this.linterna.target.position.set(foco[0] + sx * 260, foco[1] + 6, foco[2] + sz * 260); }
     this.sol.target.position.set(q(foco[0]), q(foco[1]), q(foco[2])); this.sol.position.copy(this.sol.target.position).addScaledVector(SOL, 2500);
   }
 }

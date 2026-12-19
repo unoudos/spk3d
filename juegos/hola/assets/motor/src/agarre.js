@@ -132,7 +132,7 @@ export class Agarre {
     const eR = this.bn(this.map.ant("R")), wR = this.bn(this.map.man("R")), brazo = this.mp(eR).distanceTo(sR) + this.mp(wR).distanceTo(this.mp(eR)), f = this.fx, rl = f.rl, e = rl >= 0 ? Math.max(0, Math.min(1, rl / 0.18, (1 - rl) / 0.18)) : 0, w = rl >= 0 ? Math.max(0, 1 - Math.abs(rl - 0.45) / 0.15) : 0;
     const pis = this.tipo === "pistola", D = DEF[this.tipo], k = brazo / 0.62;   // k: escala de las proporciones del brazo
     // dirección del arma y punto de agarre derecho
-    let pitch = pis ? 0.02 : 0.03; pitch += 0.2 * f.retro + (pis ? 0.6 : 0.5) * e - (pis ? 0.85 : 0.95) * this.baja; const yaw = pis ? 0 : 0.06;
+    let pitch = pis ? 0.02 : 0.03; pitch += 0.2 * f.retro + (pis ? 0.6 : 0.5) * e - (pis ? 0.85 : 0.95) * this.baja; pitch += (this.apunta || 0) * (1 - this.baja); const yaw = pis ? 0 : 0.06;
     const dir = new V(-outR * Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).normalize(), Qw = new Q().setFromUnitVectors(new V(0, 0, 1), dir);
     const esc = pis ? 1.3 * Math.min(1.2, Math.max(0.6, this.mano.R.largo / (this.u * 0.122))) : 1, sw = (p) => new V(p[0] * outR, p[1], p[2]).multiplyScalar(this.u * esc).applyQuaternion(Qw);   // del sistema del arma al del modelo
     let grip;

@@ -55,7 +55,7 @@ export class FiguraHumano {
   piernas(dt, st, vel) {                                                    // piernas y caderas (y cuerpo entero si muere) desde la animación de captura
     if (!this.rt || !this.rt.length) return false; const H = this.H, muerto = st === "muerto";
     if (muerto) this.pon("Death01", 3.2, true);
-    else if (this.actual === "Death01") { this.actual = null; this.pon("Idle_Loop"); }
+    else if (this.actual === "Death01") { this.act.Death01.stop(); this.actual = null; this.pon("Idle_Loop"); }   // sin stop() la caída sigue mezclándose y se levanta torcido
     if (muerto) { /* nada más: la animación de muerte manda */ }
     else if (st !== "salta" && st !== "cae" && this.aire) { this.aire = false; this.tAter = 0.3; }
     const A = this.ap.anim || {}, v = this.loc.v, ritmo = (n) => Math.max(0.6, Math.min(2.6, v / (/Walk/.test(n) ? VEL_ANIM.anda : VEL_ANIM.trota)));
@@ -113,7 +113,7 @@ export class FiguraHumano {
     const fin = this.muerto ? 1 : 0; this.tmuerte += (fin - this.tmuerte) * Math.min(1, dt * 12);
     const g = this.H.grupo, real = this.rt && this.rt.length && this.act && this.act.Death01; if (!real) { g.rotation.x = -this.tmuerte * Math.PI / 2; g.position.y = this.tmuerte * 6; }        // cae de espaldas
     const ob = this.estado === "agacha" && !this.rt ? 0.72 : 1; this.agach += (ob - this.agach) * Math.min(1, dt * 12); g.scale.y = this.agach;
-    this.H.armaDespues = true; this.H.pose(dt, !this.muerto && this.loc.v > 18 ? 1 : 0, false); this.piernas(dt, this.estado, vel); if (!this.muerto && this.H.arma) { const ag = this.H.ag; if (ag) { ag.bajaObj = this.estado === "anda" ? 0.35 : this.estado === "corre" ? 0.7 : 0; ag.bajaTick(dt); } this.H.aplicaArma(dt); } this.cae(dt);
+    this.H.armaDespues = true; this.H.pose(dt, !this.muerto && this.loc.v > 18 ? 1 : 0, false); this.piernas(dt, this.estado, vel); if (!this.muerto && this.H.arma) { const ag = this.H.ag; if (ag) { ag.apunta = e.pitch || 0; ag.bajaObj = this.estado === "anda" ? 0.35 : this.estado === "corre" ? 0.7 : 0; ag.bajaTick(dt); } this.H.aplicaArma(dt); } this.cae(dt);
     return this.estado;
   }
 }

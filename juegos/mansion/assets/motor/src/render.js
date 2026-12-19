@@ -92,7 +92,11 @@ export class Vista {
     this.entidades(G);
     for (const q of mapa.muebles || []) {                           // muebles: cajas con textura (chocan: ver mundo.bloqueaPaso)
       const [a, f, h] = q.tam; let t = null; if (q.tex) { t = this.loader.load(this.texUrl(q.tex)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(Math.max(a, f) / 128)), 1); }
-      const me = new THREE.Mesh(new THREE.BoxGeometry(a, h, f), new THREE.MeshBasicMaterial({ map: t, color: col(q.color || "#ffffff") })), p = P(q.x, q.y, (mundo.suelo(q.x, q.y) ?? 0) + h / 2); me.position.set(p[0], p[1], p[2]); G.add(me);
+      let mat = new THREE.MeshBasicMaterial({ map: t, color: col(q.color || "#ffffff") });
+      if (q.tex === "libros") {                                     // estantería: los libros solo en las dos caras anchas; el resto, madera
+        const m = this.loader.load(this.texUrl("madera")); m.colorSpace = THREE.SRGBColorSpace; const lisa = new THREE.MeshBasicMaterial({ map: m, color: col("#8a6a55") });
+        mat = a <= f ? [mat, mat, lisa, lisa, lisa, lisa] : [lisa, lisa, lisa, lisa, mat, mat]; }
+      const me = new THREE.Mesh(new THREE.BoxGeometry(a, h, f), mat), p = P(q.x, q.y, (mundo.suelo(q.x, q.y) ?? 0) + h / 2); me.position.set(p[0], p[1], p[2]); G.add(me);
     }
     if (mapa.carrera && mapa.carrera.decor) G.add(construyeDecor(mapa.carrera.decor));   // decorado fuera de la pista (cactus, rocas, edificios…)
     if (mc.camara) this.modo = mc.camara;
@@ -151,7 +155,7 @@ export class Vista {
       if (!o) { if (!a.libre) this.paredH(mallaDe(pared), a, s, fs(s), mundo.tope(s), luz(s)); else if (s.faldon !== false) this.pared(mallaDe(pared), a, fs(s, -(s.grosor || 48)), fs(s), luz(s, 0.6)); continue; }
       if (s.rampa || o.rampa) this.pared(mallaDe(pared), a, fs(s), (x, y) => Math.min(mundo.sueloS(o, x, y), mundo.tope(s)), luz(s, 0.9));   // escalón (o cantil) entre una rampa y su vecina
       else if (o.suelo > s.suelo) this.pared(mallaDe(pared), a, s.suelo, Math.min(o.suelo, mundo.tope(s)), luz(s, 0.9));
-      if (!s.abierta && !o.puerta && o.techo < s.techo && !o.abierta) this.pared(mallaDe(pared), a, o.techo, s.techo, luz(s, 0.9));
+      if (!s.abierta && (!o.puerta || o.puerta.encaja) && o.techo < s.techo && !o.abierta) this.pared(mallaDe(pared), a, o.techo, s.techo, luz(s, 0.9));
     }
     for (const [n, m] of por) if (m.pos.length) this.grupo.add(new THREE.Mesh(m.geom(), this.material(n)));
     for (const [n, m] of porT) if (m.pos.length) { const me = new THREE.Mesh(m.geom(), this.material(n)); this.grupo.add(me); this.techos.push(me); }
@@ -204,13 +208,32 @@ export class Vista {
     m.quadG(P(a.ax, a.ay, a0), P(a.bx, a.by, b0), P(a.bx, a.by, b1), P(a.ax, a.ay, a1), [u0, a0 / 256, u1, b0 / 256, u1, b1 / 256, u0, a1 / 256], k(l, n), k(l, n * g));
   }
   reconstruyePuerta(me) {                                              // los lados y el techo de una puerta cambian de altura al abrir/cerrar
-    const d = me.userData.s, S = this.mundo.salas, M = new Malla(), l = d.luz / 255, top = d.techoActual;
+    const d = me.userData.s, S = this.mundo.salas, M = new Malla(), l = d.luz / 255, bate = !!d.puerta.abate, top = bate ? d.techo : d.techoActual;   // abatible: el marco no se mueve
     const tri = this.triangula(d.poli); for (const [a, b, c] of tri) { const A = d.poli[a], B = d.poli[b], C = d.poli[c], i = M.v(P(A[0], A[1], top), A[0] / 256, A[1] / 256, l); M.v(P(B[0], B[1], top), B[0] / 256, B[1] / 256, l); M.v(P(C[0], C[1], top), C[0] / 256, C[1] / 256, l); M.idx.push(i, i + 1, i + 2); }
     for (const a of this.mundo.aristas) {
       if (a.sala === d.idx) { if (a.vec < 0) this.pared(M, a, d.suelo, top, l); }
+      else if (a.vec === d.idx && (d.puerta.encaja || bate)) {                      // puerta.encaja [u0, u1]: la hoja ocupa solo el hueco, con ese trozo de textura
+        if (d.techo - top > 0.5) { const [u0, u1] = d.puerta.encaja, v = (d.techo - top) / (d.techo - d.suelo); M.quad(P(a.ax, a.ay, top), P(a.bx, a.by, top), P(a.bx, a.by, d.techo), P(a.ax, a.ay, d.techo), [u0, 0, u1, 0, u1, v, u0, v], (S[a.sala].luz / 255) * 0.95); } }
       else if (a.vec === d.idx) { const s = S[a.sala]; this.pared(M, a, top, Math.max(top, s.abierta ? top : s.techo), (s.luz / 255) * 0.95); }       // la hoja vista desde la sala vecina
     }
-    me.geometry.dispose(); me.geometry = M.geom(); me.userData.t = top;
+    me.geometry.dispose(); me.geometry = M.geom(); me.userData.t = d.techoActual;
+    if (bate) this.hojasBatientes(me);
+  }
+  hojasBatientes(me) {                                                 // puerta.abate (1 | -1): las hojas giran sobre bisagras hacia ese lado del paso
+    const d = me.userData.s, [u0, u1] = d.puerta.encaja || [0, 1], enX = d.maxx - d.minx < d.maxy - d.miny;   // enX: se cruza en x, el hueco va a lo largo de y
+    const ancho = enX ? d.maxy - d.miny : d.maxx - d.minx, alto = d.techo - d.suelo, n = ancho >= 90 ? 2 : 1, w = ancho / n;
+    if (!me.userData.hojas) me.userData.hojas = [...Array(n).keys()].map((i) => {
+      const s = i ? -1 : 1, t = this.loader.load(this.texUrl(d.tex.puerta || d.tex.pared || "piedra")); t.colorSpace = THREE.SRGBColorSpace;
+      t.repeat.x = s * (u1 - u0) / n; t.offset.x = i ? u1 : u0;                  // la segunda hoja va en espejo: los pomos quedan en el centro
+      const g = new THREE.PlaneGeometry(w, alto); g.translate(w / 2, alto / 2, 0);
+      const h = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, color: new THREE.Color().setScalar(d.luz / 255) }));
+      const x = enX ? (d.minx + d.maxx) / 2 : (i ? d.maxx : d.minx), y = enX ? (i ? d.maxy : d.miny) : (d.miny + d.maxy) / 2, p = P(x, y, d.suelo);
+      h.position.set(p[0], p[1], p[2]);
+      const cerrada = enX ? Math.atan2(s, 0) : Math.atan2(0, s), abierta = enX ? Math.atan2(0, d.puerta.abate) : Math.atan2(d.puerta.abate, 0);
+      let giro = abierta - cerrada; giro -= Math.round(giro / 6.283185307) * 6.283185307;
+      h.userData = { cerrada, giro }; me.add(h); return h; });
+    const k = Math.min(1, Math.max(0, (d.techoActual - d.suelo) / alto));
+    for (const h of me.userData.hojas) h.rotation.y = h.userData.cerrada + h.userData.giro * 0.95 * k;
   }
   terreno(T, G, ext) {
     const n = T.n, c = T.celda, W = n + 1, H = T.alturas, CH = 16, mat = this.material(TEX_DEF.terreno), sol = [0.4, 0.5, 0.77], hr = (i, j) => H[Math.min(n, Math.max(0, j)) * W + Math.min(n, Math.max(0, i))];
@@ -297,6 +320,11 @@ export class Vista {
     const G = this.gFx; if (!G) return; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, color: col(color), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.set(x, y, z); sp.scale.set(tam, tam, 1);
     const a = Math.random() * 6.283, e = Math.random() * 1.2 - 0.2; G.add(sp); this.efectos.push({ o: sp, t: 0, dur: dur * (0.7 + Math.random() * 0.6), tam, tipo: "chispa", fijo: true, g, v: { x: Math.cos(a) * vel * Math.cos(e), y: Math.sin(e) * vel + vel * 0.4, z: Math.sin(a) * vel * Math.cos(e) } });
   }
+  bocaArma(d) {                                                        // 3ª persona: si el disparo es el propio, la estela sale de la punta del arma del muñeco
+    const j = this.jLocal, M = this.jugM, ag = this.jugSold && M && (M.H ? M.H.ag : M.ag);
+    if (this.modo !== "tercera" || !ag || !j || !this.jug.visible || !ag.armaG.visible || Math.hypot(d.x0 - j.x, d.y0 - j.y) > 30 || Math.abs(d.z0 - j.z - 32) > 26) return null;
+    this.jug.updateMatrixWorld(true); return ag.armaG.localToWorld(new THREE.Vector3(0, 0.07, 0.8));
+  }
   fx(tipo, d) {
     const G = this.gFx; if (!G) return;
     if (tipo === "explosion" || tipo === "impacto") {
@@ -304,23 +332,27 @@ export class Vista {
       const p = P(d.x, d.y, d.z); s.position.set(p[0], p[1], p[2]); const tam = exp ? 260 * (d.tam || 1) : 22; s.scale.set(tam * 0.3, tam * 0.3, 1); G.add(s); this.efectos.push({ o: s, t: 0, dur: exp ? 0.45 : 0.16, tam, tipo });
       if (exp) { for (let i = 0; i < 14; i++) this.chispa(p[0], p[1], p[2], i % 3 ? "#ffb347" : "#ff5a1a", 0.7, 9, 520, 260 * (d.tam || 1) + 90); for (let i = 0; i < 5; i++) this.humo(p[0] + (Math.random() - 0.5) * 40, p[1] + Math.random() * 20, p[2] + (Math.random() - 0.5) * 40); } else for (let i = 0; i < 4; i++) this.chispa(p[0], p[1], p[2], "#ffe9a0", 0.3, 5, 300, 110);
     } else if (tipo === "traza") {                                       // estela corta de bala (ametralladora/escopeta)
-      const a = new THREE.Vector3(...P(d.x0, d.y0, d.z0)), b = new THREE.Vector3(...P(d.x1, d.y1, d.z1)), dir = b.clone().sub(a), L = dir.length(), len = Math.min(L, 160), cil = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, len, 5, 1), new THREE.MeshBasicMaterial({ color: col("#ffe08a"), transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
-      dir.normalize(); cil.position.copy(a).addScaledVector(dir, len / 2 + Math.min(40, L * 0.2)); cil.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); G.add(cil); this.efectos.push({ o: cil, t: 0, dur: 0.09, tipo: "rayo", v: { x: dir.x * 1800, y: dir.y * 1800, z: dir.z * 1800 } });
+      const boca = this.bocaArma(d), a = boca || new THREE.Vector3(...P(d.x0, d.y0, d.z0)), b = new THREE.Vector3(...P(d.x1, d.y1, d.z1)), dir = b.clone().sub(a), L = dir.length(), len = Math.min(L, 160), cil = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, len, 5, 1), new THREE.MeshBasicMaterial({ color: col("#ffe08a"), transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+      dir.normalize(); cil.position.copy(a).addScaledVector(dir, len / 2 + (boca ? 0 : Math.min(40, L * 0.2))); cil.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); G.add(cil); this.efectos.push({ o: cil, t: 0, dur: 0.09, tipo: "rayo", v: { x: dir.x * 1800, y: dir.y * 1800, z: dir.z * 1800 } });
     } else if (tipo === "rayo") {
-      const a = new THREE.Vector3(...P(d.x0, d.y0, d.z0)), b = new THREE.Vector3(...P(d.x1, d.y1, d.z1)), L = a.distanceTo(b), cil = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, L, 6, 1), new THREE.MeshBasicMaterial({ color: col("#6fc4ff"), transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const a = this.bocaArma(d) || new THREE.Vector3(...P(d.x0, d.y0, d.z0)), b = new THREE.Vector3(...P(d.x1, d.y1, d.z1)), L = a.distanceTo(b), cil = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, L, 6, 1), new THREE.MeshBasicMaterial({ color: col("#6fc4ff"), transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
       cil.position.copy(a).add(b).multiplyScalar(0.5); cil.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); G.add(cil); this.efectos.push({ o: cil, t: 0, dur: 0.5, tipo });
     }
   }
 
   // ───── cada fotograma ─────
   sincronizaJuego(J) {
-    if (this.verJ === J.ver && this.juegoRef === J) return; this.juegoRef = J; this.verJ = J.ver; const G = this.gNpc; while (G.children.length) G.remove(G.children[0]); this.munecos = [];
+    if (this.verJ === J.ver && this.juegoRef === J) { this.mueveCosas(); return; } this.juegoRef = J; this.verJ = J.ver; const G = this.gNpc; while (G.children.length) G.remove(G.children[0]); this.munecos = [];
     for (const n of J.npcs) { let h; if (n.apariencia || n.tipo === "mii") { const mu = creaFigura(n.apariencia || {}); mu.fase = n.x; h = mu.grupo; mu.movil = !!n.movil; h.userData.mu = mu; this.munecos.push(mu); } else h = hazPersonaje(n); h.userData.npc = n; const p = P(n.x, n.y, n.z); h.position.set(p[0], p[1], p[2]); h.rotation.y = n.yaw || 0; const et = new THREE.Sprite(new THREE.SpriteMaterial({ map: lienzo(256, 64, (g, w, hh) => { g.font = "700 34px system-ui"; g.textAlign = "center"; g.fillStyle = "#fff"; g.strokeStyle = "#000"; g.lineWidth = 6; g.strokeText(n.nombre || n.id, w / 2, 44); g.fillText(n.nombre || n.id, w / 2, 44); }), transparent: true, depthWrite: false })); et.scale.set(80, 20, 1); et.position.y = 78; et.scale.multiplyScalar(1 / (n.escala || 1)); et.position.y = 78 / (n.escala || 1); h.add(et); G.add(h); }
     for (const c of J.cosas) {
-      const col = c.color || "#ffd23a", m = hazObjeto(c), flota = m.userData.flota; const p = P(c.x, c.y, c.z + (flota ? 10 : 0)); m.position.set(p[0], p[1], p[2]); m.userData.cosa = true; m.userData.flota = flota; m.userData.base = p[1];
+      const col = c.color || "#ffd23a", m = hazObjeto(c), flota = m.userData.flota; const p = P(c.x, c.y, c.z + (flota ? 10 : 0)); m.position.set(p[0], p[1], p[2]); m.userData.cosa = true; m.userData.flota = flota; m.userData.base = p[1]; if (c.movil) m.userData.ref = c;
       if (flota) { const hl = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, color: col, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending })); hl.scale.set(50, 50, 1); hl.position.y = 12; m.add(hl); }
       G.add(m);
     }
+    this.mueveCosas();
+  }
+  mueveCosas() {                                                       // cosas que se mueven (mover() o física)
+    for (const m of this.gNpc.children) { const c = m.userData.ref; if (!c) continue; const p = P(c.x, c.y, c.z); m.position.set(p[0], p[1], p[2]); m.userData.base = p[1]; if (c.q) m.quaternion.set(...c.q); }
   }
   animar(quien, clip, ts) {                                            // gesto de una vez en el jugador o en un personaje (solo figuras con "accion": el humano)
     if (quien === "jugador") { this.jugM && this.jugM.accion && this.jugM.accion(clip, ts); return; }
@@ -358,7 +390,7 @@ export class Vista {
     { const k = c.arma, on = this.modo === "primera" && c.muerto <= 0 && this.mundo.cfg.combate; this.vm.visible = on; if (on) { if (this.vmArma !== k) { this.vmArma = k; while (this.vm.children.length) this.vm.remove(this.vm.children[0]); const h = hazModelo(ARMA_MODELO[k] || ARMA_MODELO.ametralladora, 1.05, { flota: false, tinte: 0xe0e4ea }); this.vm.add(h); if (!this.vmFlash) { this.vmFlash = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, color: 0xffd27a, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: 0 })); this.vmFlash.renderOrder = 30; } this.vmFlash.position.set(-4, 6, -30); this.vm.add(this.vmFlash); } if (c.sig > this.vmSig + 0.001 && c.sig - c.t > 0) this.vmKick = 1; this.vmSig = c.sig; this.vmKick = Math.max(0, this.vmKick - dt * 6); if (this.vmFlash) { const f = Math.max(0, this.vmKick - 0.35) / 0.65; this.vmFlash.material.opacity = f; this.vmFlash.scale.setScalar(10 + 22 * f); this.vmFlash.material.rotation = Math.random() * 6; } const bob = Math.sin(performance.now() / 160) * Math.min(1, Math.hypot(j.vx || 0, j.vy || 0) / 300); this.vm.position.set(11, -13 + bob * 0.5, -30 + this.vmKick * 5); this.vm.rotation.x = this.vmKick * 0.12; } }
     // cámara
     if (this.carr) this.sincCarrera(dt);
-    const m = this.modo, vis = m !== "primera" && m !== "coche"; this.soldadoJugador(c); if (this.jugSold && this.jugM.arma) this.jugM.arma(ARMA_MODELO[c.arma] || ARMA_MODELO.ametralladora); if (this.jugSold && c.sig > (this.jSig ?? c.sig) && this.jugM.dispara) this.jugM.dispara(); this.jSig = c.sig; this.jug.visible = vis && (c.muerto <= 0 || !!this.jugSold); const pj = P(j.x, j.y, j.z); this.jug.position.set(pj[0], pj[1], pj[2]); this.jug.rotation.y = j.cara ?? j.yaw; this.jugM.anima(dt, { vel: Math.hypot(j.vx || 0, j.vy || 0), suelo: j.suelo !== false, vz: j.vz || 0, agacha: !!j.agacha, atras: m === "fija" && (j.vy || 0) * Math.cos(j.yaw) - (j.vx || 0) * Math.sin(j.yaw) < -5, muerto: !!this.jugSold && c.muerto > 0 }); for (const mu of this.munecos) if (!mu.movil) mu.anima(dt, {});
+    const m = this.modo, vis = m !== "primera" && m !== "coche"; this.soldadoJugador(c); if (this.jugSold && this.jugM.arma) this.jugM.arma(ARMA_MODELO[c.arma] || ARMA_MODELO.ametralladora); if (this.jugSold && c.sig > (this.jSig ?? c.sig) && this.jugM.dispara) this.jugM.dispara(); this.jSig = c.sig; this.jug.visible = vis && !this.sinJugador && (c.muerto <= 0 || !!this.jugSold); const pj = P(j.x, j.y, j.z); this.jug.position.set(pj[0], pj[1], pj[2]); this.jLocal = j; this.jug.rotation.y = j.cara ?? j.yaw; this.jugM.anima(dt, { vel: Math.hypot(j.vx || 0, j.vy || 0), suelo: j.suelo !== false, vz: j.vz || 0, agacha: !!j.agacha, pitch: m === "tercera" ? j.pitch || 0 : 0, atras: m === "fija" && (j.vy || 0) * Math.cos(j.yaw) - (j.vx || 0) * Math.sin(j.yaw) < -5, muerto: !!this.jugSold && c.muerto > 0 }); for (const mu of this.munecos) if (!mu.movil) mu.anima(dt, {});
     if (this.gNpc) for (const h of this.gNpc.children) { const n = h.userData.npc; if (n && n.movil) { const p = P(n.x, n.y, n.z); h.position.set(p[0], p[1], p[2]); h.rotation.y = n.yaw || 0; if (h.userData.mu) h.userData.mu.anima(dt, { vel: n.rapidez || 0, suelo: true }); } }
     for (const me of this.techos) me.visible = m === "primera" || m === "tercera" || m === "fija";
     { const f = m === "fija" && this.fija ? this.fija.fov || 62 : this.fov || 90; if (this.cam.fov !== f) { this.cam.fov = f; this.cam.updateProjectionMatrix(); } }
@@ -366,7 +398,7 @@ export class Vista {
     const cam = this.camaraActual, ob = new THREE.Vector3(pj[0], pj[1] + 28, pj[2]);
     if (m === "primera") { const e = P(j.x, j.y, j.z + OJO); cam.position.set(e[0], e[1], e[2]); cam.rotation.set(j.pitch || 0, j.yaw, 0, "YXZ"); }
     else if (m === "tercera") {                                                                    // al hombro, para que el muñeco no tape la mira
-      const h = camaraHombro(this.mundo, j, j.z + OJO, j.yaw, j.pitch || 0), e = P(h.x, h.y, h.z);
+      const h = camaraHombro(this.mundo, j, j.z + OJO * (this.apJugador().escala || 1), j.yaw, j.pitch || 0, this.apJugador().escala || 1), e = P(h.x, h.y, h.z);
       cam.position.set(e[0], e[1], e[2]); cam.rotation.set(j.pitch || 0, j.yaw, 0, "YXZ");
     } else if (m === "fija" && this.fija) {                                                        // cámara fija de la habitación: no se mueve, solo gira siguiendo al jugador
       const F = this.fija, s = F.sigue ?? 0.65, o = F.mira || [j.x, j.y, 30], e = P(F.desde[0], F.desde[1], F.desde[2]), a = P(o[0] + (j.x - o[0]) * s, o[1] + (j.y - o[1]) * s, (o[2] ?? 30) + (j.z + 30 - (o[2] ?? 30)) * s);

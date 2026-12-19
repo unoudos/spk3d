@@ -1,0 +1,10 @@
+{
+ "titulo": "Captura la bandera",
+ "descripcion": "Rojo contra azul con bots: coge la bandera enemiga y llévala a tu base (3 capturas).",
+ "inicio": "ctf",
+ "mapas": [
+  "ctf"
+ ],
+ "tex": [],
+ "modelos": []
+}

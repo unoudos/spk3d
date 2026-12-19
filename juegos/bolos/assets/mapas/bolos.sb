@@ -1,0 +1,43 @@
+#@spk3d
+// Derriba la pila de cajas: empújalas andando o lanza la bola (habla con el robot).
+let [string] colores = ["#ff4d5a", "#ffb02e", "#3fd0ff"]
+
+fn nombre(int i) -> string { return "caja" + str(i) }
+
+fn monta() {
+    var int n = 0
+    for fila in 0..4 {
+        for col in 0..(4 - fila) {
+            let x = 340.0 + float(col) * 41.0 + float(fila) * 20.0
+            caja_fisica(nombre(n), x, 520.0, 40.0, colores[fila % 3], float(fila) * 40.0)
+            n += 1
+        }
+    }
+}
+
+al_empezar(fn() {
+    guardar("tiradas", 0)
+    guardar("avisado", 0)
+    monta()
+    aviso("Tira las cajas")
+})
+
+al_hablar("robot", fn() {
+    // Las variables que cambian dentro de un evento van con guardar/leer.
+    let id = "bola" + str(leer("tiradas"))
+    guardar("tiradas", leer("tiradas") + 1)
+    bola_fisica(id, jugador_x(), jugador_y() + 50.0, 18.0, "#ffffff", 60.0)
+    empujar(id, (400.0 - jugador_x()) * 2.0, 900.0, 150.0)
+})
+
+// Cada fotograma: cuántas cajas de arriba han caído.
+al_fotograma(fn(float dt) {
+    var int caidas = 0
+    for i in 4..10 {
+        if cosa_alto(nombre(i)) < 30.0 { caidas += 1 }
+    }
+    if caidas == 6 && leer("avisado") == 0 {
+        guardar("avisado", 1)
+        aviso("¡Pila derribada!")
+    }
+})

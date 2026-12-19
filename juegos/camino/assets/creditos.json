@@ -130,6 +130,15 @@
    "licencia": "Propios del proyecto",
    "url": "https://github.com/unoudos",
    "uso": "Disparos, explosiones, objetos"
-  }
+  },
+  {
+   "nombre": "OpenStreetMap (datos de circuitos reales)",
+   "autor": "© colaboradores de OpenStreetMap",
+   "licencia": "ODbL 1.0",
+   "url": "https://www.openstreetmap.org/copyright",
+   "uso": "Opcional: motor/tools/osm_circuito.mjs genera circuitos a partir de sus datos; el mapa generado muestra la atribución y debe conservarla"
+  },
+  {"nombre": "MakeHuman: malla, morfologías, esqueleto y pesos (modelos/makehuman/)", "autor": "MakeHuman Community", "licencia": "CC0 1.0", "url": "https://github.com/makehumancommunity/makehuman", "uso": "Personajes humanos"},
+  {"nombre": "Peinados de MakeHuman «Hair 01» (modelos/makehuman/pelo/)", "autor": "Cortu, culturalibre, Elvaerwyn, MargaretToigo, punkduck y otros", "licencia": "CC0 1.0", "url": "https://static.makehumancommunity.org/assets/assetpacks/hair01.html", "uso": "Pelo de los personajes"}
  ]
 }
