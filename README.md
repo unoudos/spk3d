@@ -1,6 +1,6 @@
 # Spk3d — motor nuevo
 
-Motor 3D ligero hecho con Three.js (copia local, sin CDN: funciona sin conexión y en TV). Convierte mapas 2D en 3D mezclando **salas** (interiores, arenas, plataformas) y **terreno** (isla, exterior) con las mismas mecánicas en ambos: movimiento estilo Quake 3, vuelo opcional, combate con armas, objetos y bots, modo plataformas 3D, combate por turnos estilo JRPG, scripts para programar el juego y cámaras primera / tercera / cenital / isométrica.
+Motor 3D ligero hecho con Three.js (copia local, sin CDN: funciona sin conexión ). Convierte mapas 2D en 3D mezclando **salas** (interiores, arenas, plataformas) y **terreno** (isla, exterior) con las mismas mecánicas en ambos: movimiento estilo Quake 3, vuelo opcional, combate con armas, objetos y bots, modo plataformas 3D, combate por turnos estilo JRPG, scripts para programar el juego y cámaras primera / tercera / cenital / isométrica.
 
 By **@uno_u_dos** · https://github.com/unoudos
 
